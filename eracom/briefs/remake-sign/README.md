@@ -47,6 +47,12 @@ toc: false
   - fusionner les tracés
   - une seule forme, un seul fond, pas de contour
 
+- e. Rassembler tous les signes dans un document A3 horizontal
+
+  - présenter vos signes de gauche à droite, dans l’ordre de l’échelle d’iconicité
+  - sous chaque signe, indiquer l’échelle d’iconicité
+  - au dessus de l’échelle d’iconicité, mettre l’image de référence (avec le contexte)
+
 ## Ressources
 
 ✉️ Gazette de Lausanne (pdf)  

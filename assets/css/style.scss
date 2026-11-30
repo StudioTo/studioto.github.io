@@ -382,6 +382,8 @@ html:not([data-page="/"]) .markdown-body table:not(:has(tr > :nth-child(2))) {
 html:not([data-page="/"]) .markdown-body table:not(:has(tr > :nth-child(2))) img {
   width: auto;
   max-width: min(980px, calc(100vw - 32px));
+  margin-left: auto;           /* une image plus étroite qu'une autre du même tableau reste centrée */
+  margin-right: auto;
 }
 
 /* plusieurs images côte à côte : chaque image entière (contain), centrée verticalement dans sa cellule */
