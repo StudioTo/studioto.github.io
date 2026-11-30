@@ -66,7 +66,12 @@
     .feat.all .tag { font-style: normal; }
     ::highlight(hint) { background-color: rgb(255, 204, 0); color: black; }   /* pré-sélection de l'indice : jaune du bouton */
     .phrase ::selection { background-color: rgb(255, 204, 0); color: black; }
-    body.sel-plain .phrase ::selection { background-color: rgb(210, 210, 210); color: black; }   /* bouton jaune désactivé : sélection grise */   /* sélection : même jaune */
+    body.sel-plain .phrase ::selection { background-color: transparent; color: black; }   /* bouton jaune : sélection masquée (toujours active) pour voir le résultat */
+    /* Safari éclaircit les couleurs de ::selection : la sélection est dessinée en surlignage (même jaune que le bouton) */
+    body.hl-sel .phrase ::selection { background-color: transparent; color: black; }
+    ::highlight(sel) { background-color: rgb(255, 204, 0); color: black; }
+    /* texte modifié par une fonction : souligné du même jaune */
+    .phrase span.ed { background-image: linear-gradient(rgb(255, 204, 0), rgb(255, 204, 0)); background-repeat: no-repeat; background-size: 100% 4px; background-position: 0 100%; }   /* trait de fond (un soulignement prendrait la couleur de la sélection) */   /* sélection : même jaune */
     .phrase .line-box { position: absolute; left: 40px; right: 40px; top: 0; white-space: pre; line-height: 1.2; text-align: center; }
     .phrase.done { color: grey; }
     /* paragraphe (ligne de plus de 80 signes) : retours à la ligne automatiques, aligné à gauche */
@@ -179,7 +184,6 @@
     .topbar div.title { position: static; transform: none; }
     /* couleurs des boutons */
     #hint-toggle { background: rgb(255, 204, 0); }
-    #hint-toggle.off { background: rgb(170, 170, 170); }
     #hint-toggle .ibeam { position: absolute; left: 19px; top: 12px; }   /* curseur texte : hauteur et trait de la barre | de Computer Modern à 26 px (1 em, trait 0,04 em ≈ 1 px), centré : (51 − 13) / 2, (51 − 26) / 2 */
     #hint-toggle:hover .ibeam path, body.flash-correct #hint-toggle .ibeam path, body.flash-wrong #hint-toggle .ibeam path { stroke: currentColor; }
     #progress { background: rgb(0, 102, 255); }
@@ -354,7 +358,7 @@
 <div class="controls" id="final-controls" hidden><button type="button" class="pill" id="send">Envoyer</button></div>
 
 <div id="quiz-ui" hidden>
-    <button type="button" class="round" id="hint-toggle" title="Sélection en jaune : activer / désactiver" aria-pressed="true"><svg class="ibeam" width="13" height="26" viewBox="0 0 13 26" aria-hidden="true"><path d="M2.5 0.5 Q6.5 0.5 6.5 4 Q6.5 0.5 10.5 0.5 M6.5 4 V22 M2.5 25.5 Q6.5 25.5 6.5 22 Q6.5 25.5 10.5 25.5" fill="none" stroke="white" stroke-width="1"/></svg></button>
+    <button type="button" class="round" id="hint-toggle" title="Afficher / masquer la sélection" aria-pressed="true"><svg class="ibeam" width="13" height="26" viewBox="0 0 13 26" aria-hidden="true"><path d="M2.5 0.5 Q6.5 0.5 6.5 4 Q6.5 0.5 10.5 0.5 M6.5 4 V22 M2.5 25.5 Q6.5 25.5 6.5 22 Q6.5 25.5 10.5 25.5" fill="none" stroke="white" stroke-width="1"/></svg></button>
     <a class="round" id="glyphs" href="https://studioto.github.io/ot-function-table/" target="_blank" rel="noopener" title="Table des fonctions OpenType"><span>A²</span></a>
     <button type="button" class="round" id="back" title="Retour au quiz"><span>←</span></button>
     <div class="hint-text" id="hint-text"></div>
@@ -482,7 +486,7 @@ const phraseBox = $("phrase");
 let fitSize = 150;
 // La phrase, signe par signe : pour chaque signe, les fonctions actives (un bit par fonction, dans l'ordre de FEATURES).
 // L'élève sélectionne du texte puis active ou désactive une fonction sur la sélection (comme dans InDesign).
-let plain = "", cf = [];
+let plain = "", cf = [], startMask = 0;
 let sel = null;   // sélection courante : liste de plages [début, fin[ dans plain, ou null
 let hintOn = false;   // pré-sélection de l'indice (bouton jaune) affichée
 let qDone = false;
@@ -510,6 +514,7 @@ function runs(target, seg, o) {
         sp.textContent = seg.slice(k, e);
         sp.style.fontFeatureSettings = featureCSS(m);
         sp.style.fontKerning = "normal";
+        if (m !== startMask) sp.className = "ed";   // modifié par l'élève
         target.appendChild(sp);
         k = e;
     }
@@ -720,7 +725,18 @@ function updateButtons() {
         b.setAttribute("aria-pressed", on ? "true" : "false");
     });
 }
+// sélection dessinée en surlignage jaune (CSS Custom Highlight), masquée par le bouton jaune
+if (window.CSS && CSS.highlights && typeof Highlight !== "undefined") document.body.classList.add("hl-sel");
+function drawSel() {
+    if (!document.body.classList.contains("hl-sel")) return;
+    const s = window.getSelection();
+    const rs = [];
+    if (!document.body.classList.contains("sel-plain") && s && view === "question")
+        for (let k = 0; k < s.rangeCount; k++) { const r = s.getRangeAt(k); if (!r.collapsed && phraseBox.contains(r.commonAncestorContainer)) rs.push(r.cloneRange()); }
+    if (rs.length) CSS.highlights.set("sel", new Highlight(...rs)); else CSS.highlights.delete("sel");
+}
 document.addEventListener("selectionchange", () => {
+    drawSel();
     if (view !== "question") return;
     const r = readSel();
     if ((hintOn || hintView) && !r) return;   // la pré-sélection reste jusqu'à un clic dans le texte
@@ -949,7 +965,8 @@ function renderQuestion() {
     // fonctions déjà actives au départ (6e élément) sur tout le texte, ou la bonne réponse si la question est réussie
     plain = faux;
     const saved = done ? state.answers[QUESTIONS[i][2]] : null;
-    cf = saved ? decodeMasks(saved, plain.length) : new Array(plain.length).fill(maskOf(QUESTIONS[i][5]));
+    startMask = maskOf(QUESTIONS[i][5]);
+    cf = saved ? decodeMasks(saved, plain.length) : new Array(plain.length).fill(startMask);
     qDone = done;
     sel = null;
     hintOn = false;
@@ -958,7 +975,6 @@ function renderQuestion() {
     const ws = window.getSelection();
     if (ws) ws.removeAllRanges();
     buildContent(phraseBox, plain);
-       // tout ce qui est à corriger, affiché d'emblée
     // indice : « ! » + description du problème (8e élément), une case par description
     const hb = $("hint-text");
     hb.textContent = "";
@@ -1229,11 +1245,11 @@ $("quit").addEventListener("click", () => openMenu("exit"));
 $("back").addEventListener("click", () => goTo(resumeAt));
 $("hint-toggle").addEventListener("mousedown", e => e.preventDefault());
 $("hint-toggle").addEventListener("click", () => {
-    // quiz 2 : le bouton jaune active / désactive le fond jaune de la sélection (actif par défaut)
+    // quiz 2 : le bouton jaune affiche / masque la sélection dans le texte (affichée par défaut)
     if (view === "question") {
         const off = document.body.classList.toggle("sel-plain");
-        $("hint-toggle").classList.toggle("off", off);
         $("hint-toggle").setAttribute("aria-pressed", off ? "false" : "true");
+        drawSel();
         return;
     }
     hintShown = !hintShown;
