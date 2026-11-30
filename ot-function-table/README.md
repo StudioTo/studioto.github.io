@@ -9,7 +9,11 @@ toc: false
 <link rel="stylesheet" href="/assets/fonts/source-serif-4/source-serif-4.css">
 <style>
 #ot { --ot-border: #e1e4e8; --ot-muted: #6a737d; --ot-text: #24292e; --ot-hover: #f6f8fa; }
-#ot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+#ot-bar { position: sticky; top: var(--sticky-h, 119px); z-index: 1; background: #fff; padding: 7px 0; border-bottom: var(--line); margin: 0; }
+#ot-search { width: 100%; box-sizing: border-box; padding: 6px 12px; font-size: 16px; line-height: 24px; font-family: inherit; color: var(--ot-text); background: #fafbfc; border: 1px solid var(--ot-border); border-radius: 6px; outline: none; }
+#ot-search:focus { background: #fff; border-color: #0366d6; box-shadow: 0 0 0 3px rgba(3, 102, 214, .3); }
+#ot-none { display: none; color: var(--ot-muted); margin: 24px 0 0; }
+#ot-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 .ot-card { border: 1px solid var(--ot-border); border-radius: 6px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
 .ot-head { display: flex; align-items: center; gap: 10px; }
 .ot-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; background: var(--ot-hover); border: 1px solid var(--ot-border); border-radius: 4px; padding: 2px 6px; }
@@ -28,6 +32,10 @@ toc: false
 #ot-toast.show { opacity: 1; }
 </style>
 <div id="ot">
+<div id="ot-bar">
+<input id="ot-search" type="search" autocomplete="off" spellcheck="false" placeholder="Chercher une fonction : chiffres, petites capitales, onum, font-variant…">
+</div>
+<p id="ot-none">Aucune fonction trouvée.</p>
 <div id="ot-grid"></div>
 <div id="ot-toast">Copié</div>
 </div>
@@ -52,6 +60,10 @@ const F = [
     ["zero", "Zéro barré", "0O8B-0D0O · 1000", "", "font-variant-numeric: slashed-zero;"],
     ["kern", "Crénage", "AVATAR · Tour · Wa · Vo", "", "font-kerning: normal;"]
 ];
+const norm = s => s.toLowerCase()
+    .replace(/œ/g, "oe").replace(/æ/g, "ae")
+    .normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[’'`\-–—_,:;"]/g, " ").replace(/\s+/g, " ").trim();
 const OPP = { lnum: "onum", onum: "lnum", pnum: "tnum", tnum: "pnum" };
 const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 const ffs = (feats) => Object.entries(feats).map(([t, v]) => '"' + t + '" ' + v).join(", ");
@@ -99,7 +111,20 @@ F.forEach(([tag, name, ex, base, high]) => {
     btn.addEventListener("mouseleave", () => { hover = preview = false; apply(); });
     card.querySelector("pre").addEventListener("click", () => copy(code));
     apply();
+    card.dataset.s = norm([tag, name, ex.replace(/[\[\]]/g, ""), code].join(" "));
     grid.appendChild(card);
+});
+// recherche : tous les mots tapés doivent se trouver dans la case (code, nom, exemple ou CSS)
+const input = document.getElementById("ot-search"), none = document.getElementById("ot-none");
+input.addEventListener("input", () => {
+    const words = norm(input.value).split(" ").filter(Boolean);
+    let n = 0;
+    grid.querySelectorAll(".ot-card").forEach(c => {
+        const hit = words.every(w => c.dataset.s.includes(w));
+        c.style.display = hit ? "" : "none";
+        if (hit) n++;
+    });
+    none.style.display = n ? "none" : "block";
 });
 })();
 </script>
