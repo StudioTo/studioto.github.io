@@ -64,8 +64,8 @@
     .phrase { position: relative; overflow: hidden; cursor: text; -webkit-user-select: text; user-select: text; }
     .phrase.done { cursor: default; }
     .feat.all .tag { font-style: normal; }
-    ::highlight(hint) { background-color: darkgrey; color: white; }   /* pré-sélection de l'indice : gris des boutons */
-    .phrase ::selection { background-color: darkgrey; color: white; }   /* sélection : même gris */
+    ::highlight(hint) { background-color: rgb(255, 204, 0); color: black; }   /* pré-sélection de l'indice : jaune du bouton */
+    .phrase ::selection { background-color: rgb(255, 204, 0); color: black; }   /* sélection : même jaune */
     .phrase .line-box { position: absolute; left: 40px; right: 40px; top: 0; white-space: pre; line-height: 1.2; text-align: center; }
     .phrase.done { color: grey; }
     /* paragraphe (ligne de plus de 80 signes) : retours à la ligne automatiques, aligné à gauche */
@@ -176,7 +176,8 @@
     .topbar { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 2; pointer-events: none; }
     .topbar div.title { position: static; transform: none; }
     /* couleurs des boutons */
-    #hint-toggle { background: rgb(255, 204, 0); }
+    #hint-toggle { background: rgb(255, 204, 0); display: flex; align-items: center; justify-content: center; }   /* curseur texte (sélection) centré */
+    #hint-toggle:hover .ibeam path, body.flash-correct #hint-toggle .ibeam path, body.flash-wrong #hint-toggle .ibeam path { stroke: currentColor; }
     #progress { background: rgb(0, 102, 255); }
     div.title { background: black; font-size: 31px; padding-top: 7px; padding-bottom: 9px; } /* italique plus grand (1,15 em) : majuscules centrées */
     /* 2ᵉ bouton du titre (n° du quiz, plus tard son titre ; « Score ») : même hauteur, contour noir, fond blanc, romain noir
@@ -348,7 +349,7 @@
 <div class="controls" id="final-controls" hidden><button type="button" class="pill" id="send">Envoyer</button></div>
 
 <div id="quiz-ui" hidden>
-    <button type="button" class="round" id="hint-toggle" title="Indice : sélectionner les éléments à corriger"><span>¶</span></button>
+    <button type="button" class="round" id="hint-toggle" title="Indice : sélectionner les éléments à corriger"><svg class="ibeam" width="20" height="30" viewBox="0 0 20 30" aria-hidden="true"><path d="M5 3 Q10 3 10 7 Q10 3 15 3 M10 7 V23 M5 27 Q10 27 10 23 Q10 27 15 27" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button type="button" class="round" id="back" title="Retour au quiz"><span>←</span></button>
     <div class="hint-text" id="hint-text"></div>
     <div class="controls" id="question-controls">
@@ -843,7 +844,7 @@ function paintName() {
 // Centre les glyphes des boutons ronds (←, →, ‽, i, ×, U+) sur leur dessin réel, en hauteur et en largeur.
 function centerRoundGlyphs() {
     const ctx = document.createElement("canvas").getContext("2d");
-    document.querySelectorAll(".round span").forEach(span => {
+    document.querySelectorAll(".round span").forEach(span => {   // (le curseur texte du bouton jaune est un dessin, centré en CSS)
         const cs = getComputedStyle(span);
         ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
         const m = ctx.measureText(span.textContent);
