@@ -24,7 +24,7 @@ toc: false
 .ot-ex { font-family: "Source Serif 4", serif; font-weight: 500; font-size: 32px; line-height: 40px; min-height: 80px; color: black; font-kerning: normal; }
 .ot-ex .z { border-radius: 2px; }
 .ot-ex .g { white-space: nowrap; }
-.ot-ex.hl .z { background: rgb(255, 236, 153); }   /* partie où la fonction s’applique, au survol du bouton */
+.ot-ex.hl .z { background: rgb(255, 204, 0); }   /* partie où la fonction s’applique, au survol du bouton */
 .ot-code { position: relative; margin: 0; }
 .ot-code pre { margin: 0; padding: 10px 12px; background: var(--ot-hover); border: 1px solid var(--ot-border); border-radius: 4px; font-size: 13px; line-height: 20px; white-space: pre-wrap; cursor: default; }
 .ot-code pre:hover { border-color: #999; }
@@ -45,20 +45,20 @@ toc: false
 //  fonctions déjà actives (pour que la différence se voie), propriété CSS de haut niveau équivalente]
 const F = [
     ["c2sc", "Capitales en petites capitales", "L’[ONU] et l’[OMS] siègent à Genève", "", ""],
-    ["case", "Formes sensibles à la casse", "« ELYSÉE » · (LAUSANNE) · 4.12–4.4", "", ""],
+    ["case", "Formes sensibles à la casse", "[«] ELYSÉE [»] · [(]LAUSANNE[)] · [4.12–4.4]", "", ""],
     ["frac", "Fractions", "[1/2] · [1/4] · [3/4] · [7/8]", "", "font-variant-numeric: diagonal-fractions;"],
-    ["liga", "Ligatures standard", "efficace, affiche, fleur, fidèle", "", "font-variant-ligatures: common-ligatures;"],
-    ["lnum", "Chiffres alignés", "1789 · 2026 · 0,6 %", "onum", "font-variant-numeric: lining-nums;"],
-    ["onum", "Chiffres elzéviriens", "1789 · 2026 · 0,6 %", "", "font-variant-numeric: oldstyle-nums;"],
+    ["liga", "Ligatures standard", "e[ffi]cace, a[ffi]che, [fl]eur, [fi]dèle", "", "font-variant-ligatures: common-ligatures;"],
+    ["lnum", "Chiffres alignés", "[1789] · [2026] · [0,6] %", "onum", "font-variant-numeric: lining-nums;"],
+    ["onum", "Chiffres elzéviriens", "[1789] · [2026] · [0,6] %", "", "font-variant-numeric: oldstyle-nums;"],
     ["ordn", "Ordinaux", "1[er] août · 600[e] · 1[a] · 2[o]", "", "font-variant-numeric: ordinal;"],
-    ["pnum", "Chiffres proportionnels", "1111 · 2026 · 0,6 %", "", "font-variant-numeric: proportional-nums;"],
+    ["pnum", "Chiffres proportionnels", "[1111] · [2026] · [0,6] %", "", "font-variant-numeric: proportional-nums;"],
     ["sinf", "Inférieurs scientifiques", "H[2]O · CO[2] · C[8]H[10]N[4]O[2]", "", ""],
-    ["smcp", "Petites capitales", "Pierre-Simon Fournier", "", "font-variant-caps: small-caps;"],
+    ["smcp", "Petites capitales", "P[ierre]-S[imon] F[ournier]", "", "font-variant-caps: small-caps;"],
     ["subs", "Indices", "F[1] = F[2] = 1 · x[0] · F[12] = 144", "", "font-variant-position: sub;"],
     ["sups", "Exposants", "relativité générale[1] · 2[e] · M[me]", "", "font-variant-position: super;"],
-    ["tnum", "Chiffres tabulaires", "1111 · 2026 · 0,6 %", "pnum", "font-variant-numeric: tabular-nums;"],
-    ["zero", "Zéro barré", "0O8B-0D0O · 1000", "", "font-variant-numeric: slashed-zero;"],
-    ["kern", "Crénage", "AVATAR · Tour · Wa · Vo", "", "font-kerning: normal;"]
+    ["tnum", "Chiffres tabulaires", "[1111] · [2026] · [0,6] %", "pnum", "font-variant-numeric: tabular-nums;"],
+    ["zero", "Zéro barré", "[0]O8B-[0]D[0]O · 1[000]", "", "font-variant-numeric: slashed-zero;"],
+    ["kern", "Crénage", "[AVATAR] · [To]ur · [Wa] · [Vo]", "", "font-kerning: normal;"]
 ];
 const norm = s => s.toLowerCase()
     .replace(/œ/g, "oe").replace(/æ/g, "ae")
