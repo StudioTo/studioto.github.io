@@ -22,7 +22,7 @@ toc: false
 .ot-ex .g { white-space: nowrap; }
 .ot-ex.hl .z { background: rgb(255, 236, 153); }   /* partie où la fonction s’applique, au survol du bouton */
 .ot-code { position: relative; margin: 0; }
-.ot-code pre { margin: 0; padding: 10px 12px; background: var(--ot-hover); border: 1px solid var(--ot-border); border-radius: 4px; font-size: 13px; line-height: 20px; white-space: pre-wrap; cursor: copy; }
+.ot-code pre { margin: 0; padding: 10px 12px; background: var(--ot-hover); border: 1px solid var(--ot-border); border-radius: 4px; font-size: 13px; line-height: 20px; white-space: pre-wrap; cursor: default; }
 .ot-code pre:hover { border-color: #999; }
 #ot-toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: black; color: white; padding: 8px 14px; border-radius: 4px; font-size: 15px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 #ot-toast.show { opacity: 1; }
