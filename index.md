@@ -53,6 +53,7 @@ Ressources for graphic design from [Tancrède Ottiger](mailto:studioto@ik.me) 
 | [Bibliographie](/bibliography) | #références | 📚 |
 | [Vocabulaire](/vocabulary) | #références | 💬 |
 | [*Table des caractères*](/character-table) | #références, #outil | 🧩 |
+| [*Table des fonctions OpenType*](/ot-function-table) | #références, #outil | 🔘 |
 | [Outils](/tools) | #technique | 🛠️ |
 | [Checklists](/checklists) | #technique, #outil | 📋 |
 | [Imprimantes](/printers) | #technique | 🖨️ |
