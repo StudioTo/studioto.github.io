@@ -66,7 +66,7 @@ toc: false
 
 ## 01.12.2026
 
-[📄 3.2 Ligne : règles de substitution]()
+[📄 3.2 Ligne : règles de substitution](../../../briefs/microtypography-substitutions/)
 [📄 3.3 Ligne : correction d’un texte]()
 
 ## 08.12.2026
