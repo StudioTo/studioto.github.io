@@ -15,15 +15,15 @@ toc: false
 - grouper ou dégrouper les formes en fonction du type d’animation envisagé
 - renommer le groupe principal avec le nom du logo et chaque sous-calque du logo de manière descriptive (cela vous aidera à vous y retrouver lorsque vous allez muliplier les frames)
 
-1. Importation du logo dans Figma
+2. Importation du logo dans Figma
 
 - copier les tracés vectoriels dans Illustrator > coller dans figma
 
-1. Création du frame de l’animation
+3. Création du frame de l’animation
 
 - créer un frame carré de 1000 × 1000
 
-1. Animation du logo (min. 5 étapes)
+4. Animation du logo (min. 5 étapes)
 
 - étape 1 : frame vide
 - étape 2 :
@@ -63,7 +63,7 @@ toc: false
 
 - cliquer sur le bouton play pour prévisualiser l’animation
 
-1. Export de l’animation au format lotie
+5. Export de l’animation au format lotie
 
 - Installer du plugin LotieFiles dans Figma
 - <https://lottiefiles.com/plugins/figma>

@@ -18,7 +18,7 @@ toc: false
 - marges : 10 mm
 - fonds-perdus : 3 mm
 
-1. Recomposer une page du journal imposé
+2. Recomposer une page du journal imposé
 
 - a. Importation du texte
 
@@ -61,7 +61,7 @@ toc: false
   - ✓ Illustrations (Moma)
   - ✓ Logos, Logotypes (dans Illustrator, fenêtre > vectorisation de l’image)
 
-1. Vérifier le fichier :
+3. Vérifier le fichier :
 
 - ✓ pas de symbole manquant
 - ✓ pas de de symbole remplacé dans une police

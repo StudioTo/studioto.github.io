@@ -14,7 +14,7 @@ toc: false
 - pas de glyphes (lettres, chiffres, punctuation, etc.)
 - pas une photographie
 
-1. Reconstruire un signe graphique en tracés vectoriels et développer 2 variantes avec une iconicité différente
+2. Reconstruire un signe graphique en tracés vectoriels et développer 2 variantes avec une iconicité différente
 
 - a. Échelle d’iconicité
 

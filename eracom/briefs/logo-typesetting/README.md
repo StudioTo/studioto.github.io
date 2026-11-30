@@ -50,7 +50,7 @@ C’est un processus cumulatif.
   - c.2. vérifier que tout est en ordre : police, alignement, fonds, contours
   - c.3. exporter la mise en forme finale au format PDF
 
-1. Format
+2. Format
 
 - mode : impression
 - nombre de pages : —

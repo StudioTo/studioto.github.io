@@ -16,9 +16,9 @@ toc: false
 - marges : 10 mm
 - fonds-perdus : 3 mm
 
-1. Recomposer un lettering provenant du journal imposé
+2. Recomposer un lettering provenant du journal imposé
 
-1. Vérifier le fichier :
+3. Vérifier le fichier :
 
 <!-- importer les textes par copier-coller
 nettoyer les textes importés (retours, microtypographie)

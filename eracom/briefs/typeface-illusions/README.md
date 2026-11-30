@@ -16,7 +16,7 @@ toc: false
 
 - terminer le quizz et prendre une capture d’écran de votre score (⇧⌘4)
 
-1. Broken font
+2. Broken font
 
 - installer via le dossier Adobe la police que vous avez reçu par mail
 
@@ -43,7 +43,7 @@ toc: false
 
 > ⚠️ laisser l’approche à zéro ➡️ corriger le crénage à l’oeil (en métrique)
 
-1. Primitive shapes 🎁
+3. Primitive shapes 🎁
 
 - lire et comprendre la page «Optique du caractère»
 - à l’aide du pathfinder ou de la plume

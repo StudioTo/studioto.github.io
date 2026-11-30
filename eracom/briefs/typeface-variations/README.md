@@ -30,7 +30,7 @@ toc: false
 
   - ajuster les repères : marges
 
-1. Création de blocs textes pour chaque section
+2. Création de blocs textes pour chaque section
 
 ```
  a | a | c | c

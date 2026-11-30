@@ -60,7 +60,7 @@ toc: true
 2.1. Icône basée sur la silhouette  
 2.2. Icône basée sur les propriétés  
 2.3. Icône arbitraire  
-2. **Signe verbal (abstrait)**  
+3. **Signe verbal (abstrait)**  
 3.1. Description  
 3.2. Nom  
 

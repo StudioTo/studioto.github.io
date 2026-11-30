@@ -19,7 +19,7 @@ toc: false
 - Dévérouiller le calque «caractères»
 - Activer les repères commentés
 
-1. Regroupement des caractères
+2. Regroupement des caractères
 
 - Ouvrir le fichier Illustrator
 - Regrouger les caractères de la même police (il y a 4 polices au total) pour former le a séquence
@@ -29,7 +29,7 @@ Sftp;3
 - Sélectionner les caractères dans Illustrator > Copier
 - Dans InDesign > Coller
 
-1. Alignement vertical des caractères
+3. Alignement vertical des caractères
 
 - a. Corriger l’angle de rotation des caractères de sorte à ce qu’il soit dans le bon sens de lecture (perpendiculaire à la ligne de pied)
   - Positionner les caractères correctement par rapport à la ligne de pied
@@ -39,11 +39,11 @@ Sftp;3
 
 > ⚠️ Les caractères sont déjà à la bonne taille, il ne faut pas les re-dimensionner
 
-1. Alignement horizontal des caractères
+4. Alignement horizontal des caractères
 
 - Espacer horizontalement les caractères de sorte à ce que les vides entre les caractères soient les mêmes
 
-1. Terminologie 🎁
+5. Terminologie 🎁
 
 - Dupliquer le calque «caractères»
 - A l’aide du pathfinder et de la souris blanche, découper les caractères pour ne garder que les parties suivantes :

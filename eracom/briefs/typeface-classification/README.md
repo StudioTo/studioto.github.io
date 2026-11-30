@@ -21,7 +21,7 @@ toc: false
 - marges : 10 mm
 - fonds-perdus : 3 mm
 
-1. Importation des images des monuments de chaque période
+2. Importation des images des monuments de chaque période
 
 - page de gauche
 - télécharger les images des monuments
@@ -31,7 +31,7 @@ toc: false
 - format pleine page
 - remplir des fonds perdus
 
-1. Activation d’une police (typothèque) de la période concernée
+3. Activation d’une police (typothèque) de la période concernée
 
 - page de droite
 - localiser dans la typothèque le dossier de la classification concernée par l’image
@@ -51,7 +51,7 @@ toc: false
 
   - + Référence de l’image adjacente : Bâtiment, Ville, année (voir nom des images)
 
-1. Analyse anatomique 🎁
+4. Analyse anatomique 🎁
 
 - lire la page sur l’anatomie + la classification anatomique
 - pour chaque famille, indiquer en dessous de la technique les 3 paramètres anatomiques (possible de se référer à la page classification historique)
