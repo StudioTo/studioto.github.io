@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-**Recomposer entièrement une page de journal**
+Recomposer entièrement une page de journal
 
 1. Créer un fichier InDesign
 

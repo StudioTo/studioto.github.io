@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-**Reconstruire un signe graphique en tracés vectoriels**
+Reconstruire un signe graphique en tracés vectoriels
 
 1. Choisir un signe graphique dans le journal
 
