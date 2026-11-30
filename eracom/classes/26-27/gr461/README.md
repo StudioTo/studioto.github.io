@@ -68,11 +68,13 @@ toc: false
 
 ⚠️ Évaluation ex. 2  
 📖 Guide du typographe romand  
-[📄 3. Ligne : appliquer correctement les règles de composition typographiques](../../../briefs/microtypography-caracters/)
+[📄 3.1 Ligne : règles de composition](../../../briefs/microtypography-caracters/)
 
 ## 30.11.2026
 
 ## 07.12.2026
+[📄 3.2 Ligne : règles de substitution]()
+[📄 3.3 Ligne : correction d’un texte]()
 
 ## 14.12.2026
 
