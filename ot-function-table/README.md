@@ -19,7 +19,7 @@ toc: false
 .ot-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; background: var(--ot-hover); border: 1px solid var(--ot-border); border-radius: 4px; padding: 2px 6px; }
 .ot-name { flex: 1; color: var(--ot-text); }
 .ot-btn { width: 64px; border: 0; border-radius: 4px; padding: 5px 0 7px; font: inherit; font-size: 15px; cursor: pointer; background: rgb(230, 230, 230); color: black; }
-.ot-btn.on { background: black; color: white; }
+.ot-btn.on { background: rgb(170, 170, 170); color: white; }
 .ot-btn:hover { background: black; color: white; }
 .ot-ex { font-family: "Source Serif 4", serif; font-weight: 500; font-size: 32px; line-height: 40px; min-height: 80px; color: black; font-kerning: normal; }
 .ot-ex .z { border-radius: 2px; }
