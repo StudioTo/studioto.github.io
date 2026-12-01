@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroTypo Quiz 3</title>
+<link rel="stylesheet" href="/assets/fonts/webcm/webcm.css">
+<link rel="stylesheet" href="/assets/fonts/source-serif-4/source-serif-4.css">
+<link rel="stylesheet" href="/assets/fonts/quiz3/quiz3-fonts.css">
+<style>
+    /* PROTOTYPE quiz 3 (optimisation) : questions à curseur / bascule, réponses en clair, progression locale seulement */
+    html, body { height: 100%; }
+    body { margin: 0; padding: 0; font-family: "WebCM Serif 10", "Latin Modern Roman", serif; text-align: center; overflow: hidden; transition: background-color .1s ease; }
+    body.flash-correct { background-color: rgb(111, 238, 77); }
+    body.flash-wrong { background-color: rgb(255, 0, 0); }
+    body.flash-correct .field, body.flash-wrong .field { border-color: white; }
+    body.flash-correct .hint-pill, body.flash-wrong .hint-pill, body.flash-correct .round, body.flash-wrong .round,
+    body.flash-correct .pill:not(.title), body.flash-wrong .pill:not(.title), body.flash-correct .opt, body.flash-wrong .opt { background: white !important; color: black; }
+    .stage { position: absolute; inset: 30px 30px 60px 30px; }
+    .field { box-sizing: border-box; width: 100%; height: 100%; border: 2px solid lightgrey; border-radius: 47.5px; position: relative; overflow: hidden; }
+    .pill { font-family: "WebCM Serif 10", "Latin Modern Roman", serif; font-size: 26px; line-height: 35px; border: 0; padding: 6px 14px 10px; box-sizing: border-box; min-height: 51px; color: white; border-radius: 4px; background-color: darkgrey; }
+    button.pill:hover, .round:hover { cursor: pointer; background-color: black; }
+    .topbar { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 2; pointer-events: none; }
+    div.title { background: black; font-size: 31px; padding-top: 7px; padding-bottom: 9px; }
+    div.title .serif { font-style: italic; font-size: 1.15em; line-height: 1; }
+    div.title.sub { background: white; color: black; border: 2px solid black; padding: 4px 12px 8px; }
+    .hint-text { position: absolute; left: 50%; transform: translateX(-50%); top: 115px; z-index: 3; display: flex; gap: 10px; justify-content: center; white-space: nowrap; font-size: 26px; }
+    .hint-pill { background: darkgrey; color: white; padding: 6px 14px 10px; line-height: 35px; box-sizing: border-box; min-height: 51px; border-radius: 4px; font-family: "WebCM Serif 10", "Latin Modern Roman", serif; }
+    .controls { position: absolute; bottom: 82px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; z-index: 2; }
+    .round { width: 51px; height: 51px; border-radius: 50%; border: none; background: darkgrey; color: white; font-family: "WebCM Serif 10", "Latin Modern Roman", serif; font-size: 26px; line-height: 51px; padding: 0; }
+    .round:disabled { opacity: .35; cursor: default; background: darkgrey; }
+    /* réglage : en bas à gauche, à la place du bouton jaune */
+    .panel { position: absolute; left: 52px; bottom: 82px; z-index: 2; display: flex; align-items: center; gap: 10px; }
+    .opt { font-family: "WebCM Serif 10", "Latin Modern Roman", serif; font-size: 26px; line-height: 35px; padding: 6px 14px 10px; min-height: 51px; border: 0; border-radius: 4px; background: rgb(230, 230, 230); color: black; cursor: pointer; }
+    .opt[aria-pressed="true"] { background: black; color: white; }
+    .opt:hover { background: black; color: white; }
+    .panel input[type=range] { width: 260px; accent-color: black; }
+    .panel .val { font-size: 19px; min-width: 70px; text-align: left; color: grey; }
+    /* texte de la question */
+    #txt { position: absolute; left: 50%; transform: translateX(-50%); font-family: "Source Serif 4", serif; text-align: left; color: black; hyphens: none; }
+    #txt p { margin: 0; }
+    #txt.ttl { white-space: nowrap; text-align: center; }
+    #txt.done { color: grey; }
+    .dots { position: absolute; left: 30px; right: 30px; bottom: 10px; display: flex; justify-content: center; align-items: center; gap: 5px; height: 40px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid transparent; background: lightgrey; cursor: pointer; box-sizing: border-box; position: relative; padding: 0; }
+    .dot.solved { background: transparent; border-color: lightgrey; }
+    .dot.solved::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: lightgrey; }
+    .dot.current { outline: 2px solid black; outline-offset: 1px; }
+    /* choix de police : liste à gauche, chaque nom dans sa police */
+    .fonts { position: absolute; left: 52px; top: 186px; bottom: 150px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; overflow-y: auto; }
+    .fonts .opt { font-size: 19px; line-height: 23px; padding: 6px 10px 8px; min-height: 0; text-align: left; }
+    .fonts .grp { font-size: 15px; color: darkgrey; margin: 6px 0 0; }
+    .proto { position: absolute; right: 52px; bottom: 82px; z-index: 2; font-size: 17px; color: darkgrey; }
+</style>
+</head>
+<body>
+<div class="stage">
+    <div class="field" id="field">
+        <div id="txt"></div>
+    </div>
+</div>
+<div class="topbar"><div class="title pill"><span class="serif">Micro Typo</span></div><div class="title pill sub">3</div></div>
+<div class="hint-text" id="hint"></div>
+<div class="panel" id="panel"></div>
+<div class="fonts" id="fonts" hidden></div>
+<div class="controls">
+    <button class="round" id="prev" aria-label="Question précédente">←</button>
+    <button class="pill" id="check">Check</button>
+    <button class="round" id="next" aria-label="Question suivante">→</button>
+</div>
+<div class="proto">prototype</div>
+<div class="dots" id="dots"></div>
+<script>
+const QUESTIONS = [{"kind": "caps", "paras": ["Il tenait de la main droite une espèce de long bâton noirci du bout qu’il enfonçait par moment dans le feu ; l’autre main reposait sur sa cuisse gauche.", "C’était le vingt-deux juin, vers les neuf heures du soir.", "Il faisait monter du feu avec son bâton des étincelles ; elles restaient accrochées au mur couvert de suie où elles brillaient comme des étoiles dans un ciel noir."], "size": 26, "width": 760, "lh": 1.4, "hint": ["§ Le gris typographique", "! Principes de lisibilité", "! Forme des mots"], "start": true}, {"kind": "width", "paras": ["On le voyait mieux alors, un instant, Séraphin, pendant qu’il faisait tenir son tisonnier tranquille ; on voyait mieux également, en face de lui, un autre homme qui était beaucoup plus jeune, et lui aussi était accoudé des deux bras sur ses genoux remontés, la tête en avant.", "— Eh bien, disait Séraphin, c’est-à-dire le plus vieux, je vois ça… Tu t’ennuies.", "Il regardait Antoine, puis s’est mis à sourire dans sa barbiche blanche :", "— Il n’y a pourtant pas si longtemps qu’on est montés."], "size": 22, "lh": 1.4, "hint": ["§ Le gris typographique", "! Principes de lisibilité", "! Longueur de ligne"], "min": 200, "max": 1600, "step": 10, "start": 1600, "ok": [8.5, 13.8]}, {"kind": "font", "paras": ["Première partie"], "size": 110, "lh": 1.2, "title": true, "role": "titrage", "hint": ["§ Le gris typographique", "! Principes de lisibilité", "! Type de caractère", "! Titrage (en grand)"], "start": 3}, {"kind": "font", "paras": ["Ils étaient montés vers le quinze juin avec ceux d’Aïre, et une ou deux familles d’un village voisin qui s’appelle Premier : ça ne faisait pas beaucoup de jours, en effet."], "size": 14, "width": 520, "lh": 1.45, "role": "labeur", "hint": ["§ Le gris typographique", "! Principes de lisibilité", "! Type de caractère", "! Labeur (en petit)"], "start": 0}, {"kind": "track", "paras": ["Séraphin s’était remis à tisonner les braises où il avait jeté une ou deux branches de sapin ; et les branches de sapin prirent feu, si bien qu’on voyait parfaitement les deux hommes, assis en face l’un de l’autre, de chaque côté du foyer, chacun sur le bout de son banc : l’un déjà âgé, sec, assez grand, avec de petits yeux clairs enfoncés dans des orbites sans sourcils, sous un vieux chapeau de feutre ; l’autre beaucoup plus jeune, ayant de vingt à vingt-cinq ans, et qui avait une chemise blanche, une veste brune, une petite moustache noire, les cheveux noirs et taillés court."], "size": 10, "width": 520, "lh": 1.4, "hint": ["§ L’interlettrage", "! Texte courant"], "min": -50, "max": 150, "step": 5, "start": 0, "ok": [20, 80]}, {"kind": "track", "paras": ["Derborence"], "size": 150, "lh": 1.2, "title": true, "hint": ["§ L’interlettrage", "! Titre"], "min": -100, "max": 100, "step": 5, "start": 0, "ok": [-40, -10]}, {"kind": "lead", "paras": ["— Voyons, voyons, disait Séraphin… Comme si tu étais à l’autre bout du monde… Comme si tu allais être séparé d’elle pour toujours…", "Il hocha la tête, il se tut."], "size": 56, "width": 1000, "hint": ["§ L’interlignage", "! Plus c’est grand, plus c’est serré"], "min": 0.8, "max": 2.0, "step": 0.05, "start": 1.7, "ok": [0.95, 1.15]}, {"kind": "lead", "paras": ["C’est qu’Antoine n’était marié que depuis deux mois ; et il importe de noter tout de suite que ce mariage ne s’était pas fait sans peine. Orphelin de père et de mère, il avait été placé à treize ans comme domestique dans une famille du village, tandis que celle qu’il aimait avait du bien. Et longtemps sa mère à elle n’avait pas voulu entendre parler d’un gendre qui n’aurait pas apporté au ménage sa juste part. Longtemps la vieille Philomène avait secoué la tête, disant : « Non ! » puis : « Non ! » et encore « Non ! » Qu’est-ce qui se serait passé si Séraphin n’avait pas été là, c’est-à-dire tout à fait à la place qu’il fallait et important à cette place, car il était le frère de Philomène, femme Maye, qui était veuve, et, n’étant pas marié, c’était lui qui menait le train de sa sœur ? Or, Séraphin avait pris le parti d’Antoine ; et il avait fini par avoir le dessus."], "size": 11, "width": 560, "hint": ["§ L’interlignage", "! Plus c’est petit, plus c’est espacé"], "min": 0.8, "max": 2.0, "step": 0.05, "start": 1.0, "ok": [1.35, 1.75]}];
+// polices : [nom affiché, pile CSS, rôle]
+const FONTS = [
+    ["Bodoni Moda", '"Q3 Bodoni Moda", serif', "titrage"],
+    ["Archivo Black", '"Q3 Archivo Black", sans-serif', "titrage"],
+    ["EB Garamond", '"Q3 EB Garamond", serif', "labeur"],
+    ["Literata", '"Q3 Literata", serif', "labeur"],
+    ["Libre Caslon Text", '"Q3 Libre Caslon Text", serif', "labeur"],
+    ["Times", '"Times New Roman", Times, serif', "labeur"],
+    ["IBM Plex Sans", '"Q3 IBM Plex Sans", sans-serif', "labeur"],
+    ["Fira Sans", '"Q3 Fira Sans", sans-serif', "labeur"],
+    ["Public Sans", '"Q3 Public Sans", sans-serif', "labeur"],
+    ["Helvetica", '"Helvetica Neue", Helvetica, Arial, sans-serif', "labeur"]
+];
+const $ = id => document.getElementById(id);
+const KEY = "microtypo-quiz-3-prototype";
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+state.current = state.current || 0;
+state.values = state.values || {};
+state.solved = state.solved || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const txt = $("txt"), field = $("field");
+const valueOf = i => (i in state.values) ? state.values[i] : QUESTIONS[i].start;
+const fmt = (q, v) => q.kind === "track" ? (v > 0 ? "+" : "") + v + "/1000 em"
+    : q.kind === "lead" ? Number(v).toFixed(2) : q.kind === "width" ? v + " px" : "";
+
+// zone du texte : entre les cases grises et les boutons, centrée
+function area() {
+    const f = field.getBoundingClientRect();
+    const top = $("hint").getBoundingClientRect().bottom - f.top + 20;
+    const bottom = $("check").getBoundingClientRect().top - f.top - 20;
+    return { top, bottom, width: f.width - 2 * 60 };
+}
+function apply() {
+    const i = state.current, q = QUESTIONS[i], v = valueOf(i);
+    txt.className = (q.title ? "ttl" : "") + (state.solved[i] ? " done" : "");
+    txt.style.fontSize = q.size + "px";
+    txt.style.lineHeight = q.kind === "lead" ? v : (q.lh || 1.4);
+    txt.style.letterSpacing = q.kind === "track" ? (v / 1000) + "em" : "0";
+    txt.style.textTransform = q.kind === "caps" && v ? "uppercase" : "none";
+    txt.style.fontFamily = q.kind === "font" ? FONTS[v][1] : '"Source Serif 4", serif';
+    const a = area();
+    txt.style.width = q.title ? "auto" : Math.min(q.kind === "width" ? v : q.width, a.width) + "px";
+    txt.style.top = Math.max(a.top, (a.top + a.bottom) / 2 - txt.offsetHeight / 2) + "px";
+    const val = $("panel").querySelector(".val");
+    if (val) val.textContent = fmt(q, v);
+}
+function build() {
+    const i = state.current, q = QUESTIONS[i];
+    $("hint").innerHTML = "";
+    q.hint.forEach(h => { const s = document.createElement("span"); s.className = "hint-pill"; s.textContent = h.charAt(0) + " " + h.slice(2); $("hint").appendChild(s); });
+    txt.innerHTML = "";
+    q.paras.forEach(p => {
+        const el = document.createElement("p");
+        // un mot par span, pour compter les mots par ligne
+        p.split(/( +)/).forEach(w => { if (/^ +$/.test(w)) el.appendChild(document.createTextNode(w)); else if (w) { const s = document.createElement("span"); s.className = "w"; s.textContent = w; el.appendChild(s); } });
+        txt.appendChild(el);
+    });
+    const panel = $("panel"), fonts = $("fonts");
+    panel.innerHTML = ""; fonts.innerHTML = ""; fonts.hidden = q.kind !== "font";
+    const done = !!state.solved[i];
+    if (q.kind === "font") {
+        FONTS.forEach(([name, stack], k) => {
+            const b = document.createElement("button");
+            b.className = "opt"; b.textContent = name; b.style.fontFamily = stack; b.disabled = done;
+            b.setAttribute("aria-pressed", valueOf(i) === k ? "true" : "false");
+            b.onclick = () => { state.values[i] = k; save(); fonts.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); apply(); };
+            fonts.appendChild(b);
+        });
+    }
+    if (q.kind === "caps") {
+        [["AA", true, "Tout en capitales"], ["Aa", false, "Casse de la phrase"]].forEach(([t, val, tip]) => {
+            const b = document.createElement("button");
+            b.className = "opt"; b.textContent = t; b.title = tip; b.disabled = done;
+            b.setAttribute("aria-pressed", valueOf(i) === val ? "true" : "false");
+            b.onclick = () => { state.values[i] = val; save(); panel.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); apply(); };
+            panel.appendChild(b);
+        });
+    } else if (q.kind !== "font") {
+        const r = document.createElement("input");
+        r.type = "range"; r.min = q.min; r.max = q.max; r.step = q.step; r.value = valueOf(i); r.disabled = done;
+        r.oninput = () => { state.values[i] = Number(r.value); save(); apply(); };
+        const v = document.createElement("span"); v.className = "val";
+        panel.append(r, v);
+    }
+    $("check").hidden = done;
+    $("prev").disabled = i === 0;
+    $("next").disabled = i === QUESTIONS.length - 1;
+    dots();
+    apply();
+}
+// longueur de ligne : mots par ligne, sans la dernière ligne de chaque paragraphe
+function wordsPerLine() {
+    const counts = [];
+    txt.querySelectorAll("p").forEach(p => {
+        const lines = new Map();
+        p.querySelectorAll(".w").forEach(w => { const t = Math.round(w.getBoundingClientRect().top); lines.set(t, (lines.get(t) || 0) + 1); });
+        const arr = [...lines.values()];
+        arr.slice(0, -1).forEach(n => counts.push(n));
+    });
+    return counts.length ? counts.reduce((a, b) => a + b, 0) / counts.length : 0;
+}
+function correct(i) {
+    const q = QUESTIONS[i], v = valueOf(i);
+    if (q.kind === "caps") return v === false;
+    if (q.kind === "font") return FONTS[v][2] === q.role;
+    if (q.kind === "width") { const n = wordsPerLine(); return n >= q.ok[0] && n <= q.ok[1]; }
+    return v >= q.ok[0] - 1e-9 && v <= q.ok[1] + 1e-9;
+}
+function flash(ok) {
+    document.body.classList.add(ok ? "flash-correct" : "flash-wrong");
+    setTimeout(() => document.body.classList.remove("flash-correct", "flash-wrong"), 400);
+}
+$("check").onclick = () => {
+    const i = state.current, ok = correct(i);
+    flash(ok);
+    if (ok) { state.solved[i] = true; save(); build(); }
+};
+$("prev").onclick = () => { if (state.current > 0) { state.current--; save(); build(); } };
+$("next").onclick = () => { if (state.current < QUESTIONS.length - 1) { state.current++; save(); build(); } };
+function dots() {
+    const d = $("dots"); d.innerHTML = "";
+    QUESTIONS.forEach((q, k) => {
+        const b = document.createElement("button");
+        b.className = "dot" + (state.solved[k] ? " solved" : "") + (k === state.current ? " current" : "");
+        b.onclick = () => { state.current = k; save(); build(); };
+        d.appendChild(b);
+    });
+}
+window.addEventListener("resize", apply);
+document.fonts.ready.then(build);
+build();
+</script>
+</body>
+</html>

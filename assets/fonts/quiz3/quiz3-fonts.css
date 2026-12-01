@@ -1,0 +1,18 @@
+/* Polices du quiz MicroTypo 3 (licence SIL OFL 1.1, voir les fichiers *-LICENSE.txt), sous-ensemble latin de Fontsource.
+   L’espace fine insécable (U+202F) manque dans ces sous-ensembles : elle est prise dans Source Serif 4 (même famille, unicode-range). */
+@font-face { font-family: "Q3 Bodoni Moda"; src: url("bodoni-moda.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Q3 Bodoni Moda"; src: url("../source-serif-4/SourceSerif4-Roman.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+202F; }
+@font-face { font-family: "Q3 Archivo Black"; src: url("archivo-black.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Q3 Archivo Black"; src: url("../source-serif-4/SourceSerif4-Roman.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+202F; }
+@font-face { font-family: "Q3 EB Garamond"; src: url("eb-garamond.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Q3 EB Garamond"; src: url("../source-serif-4/SourceSerif4-Roman.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+202F; }
+@font-face { font-family: "Q3 Literata"; src: url("literata.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Q3 Literata"; src: url("../source-serif-4/SourceSerif4-Roman.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+202F; }
+@font-face { font-family: "Q3 Libre Caslon Text"; src: url("libre-caslon-text.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Q3 Libre Caslon Text"; src: url("../source-serif-4/SourceSerif4-Roman.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+202F; }
+@font-face { font-family: "Q3 IBM Plex Sans"; src: url("ibm-plex-sans.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Q3 IBM Plex Sans"; src: url("../source-serif-4/SourceSerif4-Roman.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+202F; }
+@font-face { font-family: "Q3 Fira Sans"; src: url("fira-sans.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Q3 Fira Sans"; src: url("../source-serif-4/SourceSerif4-Roman.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+202F; }
+@font-face { font-family: "Q3 Public Sans"; src: url("public-sans.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Q3 Public Sans"; src: url("../source-serif-4/SourceSerif4-Roman.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+202F; }
