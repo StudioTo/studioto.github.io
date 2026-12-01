@@ -42,21 +42,22 @@ toc: false
 <script>
 (function () {
 // [code, nom, exemple ([…] = partie où la fonction s'applique ; sans crochets : tout l'exemple),
-//  fonctions déjà actives (pour que la différence se voie), propriété CSS de haut niveau équivalente]
+//  fonctions déjà actives (pour que la différence se voie), propriété CSS de haut niveau équivalente,
+//  mots-clés de recherche en plus (facultatif, non affichés)]
 const F = [
     ["c2sc", "Capitales en petites capitales", "L’[ONU] et l’[OMS] siègent à Genève", "", ""],
     ["case", "Formes sensibles à la casse", "[«] ELYSÉE [»] · [(]LAUSANNE[)] · [4.12–4.4]", "", ""],
     ["frac", "Fractions", "[1/2] · [1/4] · [3/4] · [7/8]", "", "font-variant-numeric: diagonal-fractions;"],
     ["liga", "Ligatures standard", "e[ffi]cace, a[ffi]che, [fl]eur, [fi]dèle", "", "font-variant-ligatures: common-ligatures;"],
-    ["lnum", "Chiffres alignés", "[1789] · [2026] · [0,6] %", "onum", "font-variant-numeric: lining-nums;"],
-    ["onum", "Chiffres elzéviriens", "[1789] · [2026] · [0,6] %", "", "font-variant-numeric: oldstyle-nums;"],
+    ["lnum", "Chiffres alignés aux capitales", "[1789] · [2026] · [0,6] %", "onum", "font-variant-numeric: lining-nums;"],
+    ["onum", "Chiffres alignés aux bas de casse", "[1789] · [2026] · [0,6] %", "", "font-variant-numeric: oldstyle-nums;", "elzéviriens"],
     ["ordn", "Ordinaux", "1[er] août · 600[e] · 1[a] · 2[o]", "", "font-variant-numeric: ordinal;"],
-    ["pnum", "Chiffres proportionnels", "[1111] · [2026] · [0,6] %", "", "font-variant-numeric: proportional-nums;"],
+    ["pnum", "Chiffres à chasse proportionnelle", "[1111] · [2026] · [0,6] %", "", "font-variant-numeric: proportional-nums;"],
     ["sinf", "Inférieurs scientifiques", "H[2]O · CO[2] · C[8]H[10]N[4]O[2]", "", ""],
     ["smcp", "Petites capitales", "P[ierre]-S[imon] F[ournier]", "", "font-variant-caps: small-caps;"],
-    ["subs", "Indices", "F[1] = F[2] = 1 · x[0] · F[12] = 144", "", "font-variant-position: sub;"],
-    ["sups", "Exposants", "relativité générale[1] · 2[e] · M[me]", "", "font-variant-position: super;"],
-    ["tnum", "Chiffres tabulaires", "[1111] · [2026] · [0,6] %", "pnum", "font-variant-numeric: tabular-nums;"],
+    ["subs", "Subscript", "F[1] = F[2] = 1 · x[0] · F[12] = 144", "", "font-variant-position: sub;", "indices"],
+    ["sups", "Superscript", "relativité générale[1] · 2[e] · M[me]", "", "font-variant-position: super;", "exposants"],
+    ["tnum", "Chiffres à chasse tabulaire", "[1111] · [2026] · [0,6] %", "pnum", "font-variant-numeric: tabular-nums;"],
     ["zero", "Zéro barré", "[0]O8B-[0]D[0]O · 1[000]", "", "font-variant-numeric: slashed-zero;"],
     ["kern", "Crénage", "[AVATAR] · [To]ur · [Wa] · [Vo]", "", "font-kerning: normal;"]
 ];
@@ -76,7 +77,7 @@ function copy(text) {
         toastT = setTimeout(() => toast.classList.remove("show"), 1200);
     });
 }
-F.forEach(([tag, name, ex, base, high]) => {
+F.forEach(([tag, name, ex, base, high, keys = ""]) => {
     const card = document.createElement("div");
     card.className = "ot-card";
     const zoned = ex.includes("[");
@@ -111,7 +112,7 @@ F.forEach(([tag, name, ex, base, high]) => {
     btn.addEventListener("mouseleave", () => { hover = preview = false; apply(); });
     card.querySelector("pre").addEventListener("click", () => copy(code));
     apply();
-    card.dataset.s = norm([tag, name, ex.replace(/[\[\]]/g, ""), code].join(" "));
+    card.dataset.s = norm([tag, name, ex.replace(/[\[\]]/g, ""), code, keys].join(" "));
     grid.appendChild(card);
 });
 // recherche : tous les mots tapés doivent se trouver dans la case (code, nom, exemple ou CSS)
