@@ -254,7 +254,7 @@ Un idéogramme ou idéographie est un symbole qui représente une idée ou un co
 | Comté de Forsyth, Géorgie, États-Unis                                          |
 
 ## −3300 : Systèmes d’écriture logographique
-Un système d’écriture implique d’identifier un ensemble de symboles qui représentent des sons, des mots ou des idées de manière standardisée et structurée dans le but de transmettre une information.
+Un système d’écriture implique d’identifier un ensemble de symboles qui représentent des sons, des mots ou des idées de manière standardisée et structurée dans le but de transmettre une information.  
 Le système d’écriture logographique utilise une combinaison de d’idéogrammes (concepts) et de phonogrammes (sons).
 
 ## −3300 : Cunéiformes

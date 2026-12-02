@@ -35,7 +35,7 @@ Comprendre ce vocabulaire permet de décrire, d’analyser et de communiquer cla
 
 ## Connaître les systèmes de classification des caractères
 
-Reconnaître les grandes familles de caractères et leurs particularités stylistiques.
+Reconnaître les grandes familles de caractères et leurs particularités stylistiques.  
 Savoir situer un caractère dans cette classification aide à orienter les choix graphiques et à justifier leur pertinence.
 
 ## Comprendre les unités typographiques

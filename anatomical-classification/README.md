@@ -55,7 +55,7 @@ Squelette
 |:---:|
 | Contrasté-Avec, Contrasté-Sans, Linéaire-Avec, Linéaire-Sans           |
 
-Vocabulaire sémiotique :
+Vocabulaire sémiotique :  
 *convivial, ouvert, accessible, flexible, naturel, démocratique, chaleureux, accueillant, personnel, intemporel*
 
 ### Squelette Statique {#squelette-statique}
@@ -64,7 +64,7 @@ Vocabulaire sémiotique :
 |:---:|
 | Contrasté-Avec, Contrasté-Sans, Linéaire-Avec, Linéaire-Sans           |
 
-Vocabulaire sémiotique :
+Vocabulaire sémiotique :  
 *rationnel, ordonné, réservé, noble, élégant, sérieux, rigide, correct, rigoureux, autoritaire*
 
 ### Squelette Géométrique {#squelette-geometrique}
@@ -73,7 +73,7 @@ Vocabulaire sémiotique :
 |:---:|
 | Contrasté-Avec, Contrasté-Sans, Linéaire-Avec, Linéaire-Sans           |
 
-Vocabulaire sémiotique :
+Vocabulaire sémiotique :  
 *géométrique, simple, technique, moderne, fonctionnel, informel, systématique, sobre, construit, épuré*
 
 ## Combinaisons {#combinaisons}
