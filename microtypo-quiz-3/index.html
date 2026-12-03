@@ -448,7 +448,7 @@ function ctrlBottom() {   // bas de la pile de réglages, en coordonnées de la 
 }
 function area(q) {
     const f = field.getBoundingClientRect(), s = $("ctrls").getBoundingClientRect();
-    const top = Math.round($("hint-text").getBoundingClientRect().bottom - f.top + 30);
+    const top = Math.round($("hint-text").getBoundingClientRect().bottom - f.top + 56);   // même marge qu'au-dessus des curseurs
     const bottom = Math.round(ctrlBottom() + s.top - f.top - stackH(q) - (stackH(q) ? 56 : 30));   // place pour la valeur au-dessus du curseur
     const width = Math.round(f.width - 120);
     const col = (width - 11 * G) / 12;
@@ -832,12 +832,13 @@ R.align4 = c => {
     const { q, v, root, a } = c, sel = state.sel[c.i], pad = q.pad;
     const side = Math.min(a.span(0, 3).w, a.height), W = side - 2 * pad;
     const svg = svgEl("svg", { class: "over", width: a.width, height: side }, root);
-    const opt = { narr: true };
+    const opt = { narr: true, noIndent: true };   // un seul paragraphe continu dans les quatre formes
     let cur = narrFrom(c.start);
     const blocks = [];
     q.shapes.forEach((shape, k) => {
         const sp = a.span(3 * k, 3), X = Math.round(sp.x + (sp.w - side) / 2);
         const b = blk(root, X + pad, pad, W, W, { fontFamily: TIMES, fontSize: q.size + "px", lineHeight: q.lh, textAlign: ALIGNS[v[k]] });
+        b.classList.add("inl"); b.lang = "fr";
         const flt = (side2, wpx, poly) => { const f = el("div", "", b); Object.assign(f.style, { float: side2, width: wpx + "px", height: W + "px", shapeOutside: `polygon(${poly})` }); return f; };
         if (shape === "circle") {
             const L = ["0 0"], Rr = ["100% 0"], n = 32;
@@ -984,7 +985,7 @@ R.ragedit = c => {
     // même format que les drapeaux à dessiner : q.lines lignes, q.width px (environ 12 mots par ligne)
     const { q, v, root, a } = c, sp = { x: Math.round((a.width - q.width) / 2), w: q.width }, set = new Set(v);
     const b = blk(root, sp.x, 0, sp.w, Math.min(a.height, Math.round(q.size * q.lh) * q.lines), { fontFamily: TIMES, fontSize: q.size + "px", lineHeight: Math.round(q.size * q.lh) + "px" });
-    b.classList.add("edit");
+    b.classList.add("edit", "inl");   // un seul paragraphe continu
     let n = 0;
     const opt = { noIndent: true, para: e => {
         // espaces cliquables entre les mots
@@ -1007,7 +1008,7 @@ R.ragedit = c => {
     const r = flowWith(b, narrFrom(c.start), opt, () => { n = 0; });
     const lines = linesOf(b), W = sp.w;
     // dernière ligne de chaque paragraphe : exclue du contrôle (elle peut être courte)
-    const lastOfPara = new Set(); b.querySelectorAll("p").forEach(pe => { const ls = linesOf(pe); if (ls.length) lastOfPara.add(ls[ls.length - 1][0].el); });
+    const lastOfPara = new Set(); if (lines.length) lastOfPara.add(lines[lines.length - 1][0].el);   // seule la dernière ligne du bloc peut être courte
     // contour gris à q.pad de marge tout autour : il suit le drapeau et évolue à chaque retour à la ligne
     const P = q.pad, lhpx = Math.round(q.size * q.lh), svg = svgEl("svg", { class: "over", width: sp.w + 2 * P + 20, height: a.height + 2 * P }, root);
     Object.assign(svg.style, { left: (sp.x - P) + "px", top: (-P) + "px" });
@@ -1066,7 +1067,12 @@ R.wordsp = c => {
         if (chain.length >= 4) { rivers++; let d = "M" + chain[0].x.toFixed(1) + "," + (chain[0].y - q.size * 0.6).toFixed(1); chain.forEach((p, i) => { const pr = i ? chain[i - 1] : { x: p.x, y: p.y - q.size * 0.6 }; const my = (pr.y + p.y) / 2; d += ` C${pr.x.toFixed(1)},${my.toFixed(1)} ${p.x.toFixed(1)},${my.toFixed(1)} ${p.x.toFixed(1)},${p.y.toFixed(1)}`; }); svgEl("path", { class: "riv", d }, svg); }
     }));
     let glued = 0;
-    gaps.forEach((row, j) => { const avg = row.length ? row.reduce((s, g) => s + g.w, 0) / row.length : 1e9; if (avg < q.size * 0.12) { const l = lines[j], nx = lines[j + 1], y = (nx ? (l[0].y + l[0].h + nx[0].y) / 2 : l[0].y + l[0].h).toFixed(1); /* entre les lignes */ svgEl("path", { class: "riv", d: `M${l[0].x.toFixed(1)},${y} L${Math.max(...l.map(w => w.right)).toFixed(1)},${y}` }, svg); glued++; } });   // mots collés : rivière horizontale
+    gaps.forEach((row, j) => { const avg = row.length ? row.reduce((s, g) => s + g.w, 0) / row.length : 1e9; if (avg < q.size * 0.12) { const l = lines[j], nx = lines[j + 1], y = (nx ? (l[0].y + l[0].h + nx[0].y) / 2 : l[0].y + l[0].h).toFixed(1); /* entre les lignes */ { /* rivière horizontale organique : passe par chaque espace entre les mots en ondulant entre les deux lignes */
+        const amp = q.size * 0.18, xs = [l[0].x, ...row.map(g => g.x), Math.max(...l.map(w => w.right))];
+        const pts = xs.map((x, i) => [x, +y + (i === 0 || i === xs.length - 1 ? 0 : Math.sin(i * 1.7 + j) * amp)]);
+        let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) { const p0 = pts[i - 1], p1 = pts[i], mx = (p0[0] + p1[0]) / 2; d += ` C${mx.toFixed(1)},${p0[1].toFixed(1)} ${mx.toFixed(1)},${p1[1].toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`; }
+        svgEl("path", { class: "riv", d }, svg); } glued++; } });   // mots collés : rivière horizontale
     // rivières : trait continu qui part de rien et coule de haut en bas, puis recommence
     if ((rivers || glued) && c.live) {
         const ps = [...svg.querySelectorAll("path")].map(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; return { p, L }; });
@@ -1272,7 +1278,8 @@ function layoutCtrls() {
             const row = el("div", "btns", box);
             cd.buttons.forEach(bd => { const bt = el("button", "opt", row); bt.type = "button"; bt.title = bd.title || ""; bt.appendChild(bd.svg); bt.setAttribute("aria-pressed", bd.pressed ? "true" : "false"); bt.disabled = done || bd.disabled; bt.onclick = bd.click; });
             const w = cd.buttons.length * 51 + (cd.buttons.length - 1) * 10;
-            Object.assign(row.style, { left: Math.round(x0 - s.left + (w0 - w) / 2) + "px", top: (bottom + 20 - BTN) + "px" });   // 10 px au-dessus de Check, comme l'écart entre les boutons
+            const cr = $("check").getBoundingClientRect();   // centrés sur le bouton Check
+            Object.assign(row.style, { left: Math.round(cr.left + cr.width / 2 - s.left - w / 2) + "px", top: (bottom + 20 - BTN) + "px" });   // 10 px au-dessus de Check, comme l'écart entre les boutons
             return;
         }
         const inp = el("input", "", box);
