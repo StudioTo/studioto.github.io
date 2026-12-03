@@ -585,7 +585,7 @@ const PENCIL = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http:/
 let ANIM = 0;
 
 // 1. saccades : une saccade à la fois, comme une même quantité de liquide dans une longue paille
-const SACC = { liquid: 46, speed: 226, hump: 1.56 };   // 15 % plus lent, ampleur verticale +20 %
+const SACC = { liquid: 46, speed: 226, hump: 1.56, ease: 0.25 };   // ease : part de l'ease in-out (0 = linéaire, 1 = complet)   // 15 % plus lent, ampleur verticale +20 %
 R.saccades = c => {
     const { q, v, root, a, live } = c, [ws, lh] = v;
     const W = Math.min(q.width, a.width), x = Math.round((a.width - W) / 2);
@@ -637,7 +637,7 @@ R.saccades = c => {
             // chaque saccade : départ et arrivée en douceur (ease in-out) sur le mot
             const T = (now - t0) / 1000 * SACC.speed;
             let D = T;
-            if (T < S) { const sg = segs.find(s2 => T < s2.S + s2.P) || segs[segs.length - 1], u = (T - sg.S) / sg.P, e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; D = sg.S + sg.P * e; }
+            if (T < S) { const sg = segs.find(s2 => T < s2.S + s2.P) || segs[segs.length - 1], u = (T - sg.S) / sg.P, e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; D = sg.S + sg.P * (u + SACC.ease * (e - u)); }
             segs.forEach(sg => { const d = D - sg.S; sg.path.style.visibility = d > 0 && d < sg.P + SACC.liquid ? "visible" : "hidden"; sg.path.style.strokeDashoffset = SACC.liquid - d; });
             if (D > total + 0.7 * SACC.speed) t0 = now;
             requestAnimationFrame(frameFn);
