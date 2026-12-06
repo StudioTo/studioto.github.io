@@ -463,12 +463,12 @@ const UNIT = ROW + CAP;
 function stackH(q) { return q.rows === 0 ? 0 : q.btn ? BTN : (q.rows || 1) * UNIT + ((q.rows || 1) - 1) * ROWGAP; }
 function ctrlBottom() {   // bas de la pile de réglages, en coordonnées de la scène : 30 px au-dessus du bouton Check
     const s = $("ctrls").getBoundingClientRect();
-    return Math.round($("check").getBoundingClientRect().top - s.top - 30);
+    return Math.round($("check").getBoundingClientRect().top - s.top - 10);
 }
 function area(q) {
     const f = field.getBoundingClientRect(), s = $("ctrls").getBoundingClientRect();
     const top = Math.round($("hint-text").getBoundingClientRect().bottom - f.top + 56);   // même marge qu'au-dessus des curseurs
-    const bottom = Math.round(ctrlBottom() + s.top - f.top - stackH(q) - (stackH(q) ? 56 : 30));   // place pour la valeur au-dessus du curseur
+    const bottom = Math.round(ctrlBottom() + s.top - f.top - stackH(q) - (stackH(q) ? 56 : 50));   // place pour la valeur au-dessus du curseur
     const width = Math.round(f.width - 120);
     const col = (width - 11 * G) / 12;
     return { top, height: bottom - top, width, span: (i, n) => ({ x: Math.round(i * (col + G)), w: Math.round(n * col + (n - 1) * G) }) };
@@ -977,12 +977,12 @@ function smallCols(c, startPos, size, fromCol) {
 }
 // 13. alignement géométrique vs optique (hauteur) : le haut des capitales du grand texte doit s'aligner
 //     sur le haut des capitales de la première ligne du petit texte (même ligne de tête) — on règle la position verticale
-function capTop(weight, size, lhpx) {   // distance du haut de la ligne au haut des capitales
-    const m = measure(`${weight} ${size}px ${HELV}`, "H");
+function capTop(weight, size, lhpx, fam = HELV) {   // distance du haut de la ligne au haut des capitales
+    const m = measure(`${weight} ${size}px ${fam}`, "H");
     return (lhpx - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
 }
 R.hangx = c => {
-    const { q, v, root, a } = c, cw = col12(q.small, HELV), [sp, c0, c1] = row(a, [Math.round(q.size * 11), cw, cw], [4 * G, G]), base = q.base;
+    const { q, v, root, a } = c, cw = col12(q.small, TIMES), [sp, c0, c1] = row(a, [Math.round(q.size * 11), cw, cw], [4 * G, G]), base = q.base;
     const blh = Math.round(q.size * LH), slh = Math.round(q.small * LH);
     const bh = Math.floor((a.height * 0.6) / blh) * blh;
     const b = blk(root, sp.x, base + v, sp.w, bh, { fontFamily: HELV, fontWeight: "700", fontSize: q.size + "px", lineHeight: blh + "px" });
@@ -992,15 +992,15 @@ R.hangx = c => {
     { const st = c.start; let [p, w] = r0.end; let found = null;
       while (p > st[0] || (p === st[0] && w > st[1])) { if (w === 0) { p--; w = wordsOf(p).length; continue; } if (/[.!?…][»)]?$/.test(wordsOf(p)[w - 1])) { found = [p, w]; break; } w--; }
       if (found) { renderRange(b, st, found, { noIndent: true }); r0 = { end: sentenceStart(found[1] >= wordsOf(found[0]).length ? [found[0] + 1, 0] : found) }; } }
-    const blocks = [c0, c1].map(s => blk(root, s.x, 0, s.w, a.height, { fontFamily: HELV, fontSize: q.small + "px", lineHeight: slh + "px", textAlign: "justify" }));
+    const blocks = [c0, c1].map(s => blk(root, s.x, 0, s.w, a.height, { fontFamily: TIMES, fontSize: q.small + "px", lineHeight: slh + "px", textAlign: "justify" }));
     blocks.forEach(bk => bk.lang = "fr");
     const r = flow(blocks, narrFrom(r0.end), { narr: true, minWords: 30 });
     { const f = blocks[0].querySelector("p"); if (f) f.classList.remove("ind"); }   // 1er paragraphe complet, sans retrait de 1re ligne
     // longs paragraphes de récit (lignes pleines)
     // repère rouge : ligne horizontale au haut des capitales de la 1re ligne des colonnes, sur toute la largeur
-    { const y = Math.round(capTop(400, q.small, slh)) + 0.5, g = svgEl("svg", { class: "over guide", width: a.width, height: a.height }, root);
+    { const y = Math.round(capTop(400, q.small, slh, TIMES)) + 0.5, g = svgEl("svg", { class: "over guide", width: a.width, height: a.height }, root);
       svgEl("line", { class: "grid", x1: sp.x, x2: c1.x + c1.w, y1: y, y2: y }, g); }
-    const target = q.okEm !== undefined ? Math.round(q.okEm * q.size) : capTop(400, q.small, slh) - capTop(700, q.size, blh) - base;   // bonne réponse fixée en em (réglée à l'œil)   // valeur de v qui aligne les deux lignes de tête
+    const target = q.okEm !== undefined ? Math.round(q.okEm * q.size) : capTop(400, q.small, slh, TIMES) - capTop(700, q.size, blh) - base;   // bonne réponse fixée en em (réglée à l'œil)   // valeur de v qui aligne les deux lignes de tête
     return { end: r.end, info: { target }, ctrls: [{ target: b, min: q.min, max: q.max, step: 1, get: () => valueOf(c.i), set: x => setValue(c.i, x) }] };
 };
 // 14. alignement géométrique vs optique (droite) : ponctuation suspendue en fin de ligne d'un titre aligné à droite
@@ -1011,12 +1011,12 @@ R.hangr = c => {
     // le titre laisse toujours au moins 8 lignes de texte courant en dessous
     const QL = Math.max(2, Math.min(q.lines, Math.floor((a.height - 8 * Math.round(q.small * LH) - q.size * 1.8) / (q.size * LH))));
     // le titre se termine à la fin d'une phrase ; le texte en dessous commence la phrase suivante
-    { const SENT = /[.!?…][»)]?$/;
+    { const SENT = /[.!?…][»)]?$/, QO = s => (s.match(/«/g) || []).length - (s.match(/»/g) || []).length;   // guillemets ouverts − fermés
       let [p, w] = narrFrom(c.start), ws = wordsOf(p);
       // cherche un début de phrase dont la phrase tient dans QL lignes (quitte à sauter un peu de texte)
-      const fits1 = (pp, ww) => { const W2 = wordsOf(pp); let cur = [], n = 0; for (let k = ww; k < W2.length; k++) { const tryL = cur.concat(W2[k]).join(" ").toUpperCase();
+      const fits1 = (pp, ww) => { const W2 = wordsOf(pp); let cur = [], n = 0, qo = 0; for (let k = ww; k < W2.length; k++) { qo += QO(W2[k]); const tryL = cur.concat(W2[k]).join(" ").toUpperCase();
           if (cur.length && measure(font, tryL).width > sp.w) { n++; cur = []; } cur.push(W2[k]); if (/[,;:.!?…»]$/.test(W2[k])) { n++; cur = []; }
-          if (SENT.test(W2[k])) return n + (cur.length ? 1 : 0) <= QL; if (n >= QL) return false; } return false; };
+          if (SENT.test(W2[k]) && qo <= 0) return n + (cur.length ? 1 : 0) <= QL; if (n >= QL) return false; } return false; };   // pas de fin de phrase dans des guillemets ouverts
       for (let guard = 0; guard < 400 && !fits1(p, w); guard++) {
           const W2 = wordsOf(p); let k = w; while (k < W2.length && !SENT.test(W2[k])) k++;
           if (k + 1 < W2.length) w = k + 1; else { p++; while (p < TEXT.length && (isDial(p) || wordsOf(p).length < 8)) p++; w = 0; }
@@ -1027,7 +1027,7 @@ R.hangr = c => {
           cur.push(ws[k]); if (/[,;:.!?…»]$/.test(ws[k])) { L.push(cur.join(" ")); cur = []; } }
           if (cur.length) L.push(cur.join(" ")); return L; };
       let best = null;
-      for (let k = w; k < ws.length; k++) if (SENT.test(ws[k])) { const L = build1(k + 1); if (L.length <= QL) best = k + 1; else break; }
+      for (let k = w, qo = 0; k < ws.length; k++) if ((qo += QO(ws[k])) <= 0 && SENT.test(ws[k])) { const L = build1(k + 1); if (L.length <= QL) best = k + 1; else break; }
       if (best === null) { best = w; while (best < ws.length && build1(best + 1).length <= QL) best++; }
       cl.lines = build1(best);
       cl.end = best >= ws.length ? [p + 1, 0] : sentenceStart([p, best]); }
@@ -1452,7 +1452,7 @@ function layoutCtrls() {
             cd.buttons.forEach(bd => { const bt = el("button", "opt", row); bt.type = "button"; bt.title = bd.title || ""; bt.appendChild(bd.svg); bt.setAttribute("aria-pressed", bd.pressed ? "true" : "false"); bt.disabled = done || bd.disabled; bt.onclick = bd.click; });
             const w = cd.buttons.length * 51 + (cd.buttons.length - 1) * 10;
             const cr = $("check").getBoundingClientRect();   // centrés sur le bouton Check
-            Object.assign(row.style, { left: Math.round(cr.left + cr.width / 2 - s.left - w / 2) + "px", top: (bottom + 20 - BTN) + "px" });   // 10 px au-dessus de Check, comme l'écart entre les boutons
+            Object.assign(row.style, { left: Math.round(cr.left + cr.width / 2 - s.left - w / 2) + "px", top: (bottom - BTN) + "px" });   // 10 px au-dessus de Check, comme l'écart entre les boutons
             return;
         }
         const inp = el("input", "", box);
