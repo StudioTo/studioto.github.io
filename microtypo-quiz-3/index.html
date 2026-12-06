@@ -463,12 +463,12 @@ const UNIT = ROW + CAP;
 function stackH(q) { return q.rows === 0 ? 0 : q.btn ? BTN : (q.rows || 1) * UNIT + ((q.rows || 1) - 1) * ROWGAP; }
 function ctrlBottom() {   // bas de la pile de réglages, en coordonnées de la scène : 30 px au-dessus du bouton Check
     const s = $("ctrls").getBoundingClientRect();
-    return Math.round($("check").getBoundingClientRect().top - s.top - 10);
+    return Math.round($("check").getBoundingClientRect().top - s.top - 30);
 }
 function area(q) {
     const f = field.getBoundingClientRect(), s = $("ctrls").getBoundingClientRect();
     const top = Math.round($("hint-text").getBoundingClientRect().bottom - f.top + 56);   // même marge qu'au-dessus des curseurs
-    const bottom = Math.round(ctrlBottom() + s.top - f.top - stackH(q) - (stackH(q) ? 56 : 50));   // place pour la valeur au-dessus du curseur
+    const bottom = Math.round(ctrlBottom() + s.top - f.top - stackH(q) - (stackH(q) ? 56 : 30));   // place pour la valeur au-dessus du curseur
     const width = Math.round(f.width - 120);
     const col = (width - 11 * G) / 12;
     return { top, height: bottom - top, width, span: (i, n) => ({ x: Math.round(i * (col + G)), w: Math.round(n * col + (n - 1) * G) }) };
@@ -1452,7 +1452,7 @@ function layoutCtrls() {
             cd.buttons.forEach(bd => { const bt = el("button", "opt", row); bt.type = "button"; bt.title = bd.title || ""; bt.appendChild(bd.svg); bt.setAttribute("aria-pressed", bd.pressed ? "true" : "false"); bt.disabled = done || bd.disabled; bt.onclick = bd.click; });
             const w = cd.buttons.length * 51 + (cd.buttons.length - 1) * 10;
             const cr = $("check").getBoundingClientRect();   // centrés sur le bouton Check
-            Object.assign(row.style, { left: Math.round(cr.left + cr.width / 2 - s.left - w / 2) + "px", top: (bottom - BTN) + "px" });   // 10 px au-dessus de Check, comme l'écart entre les boutons
+            Object.assign(row.style, { left: Math.round(cr.left + cr.width / 2 - s.left - w / 2) + "px", top: (bottom + 20 - BTN) + "px" });   // 10 px au-dessus de Check, comme l'écart entre les boutons
             return;
         }
         const inp = el("input", "", box);
@@ -1512,7 +1512,7 @@ function syncCtrls() {   // après un réglage : les autres curseurs gardent leu
 function hints(q) {
     // pastilles § + titre sur une ligne ; consigne (autre hiérarchie que les « ! ») en texte gris centré dessous, style des légendes des curseurs
     const hb = $("hint-text"); hb.innerHTML = ""; hb.style.fontSize = "";
-    Object.assign(hb.style, { flexDirection: "column", alignItems: "center", rowGap: "8px" });
+    Object.assign(hb.style, { flexDirection: "column", alignItems: "center", rowGap: "28px" });   // écart pastilles → consigne = écart légende du curseur → Check
     const row = el("div", "", hb); Object.assign(row.style, { display: "flex", gap: "10px", justifyContent: "center", whiteSpace: "nowrap" });
     ["§ Principes typographiques", q.title].forEach(h => { el("span", "hint-pill", row).textContent = h; });
     let fs = 26;
