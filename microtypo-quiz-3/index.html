@@ -1510,16 +1510,16 @@ function syncCtrls() {   // après un réglage : les autres curseurs gardent leu
     (RES.ctrls || []).filter(cd => !cd.buttons).forEach((cd, k) => { if (ins[k] && document.activeElement !== ins[k]) ins[k].value = cd.get(); });
 }
 function hints(q) {
-    const hb = $("hint-text"); hb.innerHTML = ""; hb.style.fontSize = ""; hb.style.flexWrap = "wrap"; hb.style.rowGap = "5px";   // la ligne de rupture vide compte 2 écarts : 2 × 5 = 10 px
-    ["§ Principes typographiques", q.title].forEach(h => { el("span", "hint-pill", hb).textContent = h; });
+    // pastilles § + titre sur une ligne ; consigne (autre hiérarchie que les « ! ») en texte gris centré dessous, style des légendes des curseurs
+    const hb = $("hint-text"); hb.innerHTML = ""; hb.style.fontSize = "";
+    Object.assign(hb.style, { flexDirection: "column", alignItems: "center", rowGap: "8px" });
+    const row = el("div", "", hb); Object.assign(row.style, { display: "flex", gap: "10px", justifyContent: "center", whiteSpace: "nowrap" });
+    ["§ Principes typographiques", q.title].forEach(h => { el("span", "hint-pill", row).textContent = h; });
     let fs = 26;
-    while (hb.scrollWidth > hb.clientWidth + 1 && fs > 12) { fs--; hb.style.fontSize = fs + "px"; }
-    // consigne « ! » : sur sa propre ligne, même style ; réduite seule (px entiers) si elle ne tient pas
+    while (row.scrollWidth > hb.clientWidth + 1 && fs > 12) { fs--; hb.style.fontSize = fs + "px"; }
     if (q.hint) {
-        el("div", "", hb).style.flexBasis = "100%";
-        const p = el("span", "hint-pill", hb); p.textContent = "!\u00a0" + q.hint;
-        let hs = fs; p.style.fontSize = hs + "px"; p.style.whiteSpace = "nowrap";
-        while (p.scrollWidth > hb.clientWidth + 1 && hs > 12) { hs--; p.style.fontSize = hs + "px"; }
+        const p = el("div", "", hb); p.textContent = q.hint;
+        Object.assign(p.style, { fontSize: "17px", lineHeight: "20px", color: "darkgrey", textAlign: "center", whiteSpace: "nowrap" });
     }
 }
 function build() {
