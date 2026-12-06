@@ -854,7 +854,8 @@ R.emphase = c => {
     // bloc plein : récit en un seul paragraphe justifié, sans drapeau
     const b = blk(root, s0.x, 0, s0.w, a.height, { fontFamily: TIMES, fontSize: q.size + "px", lineHeight: q.lh, textAlign: "justify", textAlignLast: "justify" });
     // Helvetica : corps réduit (px entiers) pour avoir la même hauteur d'x que le Times
-    const xh = f => measure(`${q.size}px ${f}`, "x").actualBoundingBoxAscent, hx = Math.round(q.size * xh(TIMES) / xh(HELV));
+    const xh = (f, wt = 400) => measure(`${wt} 200px ${f}`, "x").actualBoundingBoxAscent;   // mesuré à 200 px : précis
+    const hxOf = wt => Math.round(q.size * xh(TIMES) / xh(HELV, wt));
     b.classList.add("inl"); b.lang = "fr";
     const r = flow([b], narrFrom(c.start), { narr: true, noIndent: true });
     const KEYS = new Set(q.keys.map(k => k.toLowerCase()));
@@ -866,7 +867,7 @@ R.emphase = c => {
     const picked = [];
     for (let k = 0; k < Math.min(q.count, hits.length); k++) { const o = hits[Math.round(k * (hits.length - 1) / Math.max(1, Math.min(q.count, hits.length) - 1))]; picked.push(o.w.parentNode.dataset.p + ":" + o.w.dataset.k); }
     const targets = new Set(picked), touched = !!state.touched[c.i];
-    b.querySelectorAll(".word").forEach(w => { if (targets.has(w.parentNode.dataset.p + ":" + w.dataset.k)) { Object.assign(w.style, EMPH[v]); if (EMPH[v].fontFamily === HELV) w.style.fontSize = hx + "px"; if (!touched) w.classList.add("em-mark"); } });
+    b.querySelectorAll(".word").forEach(w => { if (targets.has(w.parentNode.dataset.p + ":" + w.dataset.k)) { Object.assign(w.style, EMPH[v]); if (EMPH[v].fontFamily === HELV) w.style.fontSize = hxOf(EMPH[v].fontWeight || 400) + "px"; if (!touched) w.classList.add("em-mark"); } });
     return { end: r.end, ctrls: [{ target: b, min: 0, max: EMPH.length - 1, step: 1, get: () => valueOf(c.i), set: x => { state.touched[c.i] = true; setValue(c.i, x); } }] };
 };
 
