@@ -853,6 +853,8 @@ R.emphase = c => {
     const { q, v, root, a } = c, [s0] = row(a, [col12(q.size)], 0);
     // bloc plein : récit en un seul paragraphe justifié, sans drapeau
     const b = blk(root, s0.x, 0, s0.w, a.height, { fontFamily: TIMES, fontSize: q.size + "px", lineHeight: q.lh, textAlign: "justify", textAlignLast: "justify" });
+    // Helvetica : corps réduit (px entiers) pour avoir la même hauteur d'x que le Times
+    const xh = f => measure(`${q.size}px ${f}`, "x").actualBoundingBoxAscent, hx = Math.round(q.size * xh(TIMES) / xh(HELV));
     b.classList.add("inl"); b.lang = "fr";
     const r = flow([b], narrFrom(c.start), { narr: true, noIndent: true });
     const KEYS = new Set(q.keys.map(k => k.toLowerCase()));
@@ -864,7 +866,7 @@ R.emphase = c => {
     const picked = [];
     for (let k = 0; k < Math.min(q.count, hits.length); k++) { const o = hits[Math.round(k * (hits.length - 1) / Math.max(1, Math.min(q.count, hits.length) - 1))]; picked.push(o.w.parentNode.dataset.p + ":" + o.w.dataset.k); }
     const targets = new Set(picked), touched = !!state.touched[c.i];
-    b.querySelectorAll(".word").forEach(w => { if (targets.has(w.parentNode.dataset.p + ":" + w.dataset.k)) { Object.assign(w.style, EMPH[v]); if (!touched) w.classList.add("em-mark"); } });
+    b.querySelectorAll(".word").forEach(w => { if (targets.has(w.parentNode.dataset.p + ":" + w.dataset.k)) { Object.assign(w.style, EMPH[v]); if (EMPH[v].fontFamily === HELV) w.style.fontSize = hx + "px"; if (!touched) w.classList.add("em-mark"); } });
     return { end: r.end, ctrls: [{ target: b, min: 0, max: EMPH.length - 1, step: 1, get: () => valueOf(c.i), set: x => { state.touched[c.i] = true; setValue(c.i, x); } }] };
 };
 
@@ -1347,17 +1349,24 @@ function correct(i, res) {
         case "rag": {   // contour fermé qui entoure le texte et suit le bord droit de chaque ligne (à une tolérance près)
             const pts = info.pts || [], tol = info.tol;
             if (pts.length < 20) return false;
-            if (Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) > 3 * tol) return false;
+            if (Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) > 6 * tol) return false;   // croquis : fermeture approximative
             const poly = pts.concat([pts[0]]);
             const xs = y => { const r = []; for (let k = 1; k < poly.length; k++) { const [x1, y1] = poly[k - 1], [x2, y2] = poly[k]; if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) r.push(x1 + (y - y1) / (y2 - y1) * (x2 - x1)); } return r; };
+            // bord droit : ce qui compte, c'est la FORME du drapeau (trous, encoche, flèche…).
+            // Le croquis peut passer plus ou moins loin du texte (écart moyen libre), mais ses creux et ses bosses
+            // doivent suivre ceux des fins de ligne : écart de chaque ligne à l'écart médian ≤ 1,5 interligne.
+            const d = [];
             for (const l of info.ends) {
                 const r = xs(l.y); if (r.length < 2) return false;
                 const xr = Math.max(...r), xl = Math.min(...r);
-                if (xl > 0 || xl < -2 * tol) return false;          // bord gauche : devant le texte, pas trop loin
-                if (xr < l.end - 2 || xr > l.end + tol) return false; // bord droit : suit la fin de la ligne
+                if (xl > info.lh || xl < -4 * tol) return false;          // bord gauche : devant le texte, pas trop loin
+                d.push(xr - l.end);
             }
+            { const s = d.slice().sort((x, y) => x - y), med = s[s.length >> 1];
+              if (med < -info.lh / 2 || med > 4 * info.lh) return false;
+              if (d.some(x => x < -info.lh || Math.abs(x - med) > 1.5 * info.lh)) return false; }
             const ys = pts.map(p => p[1]);
-            return Math.min(...ys) <= 0 && Math.min(...ys) >= -2 * tol && Math.max(...ys) >= info.bh && Math.max(...ys) <= info.bh + 2 * tol;
+            return Math.min(...ys) <= info.lh / 2 && Math.min(...ys) >= -4 * tol && Math.max(...ys) >= info.bh - info.lh / 2 && Math.max(...ys) <= info.bh + 4 * tol;   // très tolérant : un croquis à main levée suffit
         }
         case "ragedit": {
             if (Object.values(v || {}).some(k => k === "p" || k === "x")) return false;   // fin de paragraphe ou espace effacée : faux   // fin de paragraphe (retour) : faux, il faut un retour forcé (maj + retour)
