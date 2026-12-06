@@ -1298,7 +1298,7 @@ R.grid = c => {
     // régler l'interlignage du titre ne bouge que le titre, régler celui du texte ne bouge que le texte
     const base = (font, size, lh) => { const m = measure(`${font.w || 400} ${size}px ${font.f}`, "Hxg"); return (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent; };
     const Y0 = q.big, bBase = base({ f: TIMES }, q.small, bl), tBase = base({ f: HELV, w: 700 }, q.big, tl);
-    const ty = Math.round(Y0 - tBase), by = Math.round(Y0 - bBase);
+    const ty = Math.round(Y0 - tBase), by = Math.round(Y0 - bBase - bl);   // le texte commence une ligne plus haut : son haut s'aligne sur le haut du titre, sa 2e ligne de base partage celle du titre
     const tb = blk(root, big.x, ty, big.w, a.height - ty, { fontFamily: HELV, fontWeight: "700", fontSize: q.big + "px", lineHeight: tl + "px" });
     tb.classList.add("nocenterY");
     const st = narrFrom(c.start);
