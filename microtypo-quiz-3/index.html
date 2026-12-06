@@ -1468,8 +1468,8 @@ function layoutCtrls() {
         inp.type = "range"; inp.autocomplete = "off"; inp.setAttribute("autocomplete", "off"); inp.min = cd.min; inp.max = cd.max; inp.step = cd.step; inp.value = cd.get(); inp.disabled = done || !!cd.disabled;
         const w = Math.round(Math.min(360, Math.max(160, w0)));
         const g4 = q.rows === 4, GX = 40;   // 2 × 2 : deux colonnes centrées, 40 px entre elles
-        const left = g4 ? Math.round(x0 - s.left + w0 / 2 - (2 * w + GX) / 2 + (n % 2) * (w + GX)) : Math.round(x0 - s.left + (w0 - w) / 2);
-        const top = bottom - stackH(q) + (g4 ? Math.floor(n / 2) : n) * (UNIT + ROWGAP);
+        const left = g4 ? Math.round(x0 - s.left + w0 / 2 - (2 * w + GX) / 2 + Math.floor(n / 2) * (w + GX)) : Math.round(x0 - s.left + (w0 - w) / 2);
+        const top = bottom - stackH(q) + (g4 ? n % 2 : n) * (UNIT + ROWGAP);   // 2 × 2 : 1re colonne = curseurs 1 et 2, 2e colonne = 3 et 4
         Object.assign(inp.style, { width: w + "px", left: left + "px", top: top + "px" });
         const cap = el("div", "cap", box);
         cap.textContent = (q.cap || [])[si++] || "";
