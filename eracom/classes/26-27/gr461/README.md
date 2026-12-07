@@ -68,20 +68,23 @@ toc: false
 
 ⚠️ Évaluation ex. 2  
 📖 Guide du typographe romand  
-[📄 3.1 Ligne : règles de composition](../../../briefs/microtypography-composition/)
+[📄 3.1 Ligne : règles de composition](../../../briefs/microtypography-composition/)  
 
 ## 30.11.2026
 
+[📄 3.2 Ligne : règles de substitution](../../../briefs/microtypography-substitution/)  
+
 ## 07.12.2026
-[📄 3.2 Ligne : règles de substitution]()  
-[📄 3.3 Ligne : correction d’un texte]()
+ 
+[📄 3.3 Ligne : correction d’un texte](../../../briefs/microtypography-correction/)  
 
 ## 14.12.2026
 
 ⚠️ Évaluation ex. 3  
-📄 4\. Colonne : optimiser la lisibilité de textes dans différents formats
+📄 [4.1 Colonne : règles d’optimisation]()
 
 ## 21.12.2026
+📄 [4.2 Colonne : mise en page]()
 
 ## 28.12.2026
 
