@@ -53,7 +53,6 @@ const F = [
     ["onum", "Chiffres alignés aux bas de casse", "[1789] · [2026] · [0,6] %", "", "font-variant-numeric: oldstyle-nums;", "elzéviriens"],
     ["ordn", "Ordinaux", "1[er] août · 600[e] · 1[a] · 2[o]", "", "font-variant-numeric: ordinal;"],
     ["pnum", "Chiffres à chasse proportionnelle", "[1111] · [2026] · [0,6] %", "", "font-variant-numeric: proportional-nums;"],
-    ["sinf", "Inférieurs scientifiques", "H[2]O · CO[2] · C[8]H[10]N[4]O[2]", "", ""],
     ["smcp", "Petites capitales", "P[ierre]-S[imon] F[ournier]", "", "font-variant-caps: small-caps;"],
     ["subs", "Subscript", "F[1] = F[2] = 1 · x[0] · F[12] = 144", "", "font-variant-position: sub;", "indices"],
     ["sups", "Superscript", "relativité générale[1] · 2[e] · M[me]", "", "font-variant-position: super;", "exposants"],
