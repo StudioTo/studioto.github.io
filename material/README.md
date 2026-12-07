@@ -1,19 +1,21 @@
 ---
-title: "Outils"
+title: "Matériel"
 toc: true
+redirect_from:
+  - /tools/
 ---
 
-# Outils
+# Matériel
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Matériel](#matériel)
+- [Matériel](#matériel-1)
 
 <!-- /toc -->
 
 ## Matériel
 
-|![](https://studioto.github.io/media/tools/tech_materiel.jpg) |
+|![](https://studioto.github.io/media/material/tech_materiel.jpg) |
 |:---:|
 | Matériel pour le cours de typographie |
 

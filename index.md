@@ -54,7 +54,7 @@ Ressources for graphic design from [Tancrède Ottiger](mailto:studioto@ik.me) 
 | [Vocabulaire](/vocabulary) | #références | 💬 |
 | [*Table des caractères*](/character-table) | #références, #outil | 🧩 |
 | [*Table des fonctions OpenType*](/ot-function-table) | #références, #outil | 🔘 |
-| [Outils](/tools) | #technique | 🛠️ |
+| [Matériel](/material) | #technique | 🛠️ |
 | [Checklists](/checklists) | #technique, #outil | 📋 |
 | [Imprimantes](/printers) | #technique | 🖨️ |
 | [Typothèque](http://typo.eracom.ch/) | #technique | 🧰 |
@@ -64,6 +64,14 @@ Ressources for graphic design from [Tancrède Ottiger](mailto:studioto@ik.me) 
 | [Évaluation](/evaluation) | #cours, #outil | 💯 |
 | [Rendus](/submission) | #cours | 📫 |
 | [Règles](/rules) | #cours | ⚖️ |
+
+<!-- ticker
+  Pages mises en avant dans le ticker (bandeau fixe en bas de l'accueil) : une adresse par ligne,
+  telle qu'elle figure dans le tableau ci-dessus ; le titre est repris du tableau.
+/character-table
+/ot-function-table
+/evaluation
+-->
 
 <!---
 ## [Index Littérature Visuelle]()

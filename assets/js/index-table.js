@@ -135,3 +135,54 @@
   });
 
 })();
+
+/* ============================================================
+   Ticker de l’accueil (liste « <!-- ticker … --> » dans index.md)
+   - les liens sont répétés pour dépasser 2 fois la largeur, puis la piste est doublée :
+     l'animation (de -50 % à 0) boucle sans à-coup
+   - vitesse constante (~40 px/s) quelle que soit la longueur
+   - aligné sur la colonne de texte (même gauche, même largeur que le tableau)
+   ============================================================ */
+(function () {
+  // liste dans index.md : commentaire « <!-- ticker … --> », une adresse par ligne (ex. /evaluation) ;
+  // le titre de chaque page est repris de sa ligne dans le tableau de l'index
+  var body = document.querySelector(".markdown-body");
+  if (!body) return;
+  var w = document.createTreeWalker(body, NodeFilter.SHOW_COMMENT), n, src = null;
+  while ((n = w.nextNode())) if (/^\s*ticker\b/.test(n.nodeValue)) { src = n.nodeValue; break; }
+  if (!src) return;
+  var links = [];
+  src.split("\n").forEach(function (line) {
+    var path = line.trim();
+    if (!/^\//.test(path)) return;
+    var row = body.querySelector('table a[href="' + path + '"]');
+    var a = document.createElement("a");
+    a.href = path;
+    a.textContent = row ? row.textContent.trim() : path;
+    links.push(a);
+  });
+  if (!links.length) return;
+  var t = document.createElement("div");
+  t.className = "ticker";
+  t.setAttribute("aria-label", "À voir");
+  document.body.appendChild(t);
+  var track = document.createElement("div");
+  track.className = "ticker-track";
+  t.appendChild(track);
+
+  function build() {
+    var r = body.getBoundingClientRect(), cs = getComputedStyle(body);
+    var left = Math.round(r.left + parseFloat(cs.paddingLeft)), width = Math.round(r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    t.style.left = left + "px";
+    t.style.width = width + "px";
+    track.innerHTML = "";
+    var half = document.createElement("span");
+    do { links.forEach(function (a) { half.appendChild(a.cloneNode(true)); }); track.appendChild(half); }
+    while (half.offsetWidth < width && half.childNodes.length < 200);
+    track.appendChild(half.cloneNode(true));   // 2e moitié identique
+    track.style.setProperty("--ticker-dur", Math.round(half.offsetWidth / 40) + "s");
+  }
+  build();
+  var tm;
+  window.addEventListener("resize", function () { clearTimeout(tm); tm = setTimeout(build, 150); });
+})();

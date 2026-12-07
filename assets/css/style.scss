@@ -763,3 +763,41 @@ html[data-page="/"] .markdown-body table tr:hover .index-emoji,
 html[data-page="/"] .markdown-body table tr:focus-within .index-emoji {
   opacity: 1;
 }
+
+/* ---------- Ticker de l'accueil : bandeau fixe en bas, une ligne de l'index entre 2 filets ----------
+   défile lentement de gauche à droite ; survol : arrêt, le lien survolé passe en romain.
+   Position et largeur alignées sur la colonne de texte par index-table.js */
+.ticker {
+  position: fixed;
+  bottom: 0;
+  z-index: 4;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: var(--line-gap) 0;
+  font-size: var(--index-title-size);
+  line-height: 30px;
+  background: #fff;
+  border-top: var(--line);
+  border-bottom: var(--line);
+  box-shadow: -40px 0 0 #fff, 40px 0 0 #fff;
+}
+.ticker-track {
+  display: inline-block;
+  animation: ticker-lr var(--ticker-dur, 60s) linear infinite;
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker a {
+  display: inline-block;
+  margin-right: 60px;
+  font-style: italic;
+  color: inherit;
+  text-decoration: none;
+}
+.ticker a:hover { font-style: normal; }
+/* de gauche à droite : la piste (contenu en double) part d'une moitié décalée à gauche */
+@keyframes ticker-lr {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+html[data-page="/"] .markdown-body { padding-bottom: 120px; }   /* la dernière ligne de l'index ne passe pas sous le ticker */
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
