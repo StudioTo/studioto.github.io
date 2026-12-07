@@ -1349,27 +1349,11 @@ function correct(i, res) {
         case "align4": return q.answer.every((x, k) => v[k] === x);
         case "hangx": return Math.abs(v - info.target) <= 1;
         case "hangr": return info.punct.every((w, k) => { const x = v[k] || 0; return w ? (x >= w * 0.5 && x <= w * 1.6) : Math.abs(x) < 0.03; });
-        case "rag": {   // contour fermé qui entoure le texte et suit le bord droit de chaque ligne (à une tolérance près)
-            const pts = info.pts || [], tol = info.tol;
-            if (pts.length < 20) return false;
-            if (Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) > 6 * tol) return false;   // croquis : fermeture approximative
-            const poly = pts.concat([pts[0]]);
-            const xs = y => { const r = []; for (let k = 1; k < poly.length; k++) { const [x1, y1] = poly[k - 1], [x2, y2] = poly[k]; if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) r.push(x1 + (y - y1) / (y2 - y1) * (x2 - x1)); } return r; };
-            // bord droit : ce qui compte, c'est la FORME du drapeau (trous, encoche, flèche…).
-            // Le croquis peut passer plus ou moins loin du texte (écart moyen libre), mais ses creux et ses bosses
-            // doivent suivre ceux des fins de ligne : écart de chaque ligne à l'écart médian ≤ 1,5 interligne.
-            const d = [];
-            for (const l of info.ends) {
-                const r = xs(l.y); if (r.length < 2) return false;
-                const xr = Math.max(...r), xl = Math.min(...r);
-                if (xl > info.lh || xl < -4 * tol) return false;          // bord gauche : devant le texte, pas trop loin
-                d.push(xr - l.end);
-            }
-            { const s = d.slice().sort((x, y) => x - y), med = s[s.length >> 1];
-              if (med < -info.lh / 2 || med > 4 * info.lh) return false;
-              if (d.some(x => x < -info.lh || Math.abs(x - med) > 1.5 * info.lh)) return false; }
-            const ys = pts.map(p => p[1]);
-            return Math.min(...ys) <= info.lh / 2 && Math.min(...ys) >= -4 * tol && Math.max(...ys) >= info.bh - info.lh / 2 && Math.max(...ys) <= info.bh + 4 * tol;   // très tolérant : un croquis à main levée suffit
+        case "rag": {   // simple : un tracé qui fait le tour du bloc (fermé ou non, précis ou non) ; le but est d'habituer l'œil à la forme du drapeau
+            const pts = info.pts || [];
+            if (pts.length < 10) return false;
+            const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), maxEnd = Math.max(...info.ends.map(l => l.end));
+            return Math.min(...xs) <= info.lh && Math.max(...xs) >= maxEnd - info.lh && Math.min(...ys) <= info.lh && Math.max(...ys) >= info.bh - info.lh;
         }
         case "ragedit": {
             if (Object.values(v || {}).some(k => k === "p" || k === "x")) return false;   // fin de paragraphe ou espace effacée : faux   // fin de paragraphe (retour) : faux, il faut un retour forcé (maj + retour)
