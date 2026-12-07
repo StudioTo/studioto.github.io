@@ -102,7 +102,7 @@ d) Finaliser les tracés pour la production / la distribution
 
 ## 21.12.2026
 
-6\. Développer 5 nouvelles lettres minuscules  
+6\. Développer 5 glyphes supplémentaires
 
 ## 28.12.2026
 

@@ -32,7 +32,7 @@ Recomposer un lettrage dans un logiciel de dessin vectoriel
     c. [Les basiques du dessin vectoriel 2](https://www.youtube.com/watch?v=Bq9Y2PjxlsU)  
     d. [Les basiques du dessin vectoriel 3](https://www.youtube.com/watch?v=ZSkRaxJCXFk)  
 
-6. Développer 5 nouvelles lettres minuscules qui ne sont pas présentes dans le lettrage d’origine  
+6. Développer 5 glyphes supplémentaires qui ne sont pas présents dans le lettrage d’origine (majuscules ou minuscules)  
 
 7. Exporter la police dans le dossier *fonts* de Adobe  
 
