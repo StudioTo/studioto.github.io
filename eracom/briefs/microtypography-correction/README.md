@@ -7,11 +7,8 @@ toc: false
 
 ## Brief
 
-Identifier et corriger les erreurs de microtypographie  
-
-1. Compléter le [quiz de microtypo 2](../../../microtypo-quiz-3/) en se basant sur le Guide du typographe romand
-2. Prenez une capture d’écran de votre résultat (backup)
-3. Envoyer votre résultat
+1. Identifier et corriger les erreurs de microtypographie dans le fichier InDesign qui a été transmis  
+2. Pour être noté : venir présenter son fichier (facultatif)
 
 ## Ressources
 
