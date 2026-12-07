@@ -25,10 +25,12 @@ Recomposer un lettrage dans un logiciel de dessin vectoriel
     c. Ouvrir le fichier de license dans Glyphs pour enregistrer le logiciel
     d. Supprimer le fichier de license
 
-5. Dans Glyphs, re-dessiner séparément chaque caractère du lettrage en respectant les normes de dessin vectoriel
+5. Dans Glyphs, re-dessiner séparément chaque caractère du lettrage en respectant les normes de dessin vectoriel en suivant les tutoriels suivants
 
-    a. Installer Glyphs
-    b. Actier
+    a. [Les basiques de la digitalisation](https://www.youtube.com/watch?v=n3XT3MeWEOk)
+    b. [Les basiques du dessin vectoriel 1](https://www.youtube.com/watch?v=7GIozeOaQ6s)
+    c. [Les basiques du dessin vectoriel 2](https://www.youtube.com/watch?v=Bq9Y2PjxlsU)
+    d. [Les basiques du dessin vectoriel 3](https://www.youtube.com/watch?v=ZSkRaxJCXFk)
 
 6. Développer 5 nouvelles lettres minuscules qui ne sont pas présentes dans le lettrage d’origine
 
@@ -43,7 +45,12 @@ Recomposer un lettrage dans un logiciel de dessin vectoriel
 ## Ressources
 
 ✉️ Gazette de Lausanne (pdf)  
-📎 [Checklists](../../../checklists/)  
+
+🎥 [Tutoriels de Glyphs](https://glyphsapp.com/learn)  
+📖 [Manuel d’utilisation de Glyphs](https://handbook.glyphsapp.com)  
+
+📎 [Dessin vectoriel](../../../vector-drawing/)  
+📎 [Dessin vectoriel debug](../../../vector-debug/)  
 
 ## Objectifs
 
