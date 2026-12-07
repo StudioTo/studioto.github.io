@@ -60,7 +60,7 @@ toc: false
 
 ⚠️ Évaluation ex. 2  
 📖 Guide du typographe romand  
-[📄 3.1 Ligne : règles de composition](../../../briefs/microtypography-caracters/)
+[📄 3.1 Ligne : règles de composition](../../../briefs/microtypography-composition/)
 
 ## 24.11.2026
 

@@ -446,6 +446,8 @@ async function isCorrect(i, t) {
 // Le code = n° du quiz - nom encodé - questions réussies - empreinte (XOR des secrets, liée au nom, 50 bits).
 // La page de contrôle (avec la clé de l'enseignant) recalcule l'empreinte : un code modifié est invalide.
 const QUIZ = 2;
+// [numéro fixe, sel, texte, contrôle(s), masque(s), fonctions libres] des versions précédentes (ne jamais retirer une entrée)
+const LEGACY = [[33, "202d624e724b", "défaut\t0123456789\nalignés aux capitales\t0123456789\nalignés aux bas de casse\t0123456789\nalignés aux petites capitales\t0123456789", "8f9e70cce1c2f842c2f3e70585a6f8e3", "45937fcef6c2de2663ef565723e0bb89", 0], [37, "488542cd43a9", "défaut\t({[bas de casse]})\ncapitales\t({[CAPITALES]})\npetites-capitales\t({[Petites Capitales]})\ntout en petites-capitales\t({[Petites Capitales]})", "93c30f49c7fa520652cf0f269f2230a1", "898487beb7ba95d0aab7f3ac7849a982", 0]];
 const MAIL = "studioto@ik.me", MAIL_SUBJECT = "MicroTypo 2 Score";
 const MASK_AT = 6;      // position des masques dans chaque question
 const M50 = (1n << 50n) - 1n;
@@ -467,6 +469,19 @@ async function verifyAll() {
         const salt = QUESTIONS[i][2];
         const t = state.answers[salt];
         if (typeof t === "string" && await isCorrect(i, t)) { solved.add(i); clean[salt] = t; }
+    }
+    // anciennes versions de questions dont le texte a changé : une réussite enregistrée avec l'ancien texte reste valable
+    for (const [num, salt, text, check, mask, free] of LEGACY) {
+        const i = QUESTIONS.findIndex(q => q[4] === num), t = state.answers[salt];
+        if (i < 0 || solved.has(i) || typeof t !== "string") continue;
+        const m = decodeMasks(t, text.length);
+        if (free) { const [fr, ft] = free, clr = ft.reduce((x, f) => x | BIT[f], 0); m.forEach((v, k) => { if (!fr.some(([p, q]) => k >= p && k < q)) m[k] = v & ~clr; }); }
+        const proof = await sha256(salt + "|" + glyphString(text, m));
+        const k = [].concat(check).indexOf((await sha256(proof)).slice(0, 32));
+        if (k < 0) continue;
+        const mk = [].concat(mask)[k];
+        if (mk) { const secret = xorHex(mk, (await sha256("mask|" + proof)).slice(0, 32)); vals.set(num, BigInt("0x" + (await sha256(secret + "|" + nameCode(state.name))).slice(0, 13)) & M50); }
+        solved.add(i); clean[salt] = t;
     }
     state.answers = clean;
     // questions réussies reprises d'un code de sauvegarde (par numéro fixe)

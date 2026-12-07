@@ -1,13 +1,13 @@
 ---
-title: "Microtypographie : substitutions"
+title: "Macrotypographie : optimisation"
 toc: false
 ---
 
-# Microtypographie : substitutions
+# Macrotypographie : optimisation
 
 ## Brief
 
-Appliquer les règles de microtypographie  
+Appliquer les règles de macrotypographie  
 Travail individuel
 
 1. Compléter le [quiz de microtypo 2](../../../microtypo-quiz-3/) en se basant sur le Guide du typographe romand
