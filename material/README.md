@@ -1,8 +1,6 @@
 ---
 title: "Matériel"
 toc: true
-redirect_from:
-  - /tools/
 ---
 
 # Matériel
