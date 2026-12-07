@@ -721,10 +721,10 @@ R.tracking = c => {
     // tout doit tenir dans la zone (entre la consigne et les curseurs) : on resserre d'abord l'interligne (1,6 → 1,1 au minimum),
     // puis, s'il le faut encore, on réduit les corps (px entiers)
     // les petites lignes (≤ 26 px) gardent au moins 1,35 × leur corps : seules les grandes se resserrent
-    const lhOf = (s, f, k) => Math.round(s * (s <= 26 ? Math.max(f, 1.35) : f) * (k === 0 ? 1.2 : 1));
-    const tot = (sz, f) => sz.reduce((t2, s, k) => t2 + lhOf(s, f, k), 0);
+    const lhOf = (s, f) => Math.round(s * f);   // même rapport interligne / corps pour toutes les lignes : écarts graduels
+    const tot = (sz, f) => sz.reduce((t2, s) => t2 + lhOf(s, f), 0);
     let LF = 1.6, SZ = q.sizes.slice();
-    while (LF > 1.1 && tot(SZ, LF) > a.height) LF = Math.round((LF - 0.05) * 100) / 100;
+    while (LF > 1.15 && tot(SZ, LF) > a.height) LF = Math.round((LF - 0.05) * 100) / 100;
     for (let g = 0; g < 50 && tot(SZ, LF) > a.height; g++) { const k = a.height / tot(SZ, LF); SZ = SZ.map(s => Math.max(12, Math.floor(s * Math.min(k, 0.98)))); }
     // une phrase complète par ligne (pas de texte continu justifié) : centrée, non justifiée, elle peut dépasser de la colonne ;
     // phrases choisies dans l'ordre du texte, de longueur adaptée à chaque corps (mesurée sans interlettrage : le texte ne change pas en réglant)
@@ -738,13 +738,17 @@ R.tracking = c => {
     }
     let si = 0, last = c.start;
     const blocks = SZ.map((s, k) => {
-        const h = lhOf(s, LF, k);   // +20 % entre les 2 premières lignes
+        const h = lhOf(s, LF);
+        // phrase plus longue que la colonne (même avec l'interlettrage le plus serré) : centrée, elle déborde des deux côtés,
+        // coupée par la colonne avec un fondu blanc à gauche et à droite : la ligne a l'air justifiée, comme un pavé
         const fits = (o, lo, hi) => { const w = measure(`${s}px ${TIMES}`, o.txt).width; return w >= lo * sp.w && w <= hi * sp.w; };
         let pick = -1;
-        for (let n = si; n < sents.length && pick < 0; n++) if (fits(sents[n], 0.6, 1.05)) pick = n;
-        for (let n = si; n < sents.length && pick < 0; n++) if (fits(sents[n], 0.2, 1.2)) pick = n;
-        const b = blk(root, Math.round(sp.x + sp.w / 2), y, 10, h, { fontFamily: TIMES, fontSize: s + "px", lineHeight: h + "px", letterSpacing: (v[k] / 1000) + "em", textAlign: "center", whiteSpace: "nowrap", width: "max-content", transform: "translateX(-50%)", overflow: "visible" });
-        if (pick >= 0) { renderRangeInto(b, sents[pick].a, sents[pick].b, { noIndent: true }); si = pick + 1; last = sents[pick].b; }
+        for (let n = si; n < sents.length && pick < 0; n++) if (fits(sents[n], 1.25, 2.2)) pick = n;
+        for (let n = si; n < sents.length && pick < 0; n++) if (fits(sents[n], 1.1, 4)) pick = n;
+        const fade = "linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent)";
+        const b = blk(root, sp.x, y, sp.w, h, { fontFamily: TIMES, fontSize: s + "px", lineHeight: h + "px", letterSpacing: (v[k] / 1000) + "em", whiteSpace: "nowrap", overflow: "hidden", maskImage: fade, webkitMaskImage: fade });
+        const inner = el("div", "", b); Object.assign(inner.style, { position: "absolute", left: "50%", top: "0", transform: "translateX(-50%)", whiteSpace: "nowrap" });
+        if (pick >= 0) { renderRangeInto(inner, sents[pick].a, sents[pick].b, { noIndent: true }); si = pick + 1; last = sents[pick].b; }
         b.classList.add("pick", "inl");
         if (sel === k) b.classList.add("sel-on");
         b.onclick = () => { if (state.solved[c.i]) return; state.sel[c.i] = k; save(); build(); };
