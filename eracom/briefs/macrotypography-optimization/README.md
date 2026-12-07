@@ -10,14 +10,14 @@ toc: false
 Appliquer les règles de macrotypographie  
 Travail individuel
 
-1. Compléter le [quiz de microtypo 2](../../../microtypo-quiz-3/) en se basant sur le Guide du typographe romand
+1. Compléter le [quiz de microtypo 3](../../../microtypo-quiz-3/) en se basant sur le Guide du typographe romand
 2. Prenez une capture d’écran de votre résultat (backup)
 3. Envoyer votre résultat
 
 ## Ressources
 
 📖 Guide du typographe romand  
-📎 [Microtypographie](../../../column-macro-typography/)   
+📎 [Macrotypographie](../../../column-macro-typography/)   
 
 ## Objectifs
 
