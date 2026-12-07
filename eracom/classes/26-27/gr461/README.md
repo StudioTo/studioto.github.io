@@ -7,7 +7,7 @@ toc: false
 
 ## 17.8.2026
 
-[📎 Accueil Eracom](../../../briefs/welcome/)
+[📎 Accueil Eracom](../../../briefs/welcome-eracom/)
 
 ## 24.8.2026
 

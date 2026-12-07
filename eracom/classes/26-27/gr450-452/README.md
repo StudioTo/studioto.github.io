@@ -119,4 +119,6 @@ d) Finaliser les tracés pour la production / la distribution
 
 ## 18.01.2027
 
+⚠️ Évaluation lettrage  
+
 <!-- Rendu logo -->
