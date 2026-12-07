@@ -94,15 +94,15 @@ d) Finaliser les tracés pour la production / la distribution
 📄 [Brief Remake Lettering](../../../briefs/remake-lettering/)  
 1-3. Choisir un lettrage  
 4\. Installer Glyphs  
-5\. Suivre les tutoriels et débuter le re-dessin 
+5\. Suivre les tutoriels et débuter le re-dessin  
 
 ## 14.12.2026
 
-5\. Re-dessin des glyphes du lettrage
+5\. Re-dessin des glyphes du lettrage  
 
 ## 21.12.2026
 
-6\. Développer 5 nouvelles lettres minuscules
+6\. Développer 5 nouvelles lettres minuscules  
 
 ## 28.12.2026
 
@@ -115,7 +115,7 @@ d) Finaliser les tracés pour la production / la distribution
 ## 11.01.2027
 
 7\. Exporter la police  
-8\. Présenter le travail dans un fichier InDesign
+8\. Présenter le travail dans un fichier InDesign  
 
 ## 18.01.2027
 
