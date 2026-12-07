@@ -117,6 +117,7 @@
     .topbar div.title { position: static; transform: none; }
     /* couleurs des boutons */
     #hint-toggle { background: rgb(255, 204, 0); }
+    #hint-toggle[aria-pressed="false"] { background: darkgrey; }   /* désactivé : gris (comme les autres boutons) */
     #progress { background: rgb(0, 102, 255); }
     div.title { background: black; font-size: 31px; padding-top: 7px; padding-bottom: 9px; } /* italique plus grand (1,15 em) : majuscules centrées */
     /* 2ᵉ bouton du titre (n° du quiz, plus tard son titre ; « Score ») : même hauteur, contour noir, fond blanc, romain noir
@@ -618,6 +619,7 @@ function centerOnCapHeight(n) {
 const WS_CLASS = { " ": "sp", "\u00a0": "nb", "\u202f": "nn", "\u2009": "th", "\u2002": "fx", "\u2003": "fx", "\u2004": "fx", "\u2005": "fx", "\u2006": "fx", "\u2007": "fq", "\u2008": "fx", "\u200a": "fx", "\u205f": "fx" };
 let wsShown = true;   // affichés par défaut
 function syncWS() {
+    $("hint-toggle").setAttribute("aria-pressed", wsShown ? "true" : "false");   // jaune si actif, gris sinon
     const ws = $("ws-overlay");
     ws.hidden = !wsShown || view !== "question";
     if (ws.hidden) return;

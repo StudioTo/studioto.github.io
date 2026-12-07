@@ -186,6 +186,7 @@
     .topbar div.title { position: static; transform: none; }
     /* couleurs des boutons */
     #hint-toggle { background: rgb(255, 204, 0); }
+    #hint-toggle[aria-pressed="false"] { background: darkgrey; }   /* désactivé : gris (comme les autres boutons) */
     #hint-toggle .ibeam { position: absolute; left: 19px; top: 12px; }   /* curseur texte : hauteur et trait de la barre | de Computer Modern à 26 px (1 em, trait 0,04 em ≈ 1 px), centré : (51 − 13) / 2, (51 − 26) / 2 */
     #hint-toggle:hover .ibeam path, body.flash-correct #hint-toggle .ibeam path, body.flash-wrong #hint-toggle .ibeam path { stroke: currentColor; }
     #progress { background: rgb(0, 102, 255); }

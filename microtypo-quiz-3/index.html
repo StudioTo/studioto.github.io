@@ -497,7 +497,9 @@ function hyphWord(x, n) {   // césures possibles avec au moins n signes avant e
     if (!n) return x;
     const m = x.match(/^([^\p{L}]*)([\p{L}’'-]+?)([^\p{L}]*)$/u);
     if (!m) return x;
-    const core = m[2], pts = HYPH[core];
+    const core = m[2];
+    // 1 signe : césure n'importe où entre deux lettres (pas seulement aux césures françaises) : montre ce qu'un réglage trop bas produit
+    const pts = n === 1 ? [...core].map((_, i) => i).filter(i => i > 0 && /\p{L}/u.test(core[i - 1]) && /\p{L}/u.test(core[i])) : HYPH[core];
     if (!pts) return x;
     let out = "", last = 0;
     pts.forEach(k => { if (k >= n && core.length - k >= n) { out += core.slice(last, k) + "­"; last = k; } });
@@ -718,13 +720,15 @@ R.tracking = c => {
     let y = 0;
     // tout doit tenir dans la zone (entre la consigne et les curseurs) : on resserre d'abord l'interligne (1,6 → 1,1 au minimum),
     // puis, s'il le faut encore, on réduit les corps (px entiers)
-    const tot = (sz, f) => sz.reduce((t2, s, k) => t2 + Math.round(s * f * (k === 0 ? 1.2 : 1)), 0);
+    // les petites lignes (≤ 26 px) gardent au moins 1,35 × leur corps : seules les grandes se resserrent
+    const lhOf = (s, f, k) => Math.round(s * (s <= 26 ? Math.max(f, 1.35) : f) * (k === 0 ? 1.2 : 1));
+    const tot = (sz, f) => sz.reduce((t2, s, k) => t2 + lhOf(s, f, k), 0);
     let LF = 1.6, SZ = q.sizes.slice();
     while (LF > 1.1 && tot(SZ, LF) > a.height) LF = Math.round((LF - 0.05) * 100) / 100;
-    for (let g = 0; g < 50 && tot(SZ, LF) > a.height; g++) { const k = a.height / tot(SZ, LF); SZ = SZ.map(s => Math.max(8, Math.floor(s * Math.min(k, 0.98)))); }
+    for (let g = 0; g < 50 && tot(SZ, LF) > a.height; g++) { const k = a.height / tot(SZ, LF); SZ = SZ.map(s => Math.max(12, Math.floor(s * Math.min(k, 0.98)))); }
     const blocks = SZ.map((s, k) => {
         // interligne de chaque ligne réglé sur son propre corps (espace au-dessus proportionnel à la ligne qui suit)
-        const h = Math.round(s * LF * (k === 0 ? 1.2 : 1));   // +20 % entre les 2 premières lignes
+        const h = lhOf(s, LF, k);   // +20 % entre les 2 premières lignes
         const b = blk(root, sp.x, y, sp.w, h, { fontFamily: TIMES, fontSize: s + "px", lineHeight: h + "px", letterSpacing: (v[k] / 1000) + "em", textAlign: "justify", textAlignLast: "justify", whiteSpace: "nowrap" });
         b.classList.add("pick", "inl");
         if (sel === k) b.classList.add("sel-on");
@@ -874,7 +878,7 @@ R.emphase = c => {
     const picked = [];
     for (let k = 0; k < Math.min(q.count, hits.length); k++) { const o = hits[Math.round(k * (hits.length - 1) / Math.max(1, Math.min(q.count, hits.length) - 1))]; picked.push(o.w.parentNode.dataset.p + ":" + o.w.dataset.k); }
     const targets = new Set(picked), touched = !!state.touched[c.i];
-    b.querySelectorAll(".word").forEach(w => { if (targets.has(w.parentNode.dataset.p + ":" + w.dataset.k)) { Object.assign(w.style, EMPH[v]); if (EMPH[v].fontFamily === HELV) w.style.fontSize = hxOf(EMPH[v].fontWeight || 400) + "px"; if (!touched) w.classList.add("em-mark"); } });
+    b.querySelectorAll(".word").forEach(w => { if (targets.has(w.parentNode.dataset.p + ":" + w.dataset.k)) { Object.assign(w.style, EMPH[v]); if (EMPH[v].fontFamily === HELV) w.style.fontSize = (q.size - 3) + "px"; /* Helvetica : corps − 3 px, même hauteur d’x que le Times */ if (!touched) w.classList.add("em-mark"); } });
     return { end: r.end, ctrls: [{ target: b, min: 0, max: EMPH.length - 1, step: 1, get: () => valueOf(c.i), set: x => { state.touched[c.i] = true; setValue(c.i, x); } }] };
 };
 
