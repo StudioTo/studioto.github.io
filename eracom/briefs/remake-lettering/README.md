@@ -7,6 +7,8 @@ toc: false
 
 ## Brief
 
+Recomposer un lettrage dans un logiciel de dessin vectoriel
+
 1. Créer un fichier Glyphs
 
 - mode : impression
@@ -46,7 +48,6 @@ créer les éléments graphiques (filets) -->
 ## Ressources
 
 ✉️ Gazette de Lausanne (pdf)  
-📎 [Collection du MoMA (images)](https://www.moma.org/collection/works/?classifications=any&date_begin=Pre-1850&date_end=2026&include_uncataloged_works=false&on_view=false&q=swimming+pool&recent_acquisitions=false&with_images=true)  
 📎 [Checklists](../../../checklists/)  
 
 ## Objectifs

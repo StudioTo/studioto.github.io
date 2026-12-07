@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-Recomposer entièrement une page de journal
+Recomposer une page de journal dans un logiciel de mise en page
 
 1. Créer un fichier InDesign
 
