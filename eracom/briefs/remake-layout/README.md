@@ -9,7 +9,11 @@ toc: false
 
 Recomposer une page de journal dans un logiciel de mise en page
 
-1. Créer un fichier InDesign
+1. Choisir une page à re-composer
+
+2. Présenter son choix pour validatio
+
+3. Créer un fichier InDesign
 
 - mode : impression
 - nombre de pages : 1
@@ -18,7 +22,7 @@ Recomposer une page de journal dans un logiciel de mise en page
 - marges : 10 mm
 - fonds-perdus : 3 mm
 
-2. Recomposer une page du journal imposé
+4. Recomposer une page du journal imposé
 
 - a. Importation du texte
 

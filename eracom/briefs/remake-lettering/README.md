@@ -9,41 +9,36 @@ toc: false
 
 Recomposer un lettrage dans un logiciel de dessin vectoriel
 
-1. Créer un fichier Glyphs
+1. Choisir un lettrage dans le journal
 
-- mode : impression
-- nombre de pages : 1
-- affichage des pages : simple
-- format de page : Broadsheet (410 × 580 mm)
-- marges : 10 mm
-- fonds-perdus : 3 mm
+- uniquement des glyphes, pas d’illustration
+- pas une photographie
 
-2. Recomposer un lettering provenant du journal imposé
+2. Présenter son choix pour validation
 
-3. Vérifier le fichier :
+3. Numériser le lettrage pour faciliter le re-dessin (capture d’écran de grande taille)
 
-<!-- importer les textes par copier-coller
-nettoyer les textes importés (retours, microtypographie)
-créer et appliquer des styles de paragraphes et de caractères
-activer les polices les plus semblables
-adapter les styles
-configurer les colonnes
-configurer la grille de ligne de base
-créer et positionner des blocs textes
-trouver des oeuvres dans la collection du MoMA pour remplacer les images
-créer les éléments graphiques (filets) -->
+4. Installer Glyphs
 
-## Regex
+    a. [Télécharger Glyphs 3](https://updates.glyphsapp.com/latest3.php)
+    b. Télécharger la license de l’école reçue par mail (à ne transmettrer à personne !)
+    c. Ouvrir le fichier de license dans Glyphs pour enregistrer le logiciel
+    d. Supprimer le fichier de license
 
-    :;!?
+5. Dans Glyphs, re-dessiner séparément chaque caractère du lettrage en respectant les normes de dessin vectoriel
 
-    rechercher:     (?<=\w)((\s|~S)*?)([?!;:])
-    remplacer:      ~<$3
+    a. Installer Glyphs
+    b. Actier
 
-    « »
+6. Développer 5 nouvelles lettres minuscules qui ne sont pas présentes dans le lettrage d’origine
 
-    rechercher:     (\«)(\s)(.+?)( )(\»)
-    remplacer:      $1~<$3~<$5
+7. Exporter la police dans le dossier *fonts* de Adobe
+
+8. Dans Indesign, mettre en page :
+
+    - la capture du lettrage d’origine
+    - le re-dessin du lettrage d’origine
+    - les lettres minuscules développées
 
 ## Ressources
 

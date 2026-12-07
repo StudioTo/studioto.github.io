@@ -14,7 +14,9 @@ Reconstruire un signe graphique en tracés vectoriels
 - pas de glyphes (lettres, chiffres, punctuation, etc.)
 - pas une photographie
 
-2. Reconstruire un signe graphique en tracés vectoriels et développer 2 variantes avec une iconicité différente
+2. Présenter son choix pour validation
+
+3. Reconstruire un signe graphique en tracés vectoriels et développer 2 variantes avec une iconicité différente
 
 - a. Échelle d’iconicité
 
