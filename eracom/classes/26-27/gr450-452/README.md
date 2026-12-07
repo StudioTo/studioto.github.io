@@ -7,7 +7,7 @@ toc: false
 
 ## 17.08.2026
 
-[📎 Accueil Eracom](../../../briefs/welcome/)  
+[📎 Accueil Eracom](../../../briefs/welcome-eracom/)  
 📼 Documentaire : *Graphic Means*
 
 <!-- Définition du programme
