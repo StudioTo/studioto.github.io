@@ -29,4 +29,4 @@ Travail individuel
 
 ## Évaluation
 
-📶 Évaluation (facultative)
+📶 Évaluation (score, facultative)
