@@ -46,6 +46,7 @@ Recomposer un lettrage dans un logiciel de dessin vectoriel
 
 ✉️ Gazette de Lausanne (pdf)  
 
+🎥 [Tutoriels de Type Design School](https://typedesignschool.com/usage/curriculum/Section_3)  
 🎥 [Tutoriels de Glyphs](https://glyphsapp.com/learn)  
 📖 [Manuel d’utilisation de Glyphs](https://handbook.glyphsapp.com)  
 
