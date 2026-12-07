@@ -92,6 +92,7 @@ d) Finaliser les tracés pour la production / la distribution
 
 ⚠️ Évaluation signe  
 📄 [Brief Remake Lettering](../../../briefs/remake-lettering/)  
+  
 1-3. Choisir un lettrage  
 4\. Installer Glyphs  
 5\. Suivre les tutoriels et débuter le re-dessin  
