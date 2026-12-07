@@ -1469,13 +1469,11 @@ function layoutCtrls() {
         cap.textContent = (q.cap || [])[si++] || "";
         Object.assign(cap.style, { width: w + "px", left: left + "px", top: (top + ROW + 6) + "px" });
         const val = el("div", "val", box), kIdx = si - 1;
-        // curseurs empilés : valeur à droite du curseur (centrée sur la ligne), sinon au-dessus
-        const stacked = (RES.ctrls || []).filter(o => o.target === cd.target && !o.buttons).length > 1;
-        if (stacked) Object.assign(val.style, { width: "auto", textAlign: "left", left: (left + w + 16) + "px", top: (top + ROW / 2 - 10) + "px" });
-        else Object.assign(val.style, { width: w + "px", left: left + "px", top: (top - 26) + "px" });
-        const showVal = () => { val.textContent = fmtValue(q, kIdx, Number(inp.value)); val.classList.add("on"); };
+        // pendant le réglage, la valeur remplace la légende (même place) : pas de collision avec les curseurs voisins
+        Object.assign(val.style, { width: w + "px", left: left + "px", top: (top + ROW + 6) + "px" });
+        const showVal = () => { val.textContent = fmtValue(q, kIdx, Number(inp.value)); val.classList.add("on"); cap.style.visibility = "hidden"; };
         inp.addEventListener("pointerdown", showVal);
-        const hide = () => val.classList.remove("on");
+        const hide = () => { val.classList.remove("on"); cap.style.visibility = ""; };
         inp.addEventListener("pointerup", hide); inp.addEventListener("pointercancel", hide); inp.addEventListener("blur", hide);
         inp.oninput = () => { document.body.classList.add("guide-on"); clearTimeout(guideT); guideT = setTimeout(() => document.body.classList.remove("guide-on"), 1500); cd.set(Number(inp.value)); renderText(); syncCtrls(); showVal(); };
     });
