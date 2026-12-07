@@ -94,7 +94,7 @@ d) Finaliser les tracés pour la production / la distribution
 📄 [Brief Remake Lettering](../../../briefs/remake-lettering/)  
 1-3. Choisir un lettrage  
 4\. Installer Glyphs  
-5\. Débuter le re-dessin en suivant les tutoriels  
+5\. Suivre les tutoriels et débuter le re-dessin 
 
 ## 14.12.2026
 
