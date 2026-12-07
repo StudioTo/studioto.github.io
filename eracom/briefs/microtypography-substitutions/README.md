@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-Appliquer les règles de microtypographie  
+Appliquer les règles de microtypographie (substitutions)  
 Travail individuel
 
 1. Compléter le [quiz de microtypo 2](../../../microtypo-quiz-2/) en se basant sur le Guide du typographe romand

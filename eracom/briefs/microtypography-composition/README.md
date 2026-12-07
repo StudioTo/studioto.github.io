@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-Appliquer les règles de microtypographie  
+Appliquer les règles de microtypographie (composition)  
 Travail individuel
 
 1. Compléter le [quiz de microtypo 1](../../../microtypo-quiz-1/) en se basant sur le Guide du typographe romand
