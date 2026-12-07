@@ -150,7 +150,8 @@
   if (!body) return;
   var w = document.createTreeWalker(body, NodeFilter.SHOW_COMMENT), n, src = null;
   while ((n = w.nextNode())) if (/^\s*ticker\b/.test(n.nodeValue)) { src = n.nodeValue; break; }
-  if (!src) return;
+  if (!src || /^\s*ticker\s+masqué/.test(src)) return;   // « <!-- ticker masqué » : ticker gardé mais pas affiché
+  document.documentElement.classList.add("has-ticker");
   var links = [];
   src.split("\n").forEach(function (line) {
     var path = line.trim();

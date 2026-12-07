@@ -65,9 +65,10 @@ Ressources for graphic design from [Tancrède Ottiger](mailto:studioto@ik.me) 
 | [Rendus](/submission) | #cours | 📫 |
 | [Règles](/rules) | #cours | ⚖️ |
 
-<!-- ticker
+<!-- ticker masqué
   Pages mises en avant dans le ticker (bandeau fixe en bas de l'accueil) : une adresse par ligne,
   telle qu'elle figure dans le tableau ci-dessus ; le titre est repris du tableau.
+  Pour l’afficher : enlever le mot « masqué » sur la première ligne.
 /character-table
 /ot-function-table
 /evaluation

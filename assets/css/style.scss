@@ -799,5 +799,5 @@ html[data-page="/"] .markdown-body table tr:focus-within .index-emoji {
   from { transform: translateX(-50%); }
   to   { transform: translateX(0); }
 }
-html[data-page="/"] .markdown-body { padding-bottom: 120px; }   /* la dernière ligne de l'index ne passe pas sous le ticker */
+html.has-ticker .markdown-body { padding-bottom: 120px; }   /* la dernière ligne de l'index ne passe pas sous le ticker */
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
