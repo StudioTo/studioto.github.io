@@ -816,10 +816,13 @@ function twoCols(c, opt) {
 R.indents = c => {
     const { q, v } = c, [fi, li, sb, sa] = v, lhpx = q.size * q.lh, first = c.start[0];
     const opt = { noIndent: true, para: (e, p, a0) => {
-        if (p === first || a0 > 0) return;
-        e.style.textIndent = fi + "em"; e.style.marginLeft = Math.max(0, li) + "em";
-        if (li < 0) { e.style.marginLeft = "0"; e.style.textIndent = (fi + li) + "em"; e.style.paddingLeft = (-li) + "em"; }
-        e.style.marginTop = Math.round(sb * lhpx) + "px"; e.style.marginBottom = Math.round(sa * lhpx) + "px";
+        // retrait du paragraphe : tous les paragraphes (aussi le premier et les suites de colonne) ;
+        // retrait de 1re ligne et espace avant : seulement aux vrais débuts de paragraphe (pas le premier)
+        const start = p !== first && a0 === 0, f = start ? fi : 0;
+        e.style.marginLeft = Math.max(0, li) + "em"; e.style.textIndent = f + "em";
+        if (li < 0) { e.style.marginLeft = "0"; e.style.textIndent = (f + li) + "em"; e.style.paddingLeft = (-li) + "em"; }
+        if (start) e.style.marginTop = Math.round(sb * lhpx) + "px";
+        e.style.marginBottom = Math.round(sa * lhpx) + "px";
     } };
     const { r, group } = twoCols(c, opt);
     return { end: r.end, ctrls: [0, 1, 2, 3].map(k => ({ target: group, min: q.min[k], max: q.max[k], step: q.step[k], get: () => valueOf(c.i)[k], set: x => { const nv = valueOf(c.i); nv[k] = x; setValue(c.i, nv); } })) };
@@ -1374,7 +1377,7 @@ function correct(i, res) {
         case "hyph": return inR(v, q.ok) && info.bad === 0;
         case "wordsp": return inR(v, q.ok) && !info.rivers && !info.glued;
         case "widows": return info.bad === 0;
-        case "grid": return inR(v[1], q.okBody) && v[0] % v[1] === 0;
+        case "grid": return inR(v[1], q.okBody) && [1, 2, 3, 4].some(k => (k * v[0]) % v[1] === 0);   // le titre retombe sur la grille au moins toutes les 1, 2, 3 ou 4 lignes
     }
     return false;
 }
