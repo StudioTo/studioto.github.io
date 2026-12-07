@@ -798,7 +798,7 @@ R.font2 = c => {
     const r = flow(smalls, after, {});
     // alignement en haut : le haut des capitales du titre sur le haut des capitales du texte (selon les polices choisies)
     { const d = Math.round(capTop(400, q.small, q.small * LH, FONTS[v[1]][1]) - capTop(400, q.big, q.big * LH, FONTS[v[0]][1]));
-      if (d > 0) bb.style.top = d + "px"; else smalls.forEach(s => { s.style.top = -d + "px"; }); }
+      bb.style.top = d + "px"; bb.classList.add("nocenterY"); }   // seul le titre se décale : le texte ne bouge jamais quand on change la police du titre
     const group = { getBoundingClientRect: () => { const r1 = smalls[0].getBoundingClientRect(), r3 = smalls[1].getBoundingClientRect(); return { left: r1.left, right: r3.right, width: r3.right - r1.left, top: r1.top, bottom: r1.bottom }; } };
     const mk = k => ({ min: 0, max: FONTS.length - 1, step: 1, get: () => valueOf(c.i)[k], set: x => { const nv = valueOf(c.i); nv[k] = x; setValue(c.i, nv); } });
     return { end: r.end, ctrls: [Object.assign({ target: bb }, mk(0)), Object.assign({ target: group }, mk(1))] };
