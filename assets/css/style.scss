@@ -491,7 +491,7 @@ html:not([data-page="/"]) .markdown-body .brief ul > li::before {
 }
 
 /* dans une étape ou un tiret : une ligne vide du fichier entre deux blocs (liste puis texte, liste puis liste, citation…) = une ligne vide */
-html:not([data-page="/"]) .markdown-body .brief li > * + * {
+html:not([data-page="/"]) .markdown-body .brief li > * + *:nth-child(n) {   /* :nth-child(n) : passe devant « li > ul { margin-top: 0 } » */
   margin-top: 20px;
 }
 
