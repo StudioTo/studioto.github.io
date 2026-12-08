@@ -92,7 +92,7 @@ toc: false
         – Premiere (animation)
         - AfterEffects (animation)
         - Figma (smart animation)
-        - Cavalry (animation)
+        - [Cavalry (animation)](https://cavalry.studio/en/)
         - Code (animation)
         - […]
 
