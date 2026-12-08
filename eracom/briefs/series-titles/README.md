@@ -52,30 +52,42 @@ Réaliser un générique pour une série télévisée
     - Tests de pattern
     - Recherche
 
+    ! Faire valider le moodboard avant de passer à l’étape suivante
+
 3. Développer un générique
 
     format : 1920 × 1080 px  
     fréquence : 25 fps  
     durée : égal à la bande son  
-    format d’export : .mp4 avec son
+    format d’export : .mp4 avec son  
+    logiciel : libre
+
+        - InDesign (stop motion)
+        - Illustrator (stop motion)
+        - Premiere (animation)
+        - AfterEffects (animation)
+        - Figma (smart animation)
+        - Cavalry (animation)
+        - Code (animation)
+        - […]
 
     - uniquement typo (provenant de la typothèque) + formes vectorielles (pas de photographies !)
     - Minimum 3 hiérarchies typo :
 
         Crédit individuels (taille L), par ex. casting  
-
+  
         > Prénom Nom  
         > Fonction
 
         Groupe de crédits (taille M), par ex. producer  
-
+  
         > Fonction  
         > Prénom Nom  
         > Prénom Nom  
         > Prénom Nom
 
         Liste de crédits (taille S), par ex. sound department  
-
+  
         > Fonction  
         > Prénom Nom  
         > Prénom Nom  
@@ -84,17 +96,12 @@ Réaliser un générique pour une série télévisée
         > Prénom Nom  
         > Prénom Nom  
         > […]
-        
-    logiciel : libre
 
-        - InDesign (stop motion)
-        - Illustrator (stop motion)
-        - Premiere (animation)
-        - AfterEffects (animation)
-        - Figma (smart animation)
-        - [Cavalry (animation)](https://cavalry.studio/en/)
-        - Code (animation)
-        - […]
+    - pour chaque hiérarchie, min. 10 essais
+
+    ! Faire valider vos essais avant de réaliser le générique final
+
+4. Finaliser le générique, exporter au format video + son
 
 ## Ressources
 
