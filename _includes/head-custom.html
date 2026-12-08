@@ -243,7 +243,8 @@
           li.innerHTML = esc(l.replace(/^\s*[-–*]\s+/, "")).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');   // [texte](lien)
           ul.appendChild(li);
         });
-        pre.parentNode.replaceChild(ul, pre);
+        var block = pre.closest(".highlighter-rouge") || pre;   // GitHub Pages : div.highlighter-rouge > div.highlight > pre
+        block.parentNode.replaceChild(ul, block);
       });
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();

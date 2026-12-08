@@ -490,7 +490,8 @@ html:not([data-page="/"]) .markdown-body .brief ul > li::before {
   background: none;
 }
 
-/* dans une étape ou un tiret : une ligne vide du fichier entre deux blocs (liste puis texte, liste puis liste, citation…) = une ligne vide */
+/* toute ligne vide du fichier = une ligne vide (20px) : entre les blocs du brief (règle « .brief > * » plus haut)
+   et ici dans une étape ou un tiret, quels que soient les blocs (texte, liste, citation, code) */
 html:not([data-page="/"]) .markdown-body .brief li > * + *:nth-child(n) {   /* :nth-child(n) : passe devant « li > ul { margin-top: 0 } » */
   margin-top: 20px;
 }
@@ -500,14 +501,24 @@ html:not([data-page="/"]) .markdown-body .brief ul.from-pre {
   margin-left: 3ch;
 }
 
-/* autre texte indenté de 8 espaces (reste un bloc de code) : tel quel, sans fond ni cadre, un cran plus loin */
-html:not([data-page="/"]) .markdown-body .brief pre {
-  margin-left: 3ch;
+/* autre texte indenté de 8 espaces (reste un bloc de code) : tel quel, un cran plus loin,
+   sans fond ni cadre (même gris que l'encadré) — GitHub Pages l'emballe dans div.highlighter-rouge > div.highlight > pre */
+html:not([data-page="/"]) .markdown-body .brief .highlighter-rouge,
+html:not([data-page="/"]) .markdown-body .brief .highlight,
+html:not([data-page="/"]) .markdown-body .brief pre,
+html:not([data-page="/"]) .markdown-body .brief pre code {
   padding: 0;
+  margin-bottom: 0;
   background: none;
+  border: 0;
   border-radius: 0;
   overflow: visible;
   white-space: pre-wrap;
+}
+
+html:not([data-page="/"]) .markdown-body .brief .highlighter-rouge,
+html:not([data-page="/"]) .markdown-body .brief pre:not(.highlighter-rouge pre) {
+  margin-left: 3ch;
 }
 
 html:not([data-page="/"]) .markdown-body .brief li + li,
