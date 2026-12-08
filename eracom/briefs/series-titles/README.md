@@ -59,7 +59,7 @@ Réaliser un générique pour une série télévisée
     durée : égal à la bande son  
     format d’export : .mp4 avec son
 
-    - uniquement typo + formes vectorielles (pas de photographies !)
+    - uniquement typo (provenant de la typothèque) + formes vectorielles (pas de photographies !)
     - Minimum 3 hiérarchies typo :
 
         Crédit individuels (taille L), par ex. casting
