@@ -126,7 +126,7 @@ Réaliser un générique pour une série télévisée
 ✅ Analyser l’univers graphique d’une oeuvre cinématographique (C3)  
 ✅ Animer l’apparition de contenus texte (C3)  
 ✅ Utiliser un logiciel pour animer des contenus (C3)  
-✅ Développer un langage graphique propre à une oeuvre (C4)  
+✅ Développer un langage graphique propre à une oeuvre (C3)  
 
 ## Évaluation
 
