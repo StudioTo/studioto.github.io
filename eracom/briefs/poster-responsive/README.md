@@ -52,7 +52,7 @@ Recomposer un poster dans Figma puis l’adapter au format page d’accueil web
 
 4. animer la transition du format poster au format web
 
-    ! min. 5 étapes
+    ! min. 3 essais
     ! pas de fade in, fade out : tous les éléments restent visibles et se déplacent, se déforment, etc.
 
 ## Ressources
