@@ -11,9 +11,9 @@ Réaliser un générique pour une série télévisée
 
 1. Prendre connaissance du contenu :
 
-    a. Ne pas visionner le générique officiel ou la bande annonce (pas de vidéo !)
-    b. Lire le synopsis (imdb)
-    c. Écouter la bande son
+    a. Ne pas visionner le générique officiel ou la bande annonce (pas de vidéo !)  
+    b. Lire le synopsis (imdb)  
+    c. Écouter la bande son  
     d. Rassembler les crédits (imdb) suivants dans un fichier texte :
 
         - Title
@@ -31,8 +31,8 @@ Réaliser un générique pour une série télévisée
 
 2. Développer un moodboard :
 
-    format : A3
-    orientation : paysage
+    format : A3  
+    orientation : paysage  
     contenu : textes, formes, images (avec références !)
 
     min. 1 planche : restitution de l’univers de la série (ce qu’on peut voir dans la série)
@@ -54,9 +54,9 @@ Réaliser un générique pour une série télévisée
 
 3. Développer un générique
 
-    format : 1920 × 1080 px
-    fréquence : 25 fps
-    durée : égal à la bande son
+    format : 1920 × 1080 px  
+    fréquence : 25 fps  
+    durée : égal à la bande son  
     format d’export : .mp4 avec son
 
     - uniquement typo + formes vectorielles (pas de photographies !)
@@ -64,32 +64,32 @@ Réaliser un générique pour une série télévisée
 
         Crédit individuels (taille L), par ex. casting
 
-        > Prénom Nom
+        > Prénom Nom  
         > Fonction
 
         Groupe de crédits (taille M), par ex. producer
 
-        > Fonction
-        > Prénom Nom
-        > Prénom Nom
+        > Fonction  
+        > Prénom Nom  
+        > Prénom Nom  
         > Prénom Nom
 
         Liste de crédits (taille S), par ex. sound department
 
-        > Fonction
-        > Prénom Nom
-        > Prénom Nom
-        > Prénom Nom
-        > Prénom Nom
-        > Prénom Nom
-        > Prénom Nom
+        > Fonction  
+        > Prénom Nom  
+        > Prénom Nom  
+        > Prénom Nom  
+        > Prénom Nom  
+        > Prénom Nom  
+        > Prénom Nom  
         > […]
         
     logiciel : libre
 
         - InDesign (stop motion)
         - Illustrator (stop motion)
-        – Premiere (animation)
+        - Premiere (animation)
         - AfterEffects (animation)
         - Figma (smart animation)
         - [Cavalry (animation)](https://cavalry.studio/en/)
