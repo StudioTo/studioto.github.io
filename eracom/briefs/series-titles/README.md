@@ -62,19 +62,19 @@ Réaliser un générique pour une série télévisée
     - uniquement typo (provenant de la typothèque) + formes vectorielles (pas de photographies !)
     - Minimum 3 hiérarchies typo :
 
-        Crédit individuels (taille L), par ex. casting
+        Crédit individuels (taille L), par ex. casting  
 
         > Prénom Nom  
         > Fonction
 
-        Groupe de crédits (taille M), par ex. producer
+        Groupe de crédits (taille M), par ex. producer  
 
         > Fonction  
         > Prénom Nom  
         > Prénom Nom  
         > Prénom Nom
 
-        Liste de crédits (taille S), par ex. sound department
+        Liste de crédits (taille S), par ex. sound department  
 
         > Fonction  
         > Prénom Nom  
