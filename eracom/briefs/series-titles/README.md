@@ -57,6 +57,7 @@ toc: false
     format : 1920 × 1080 px
     fréquence : 25 fps
     durée : égal à la bande son
+    format d’export : .mp4 avec son
 
     - uniquement typo + formes vectorielles (pas de photographies !)
     - Minimum 3 hiérarchies typo :
@@ -84,23 +85,36 @@ toc: false
         > Prénom Nom
         > […]
         
+    logiciel : libre
 
+        - InDesign (stop motion)
+        - Illustrator (stop motion)
+        – Premiere (animation)
+        - AfterEffects (animation)
+        - Figma (smart animation)
+        - Cavalry (animation)
+        - Code (animation)
+        - […]
 
 ## Ressources
 
-✉️ Films attribués  
-<!-- 📎 [Animation de symboles](../../../moving-shapes/)   -->
-📎 [Installation du plugin LotieFiles](https://lottiefiles.com/plugins/figma)  
-📎 [Créer une animation Lotie](https://www.youtube.com/watch?v=ajfKecCyNOs)  
-📎 [5 conseils pour créer une animation Lotie](https://www.youtube.com/watch?v=xawbY5A4miI)  
+✉️ Films attribués + bande son  
+
+📎 [A Brief History of Title Design](https://vimeo.com/20759580)  
+
+📎 [All of Alfred Hitchcock’s Opening Movie Titles](https://www.youtube.com/watch?v=OKiapuIc7oA)  
+📎 [Typography Jean Luc Godard Titles](https://www.youtube.com/watch?v=17-fEKQ6ZM4)  
+📎 [James Bond Dr No Opening Credits](https://www.youtube.com/watch?v=avmKpdpKYm4)  
+📎 [Enter the Void Opening Title Sequence](https://www.youtube.com/watch?v=dL0lNGXoP8E)  
 
 ## Objectifs
 
-✅ Connaître les différents paramètres d’un objet vectoriel dans Figma (position, layout, apparance, fond, contour, effets) (C1)  
-✅ Décomposer un logo en sous-parties (C3)  
-✅ Animer l’apparition d’un logo (C3)  
-✅ Utiliser la fonction smart animate dans Figma (C3)  
+✅ Connaître les différents hiérarchies d’informations contenues dans un générique (C1)  
+✅ Analyser l’univers graphique d’une oeuvre cinématographique (C3)  
+✅ Animer l’apparition de contenus texte (C3)  
+✅ Utiliser un logiciel pour animer des contenus (C3)  
+✅ Développer un langage graphique propre à une oeuvre (C4)  
 
 ## Évaluation
 
-📶 [Auto-évaluation (grille exercice)](../../../evaluation/#exercice)
+📶 [Auto-évaluation (grille projet)](../../../evaluation/#exercice)
