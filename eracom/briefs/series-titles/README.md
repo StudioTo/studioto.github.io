@@ -112,10 +112,9 @@ Réaliser un générique pour une série télévisée
 
 ## Ressources
 
-✉️ Films attribués + bande son  
+✉️ Série attribuée + bande son  
 
 📎 [A Brief History of Title Design](https://vimeo.com/20759580)  
-
 📎 [All of Alfred Hitchcock’s Opening Movie Titles](https://www.youtube.com/watch?v=OKiapuIc7oA)  
 📎 [Typography Jean Luc Godard Titles](https://www.youtube.com/watch?v=17-fEKQ6ZM4)  
 📎 [James Bond Dr No Opening Credits](https://www.youtube.com/watch?v=avmKpdpKYm4)  
