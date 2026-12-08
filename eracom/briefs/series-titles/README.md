@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-**Réaliser un générique pour une série télévisée**
+Réaliser un générique pour une série télévisée
 
 1. Prendre connaissance du contenu :
 
