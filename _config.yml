@@ -10,3 +10,6 @@ plugins:
   - jekyll-default-layout        # layout du thème appliqué par défaut
 readme_index:
   with_frontmatter: true         # README.md avec front matter (redirect_from) = index aussi
+kramdown:
+  input: GFM
+  hard_wrap: true                # chaque retour à la ligne du fichier = retour à la ligne sur le site (plus besoin des 2 espaces)

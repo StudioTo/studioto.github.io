@@ -230,6 +230,21 @@
         n = next;
       }
       if (box.children.length) h.parentNode.insertBefore(box, h.nextSibling);
+      // liste indentée de 8 espaces (sous un texte déjà en retrait) : le Markdown en fait un bloc de code ;
+      // on la remet en vraie liste, un cran plus loin, pour qu'elle ressemble aux autres listes du brief
+      var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+      box.querySelectorAll("pre").forEach(function (pre) {
+        var lines = pre.textContent.replace(/\s+$/, "").split("\n");
+        if (!lines.length || !lines.every(function (l) { return /^\s*[-–*]\s+\S/.test(l); })) return;
+        var ul = document.createElement("ul");
+        ul.className = "from-pre";
+        lines.forEach(function (l) {
+          var li = document.createElement("li");
+          li.innerHTML = esc(l.replace(/^\s*[-–*]\s+/, "")).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');   // [texte](lien)
+          ul.appendChild(li);
+        });
+        pre.parentNode.replaceChild(ul, pre);
+      });
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
   })();
