@@ -7,68 +7,79 @@ toc: false
 
 ## Brief
 
-**Animer un logo de sorte à ce qu’il apparaisse**
+Animer un logo
 
 1. Préparation des tracés dans Illustrator
 
-- ouvrir le fichier eps du logo dans Illustrator
-- grouper ou dégrouper les formes en fonction du type d’animation envisagé
-- renommer le groupe principal avec le nom du logo et chaque sous-calque du logo de manière descriptive (cela vous aidera à vous y retrouver lorsque vous allez muliplier les frames)
+  - ouvrir le fichier eps du logo dans Illustrator
+  - grouper ou dégrouper les formes en fonction du type d’animation envisagé
+  - renommer le groupe principal avec le nom du logo et chaque sous-calque du logo de manière descriptive (cela vous aidera à vous y retrouver lorsque vous allez muliplier les frames)
 
 2. Importation du logo dans Figma
 
-- copier les tracés vectoriels dans Illustrator > coller dans figma
+  - copier les tracés vectoriels dans Illustrator > coller dans figma
+  - dégrouper et nommer chaque forme du logo
 
 3. Création du frame de l’animation
 
-- créer un frame carré de 1000 × 1000
+  - créer un frame carré de 1000 × 1000
 
-4. Animation du logo (min. 5 étapes)
+  ! Faire valider votre importation avant de commencer l’animation
 
-- étape 1 : frame vide
-- étape 2 :
-- étape 3 :
-- étape 4 :
-- […]
-- étape finale : logo complet, centré dans le frame
+4. Expérimentation
 
-*   travailler à l’envers de l’animation
+  - min. 10 d’animation différentes (statique, en stop motion)
 
-- préparer le frame final
-- sur la gauche, dupliquer le frame puis le modifier (1ère étape de disparition)
+5. Animation du logo ()
 
-  - modifications possibles (liste non exhaustive) :
+  - réaliser l’animation fluide (smart animate) des 2 meilleures expérimentations
 
-  - position
-  - proportions
-  - rotation
-  - opacité
-  - couleur de fond et/ou de contour
-  - effets
-  - […]
+  - min. 5 étapes :
 
-> ⚠️ chaque frame doit comporter le même groupe «logo», avec le même nombre de calques, nommés de la même manière et dans le même ordre
+    - étape 1 : frame vide
+    - étape 2 :
+    - étape 3 :
+    - étape 4 :
+    - […]
+    - étape finale : logo complet, centré dans le frame
 
-- à nouveau, sur la gauche, dupliquer le frame puis le modifier (2e étape de disparition)
-- et ainsi de suite jusqu’à la disparition complète du logo
-- dans le mode prototype, créer des liens interatifs entre les frames, dans l’ordre de l’animation (du début à la fin)
+  *   travailler à l’envers de l’animation
 
-  - interaction :
+  - préparer le frame final
+  - sur la gauche, dupliquer le frame puis le modifier (1ère étape de disparition)
 
-  - trigger :    on click
-  - action :     navigate to
-  - animation :  smart animate
+    - modifications possibles (liste non exhaustive) :
 
-> ⚠️ attention à bien faire démarrer le flow à la frame vide (étape 1)
+    - position
+    - proportions
+    - rotation
+    - opacité
+    - couleur de fond et/ou de contour
+    - effets
+    - […]
 
-- cliquer sur le bouton play pour prévisualiser l’animation
+    ! chaque frame doit comporter le même groupe «logo», avec le même nombre de calques, nommés de la même manière et dans le même ordre
 
-5. Export de l’animation au format lotie
+  - à nouveau, sur la gauche, dupliquer le frame puis le modifier (2e étape de disparition)
+  - et ainsi de suite jusqu’à la disparition complète du logo
+  - dans le mode prototype, créer des liens interatifs entre les frames, dans l’ordre de l’animation (du début à la fin)
+
+    - interaction :
+
+    - trigger :    on click
+    - action :     navigate to
+    - animation :  smart animate
+
+    ! attention à bien faire démarrer le flow à la frame vide (étape 1)
+
+  - cliquer sur le bouton play pour prévisualiser l’animation
+
+<!-- 5. Export de l’animation au format lotie
 
 - Installer du plugin LotieFiles dans Figma
 - <https://lottiefiles.com/plugins/figma>
 
-- Exporter
+- Exporter -->
 
 ## Ressources
 
