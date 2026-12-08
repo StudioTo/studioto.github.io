@@ -97,7 +97,14 @@ Réaliser un générique pour une série télévisée
         > Prénom Nom  
         > […]
 
-    - pour chaque hiérarchie, min. 10 essais
+    - pour chaque hiérarchie, min. 10 essais statiques (30 essais en tout)
+    - pour le type d’animation, min. 10 essais (sur une hiérarchie), par ex :
+
+        - changement d’opacité
+        - changement de position
+        - changement de rotation
+        - changement d’échelle
+        - […] 
 
     ! Faire valider vos essais avant de réaliser le générique final
 
