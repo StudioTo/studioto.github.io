@@ -24,7 +24,7 @@ Reconstruire un signe graphique en tracés vectoriels
   - choisir un niveau plus élevé que le niveau de référence (pas forcément +1)
   - choisir un niveau moins élevé que le niveau de référence (pas forcément -1)
 
-> ⚠️ Entre 1.2 — 1.4 de l’échelle de Wileman
+  ! Entre 1.2 — 1.4 de l’échelle de Wileman
 
 - b. Réaliser des esquisses de traduction graphique du niveau supérieur et du niveau inférieur
 
@@ -32,7 +32,7 @@ Reconstruire un signe graphique en tracés vectoriels
   - format de page : libre
   - mode : noir/blanc
 
-> ⚠️ 30 esquisses minimum par niveau (30 + 30 = 60)
+  ! 30 esquisses minimum par niveau (30 + 30 = 60)
 
 - c. Traduire le signe de référence en dessin vectoriel, puis développer les deux autres niveaux
 
@@ -42,7 +42,7 @@ Reconstruire un signe graphique en tracés vectoriels
   - construction : formes pleines uniquement (pas de dégradé, pas d’effet)
   - périphérique : souris/trackpad uniquement (pas de tablettre, pas de stylus)
 
-> ⚠️ Archiver tous les essais, garder les tracés et contours éditables
+  ! Archiver tous les essais, garder les tracés et contours éditables
 
 - d. Finaliser les tracés pour la production / la distribution
 

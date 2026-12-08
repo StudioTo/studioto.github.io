@@ -9,7 +9,7 @@ toc: false
 
 <!-- brief : Markdown simple, sans retrait — 1. étapes (numéros automatiques), - tirets, > remarques, **gras**, *italique*, [liens](…) -->
 
-**Regrouper, aligner et mesurer des glyphes**
+Regrouper, aligner et mesurer des glyphes
 
 1. Préparation du document
 

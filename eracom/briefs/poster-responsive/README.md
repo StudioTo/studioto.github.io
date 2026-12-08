@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-**Recomposer un poster dans Figma puis l’adapter au format page d’accueil web**
+Recomposer un poster dans Figma puis l’adapter au format page d’accueil web
 
 1. Trouver les polices les plus proches de la référence dans la typothèque
 

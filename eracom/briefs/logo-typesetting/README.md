@@ -1,13 +1,13 @@
 ---
-title: "L’image du mot"
+title: "Typo playlist"
 toc: false
 ---
 
-# L’image du mot
+# Typo playlist
 
 ## Brief
 
-**Créer un logotype**
+Créer un logotype
 
 La composition typographique d’un mot est régie par la grammaire et l’orthographe de la langue concernée.  
 Ces paramètres sont hors du champ d’action de la typographie.

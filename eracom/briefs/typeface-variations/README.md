@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-**Créer un specimen pour une police de caractères**
+Créer un specimen pour une police de caractères
 
 1. Préparation du document
 

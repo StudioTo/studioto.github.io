@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-**Classer les polices de caractères,**
+Classer les polices de caractères
 - selon l’époque de leur dessin original
 - selon les caractéristiques morphologiques de leur dessin
 
