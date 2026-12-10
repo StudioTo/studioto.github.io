@@ -27,9 +27,9 @@ C’est un processus cumulatif.
 
 - pour le client qui vous a été attribué, créer une marque verbale en suivant le processus suivant :
 
-> ⚠️ la marque verbale doit contenir le nom du client uniquement (et non l’information qui est entre parenthèses) cette information vous sert à définir quel type de connotation vous devez donner à la marque (voir page «Texture du mot»)
+❗️ la marque verbale doit contenir le nom du client uniquement (et non l’information qui est entre parenthèses) cette information vous sert à définir quel type de connotation vous devez donner à la marque (voir page «Texture du mot»)
 
-> ⚠️ garder tous vos essais, ne rien supprimer
+❗️ garder tous vos essais, ne rien supprimer
 
 - a. Recherche : expérimenter avec les différents paramètres
 
@@ -38,7 +38,7 @@ C’est un processus cumulatif.
   - a.3. l’articulation du mot : min. 10 essais (en partant de la meilleure variante a.2)
   - a.4. la composition du mot : min. 10 essais (en partant de la meilleure variante a.3)
 
-> ⚠️ ce n’est pas parce que chaque étape explore de nouveau paramètre que le résultat final doit comprendre une altération de graphie + articulation + composition. Le résultat peut être très simple, ce qui compte c’est d’avoir explorer toutes les autres pistes pour pouvoir légitimer le choix final  (trop d’effet tue l’effet)
+❗️ ce n’est pas parce que chaque étape explore de nouveau paramètre que le résultat final doit comprendre une altération de graphie + articulation + composition. Le résultat peut être très simple, ce qui compte c’est d’avoir explorer toutes les autres pistes pour pouvoir légitimer le choix final  (trop d’effet tue l’effet)
 
 - b. Développement : définir le concept et affiner la proposition
 
@@ -62,10 +62,10 @@ C’est un processus cumulatif.
 - marges : 0 mm
 - fonds-perdus : 3 mm
 
-> ⚠️ un seul test par page  
-> ⚠️ séparer chaque catérogie de test par une page titre (a, texture, graphie, articulation, composition, b, c)  
-> ⚠️ garder tous les tests  
-> ⚠️ tout en noir / blanc
+❗️ un seul test par page  
+❗️ séparer chaque catérogie de test par une page titre (a, texture, graphie, articulation, composition, b, c)  
+❗️ garder tous les tests  
+❗️ tout en noir / blanc
 
 ## Ressources
 

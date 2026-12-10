@@ -43,7 +43,7 @@ Animer un logo
     - […]
     - étape finale : logo complet, centré dans le frame
 
-  *   travailler à l’envers de l’animation
+    ❗️ travailler à l’envers de l’animation
 
   - préparer le frame final
   - sur la gauche, dupliquer le frame puis le modifier (1ère étape de disparition)
@@ -58,7 +58,7 @@ Animer un logo
     - effets
     - […]
 
-    ! chaque frame doit comporter le même groupe «logo», avec le même nombre de calques, nommés de la même manière et dans le même ordre
+    ❗️ chaque frame doit comporter le même groupe «logo», avec le même nombre de calques, nommés de la même manière et dans le même ordre
 
   - à nouveau, sur la gauche, dupliquer le frame puis le modifier (2e étape de disparition)
   - et ainsi de suite jusqu’à la disparition complète du logo
@@ -70,7 +70,7 @@ Animer un logo
     - action :     navigate to
     - animation :  smart animate
 
-    ! attention à bien faire démarrer le flow à la frame vide (étape 1)
+    ❗️ attention à bien faire démarrer le flow à la frame vide (étape 1)
 
   - cliquer sur le bouton play pour prévisualiser l’animation
 
