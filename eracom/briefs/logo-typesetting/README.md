@@ -38,6 +38,8 @@ C’est un processus cumulatif.
   - a.3. l’articulation du mot : min. 10 essais (en partant de la meilleure variante a.2)
   - a.4. la composition du mot : min. 10 essais (en partant de la meilleure variante a.3)
 
+> ⚠️ ce n’est pas parce que chaque étape explore de nouveau paramètre que le résultat final doit comprendre une altération de graphie + articulation + composition. Le résultat peut être très simple, ce qui compte c’est d’avoir explorer toutes les autres pistes pour pouvoir légitimer le choix final  (trop d’effet tue l’effet)
+
 - b. Développement : définir le concept et affiner la proposition
 
   - b.1. choisir la meilleure mise en forme provenant des recherches
