@@ -568,6 +568,16 @@ html:not([data-page="/"]) .markdown-body .brief blockquote::before {
   pointer-events: none;
 }
 
+/* emojis dans les briefs : une case de 2 caractères mono, emoji centré dedans (head-custom.html l'enveloppe dans span.brief-emoji) ;
+   le texte qui suit reste sur la grille */
+html:not([data-page="/"]) .markdown-body .brief .brief-emoji {
+  display: inline-flex;
+  justify-content: center;     /* centré même s'il est un peu plus large que la case */
+  width: 2ch;
+  font-style: normal;
+  font-weight: 400;
+}
+
 /* liens dans les briefs : soulignés, trait 20 % plus bas que celui de la police
    (WebCM Mono 10 : underlinePosition −130/1000 × 17px = 2.2px → × 1.2 = 2.7 → 3px) */
 html:not([data-page="/"]) .markdown-body .brief a,

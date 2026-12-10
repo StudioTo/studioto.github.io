@@ -246,6 +246,27 @@
         var block = pre.closest(".highlighter-rouge") || pre;   // GitHub Pages : div.highlighter-rouge > div.highlight > pre
         block.parentNode.replaceChild(ul, block);
       });
+      // emojis : chacun dans une case de 2 caractères mono (comme dans un terminal), pour garder la grille ;
+      // « ❗️ texte » = 2 + 1 espace = 3 caractères, le même retrait que « 1. » et « – »
+      var EMOJI = /(?:[#*0-9]\uFE0F\u20E3|\p{Regional_Indicator}{2}|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)\uFE0F?\p{Emoji_Modifier}?(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?)*)/gu;
+      var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      var nodes = [];
+      while (walker.nextNode()) { EMOJI.lastIndex = 0; if (EMOJI.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode); }
+      nodes.forEach(function (node) {
+        var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0;
+        EMOJI.lastIndex = 0;
+        text.replace(EMOJI, function (m, i) {
+          if (i > last) frag.appendChild(document.createTextNode(text.slice(last, i)));
+          var span = document.createElement("span");
+          span.className = "brief-emoji";
+          span.textContent = m;
+          frag.appendChild(span);
+          last = i + m.length;
+          return m;
+        });
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
   })();
