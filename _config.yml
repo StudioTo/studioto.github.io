@@ -1,7 +1,6 @@
 title: "StudioTo"
 theme: jekyll-theme-primer
 plugins:
-  - jekyll-redirect-from
   # plugins GitHub Pages par défaut (à lister dès qu'une liste "plugins" existe)
   - jekyll-readme-index          # README.md = page d'index du dossier
   - jekyll-optional-front-matter # .md sans front matter publiés quand même
@@ -9,7 +8,7 @@ plugins:
   - jekyll-titles-from-headings  # titre de page tiré du premier #
   - jekyll-default-layout        # layout du thème appliqué par défaut
 readme_index:
-  with_frontmatter: true         # README.md avec front matter (redirect_from) = index aussi
+  with_frontmatter: true         # README.md avec front matter = index aussi
 kramdown:
   input: GFM
   hard_wrap: true                # chaque retour à la ligne du fichier = retour à la ligne sur le site (plus besoin des 2 espaces)

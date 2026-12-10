@@ -5,7 +5,7 @@ toc: false
 
 # Accueil Eracom
 
-|![](https://studioto.github.io/media/eracom/briefs/welcome/evolution_metier.gif) |
+|![](https://studioto.github.io/media/eracom/briefs/welcome-eracom/evolution_metier.gif) |
 |:---:|
 | L’évolution du métier[^1][^2]  |
 
