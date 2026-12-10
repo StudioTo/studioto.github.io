@@ -568,12 +568,12 @@ html:not([data-page="/"]) .markdown-body .brief blockquote::before {
   pointer-events: none;
 }
 
-/* emojis dans les briefs : une case de 2 caractères mono, emoji centré dedans (head-custom.html l'enveloppe dans span.brief-emoji) ;
+/* emojis dans les briefs : une case de 1 caractère mono, emoji centré dedans (il déborde un peu de chaque côté) (head-custom.html l'enveloppe dans span.brief-emoji) ;
    le texte qui suit reste sur la grille */
 html:not([data-page="/"]) .markdown-body .brief .brief-emoji {
   display: inline-flex;
   justify-content: center;     /* centré même s'il est un peu plus large que la case */
-  width: 2ch;
+  width: 1ch;
   font-style: normal;
   font-weight: 400;
 }
