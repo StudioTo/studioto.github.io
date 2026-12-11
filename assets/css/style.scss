@@ -590,6 +590,7 @@ html:not([data-page="/"]) .markdown-body .brief a,
 html:not([data-page="/"]) .markdown-body .brief a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+  text-decoration-thickness: 0.8px;   /* trait 30 % plus fin que celui de la police : underlineThickness 69/1000 × 17px = 1.17px → × 0.7 = 0.8px */
 }
 
 /* listes à cocher (- [ ] en Markdown) : case dans le retrait de 24px, à la place de la puce,
