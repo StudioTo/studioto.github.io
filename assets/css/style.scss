@@ -568,7 +568,7 @@ html:not([data-page="/"]) .markdown-body .brief blockquote::before {
   pointer-events: none;
 }
 
-/* emojis dans les briefs : une case de 1 caractère mono, emoji centré dedans (il déborde un peu de chaque côté) (head-custom.html l'enveloppe dans span.brief-emoji) ;
+/* emojis (et symboles ✓ ✕ ⇧ ⌘ …) dans les briefs : une case de 1 caractère mono, emoji centré dedans (il déborde un peu de chaque côté) (head-custom.html l'enveloppe dans span.brief-emoji) ;
    le texte qui suit reste sur la grille */
 html:not([data-page="/"]) .markdown-body .brief .brief-emoji {
   display: inline-flex;
@@ -576,6 +576,12 @@ html:not([data-page="/"]) .markdown-body .brief .brief-emoji {
   width: 1ch;
   font-style: normal;
   font-weight: 400;
+}
+
+/* emoji en début de ligne (« ❗️ texte ») : emoji sur la colonne des tirets, texte sur celle du texte des tirets
+   (1 + 1 de marge + 1 espace = 3 caractères, comme « –  ») */
+html:not([data-page="/"]) .markdown-body .brief .brief-emoji-lead {
+  margin-right: 1ch;
 }
 
 /* liens dans les briefs : soulignés, trait 20 % plus bas que celui de la police

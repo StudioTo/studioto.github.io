@@ -24,7 +24,7 @@ Reconstruire un signe graphique en tracés vectoriels
   - choisir un niveau plus élevé que le niveau de référence (pas forcément +1)
   - choisir un niveau moins élevé que le niveau de référence (pas forcément -1)
 
-  ❗️  Entre 1.2 — 2.2 de l’échelle de Wileman (pas le niveau 2.3 arbitraire)
+  ❗️ Entre 1.2 — 2.2 de l’échelle de Wileman (pas le niveau 2.3 arbitraire)
 
 - b. Réaliser des esquisses de traduction graphique du niveau supérieur et du niveau inférieur
 

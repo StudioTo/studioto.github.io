@@ -246,8 +246,9 @@
         var block = pre.closest(".highlighter-rouge") || pre;   // GitHub Pages : div.highlighter-rouge > div.highlight > pre
         block.parentNode.replaceChild(ul, block);
       });
-      // emojis : chacun dans une case de 1 caractère mono, pour garder la grille (voir .brief-emoji dans style.scss)
-      var EMOJI = /(?:[#*0-9]\uFE0F\u20E3|\p{Regional_Indicator}{2}|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)\uFE0F?\p{Emoji_Modifier}?(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?)*)/gu;
+      // emojis, et symboles absents de la police mono (✓ ✕ ⇧ ⌘ → …, plus larges qu'un caractère) :
+      // chacun dans une case de 1 caractère mono, pour garder la grille (voir .brief-emoji dans style.scss)
+      var EMOJI = /(?:[#*0-9]\uFE0F\u20E3|\p{Regional_Indicator}{2}|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)\uFE0F?\p{Emoji_Modifier}?(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?)*|[\u2190-\u24FF\u25A0-\u2BFF]\uFE0E?)/gu;
       var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
       var nodes = [];
       while (walker.nextNode()) { EMOJI.lastIndex = 0; if (EMOJI.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode); }
@@ -258,6 +259,9 @@
           if (i > last) frag.appendChild(document.createTextNode(text.slice(last, i)));
           var span = document.createElement("span");
           span.className = "brief-emoji";
+          // emoji en début de ligne suivi d'une espace (« ❗️ texte ») : emoji sur la colonne des tirets, texte sur celle du texte des tirets (voir .brief-emoji-lead)
+          var lineStart = !/\S/.test(text.slice(0, i)) && (!node.previousSibling || node.previousSibling.nodeName === "BR");
+          if (lineStart && text.charAt(i + m.length) === " ") span.className += " brief-emoji-lead";
           span.textContent = m;
           frag.appendChild(span);
           last = i + m.length;
