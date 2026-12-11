@@ -49,7 +49,7 @@ Réaliser un générique pour une série télévisée
     - Sélection de polices
     - Recherche de formes
     - Gamme de couleurs
-    - Tests de pattern
+    - Tests de pattern d’animation (changement d’état : position, rotation, opacité, etc.)
     - Recherche
 
     ! Faire valider le moodboard avant de passer à l’étape suivante
