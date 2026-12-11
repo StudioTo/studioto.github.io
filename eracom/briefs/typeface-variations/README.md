@@ -9,6 +9,8 @@ toc: false
 
 Créer un specimen pour une police de caractères
 
+Poster libre ? toutes les graisses doivent aparaitre ?
+
 1. Préparation du document
 
 - créer un fichier InDesign
@@ -21,26 +23,7 @@ Créer un specimen pour une police de caractères
   - marges : 10 mm
   - fonds-perdus : 3 mm
 
-- créer des repères (grille)
 
-  - colonnes : 4
-  - gouttière : 5 mm
-  - rangées : 4
-  - gouttière : 5 mm
-
-  - ajuster les repères : marges
-
-2. Création de blocs textes pour chaque section
-
-```
- a | a | c | c
-———————––––––––
- b | b | c | c
-———————––––––––
- d | d | d | d
-———————––––––––
- d | d | d | d
-```
 
 - a. section graisses
 
@@ -62,24 +45,6 @@ Créer un specimen pour une police de caractères
   - Classification (historique + anatomique –> voir tags)
   - Phrase descriptive (voir texte fonderie)
 
-- c. section opentype (fenêtre Caractère > OpenType)
-
-  - Consulter la page web de la fonderie pour trouver la liste des fonctionnalités disponibles
-
-  - colonne gauche : fonctionnalité OFF
-  - colonne droite : fonctionnalité ON
-
-- d. section character set (fenêtre Glyphes > Afficher)
-
-  - 1 catégorie = 1 ligne
-
-<!-- 3.  Recherche d’informations complémentaires 🎁
-
-    Designer
-    Fonderie
-    Phrase d’explication du concept de la police
-    Classification historique
-    Classification anatomique -->
 
 ## Ressources
 
