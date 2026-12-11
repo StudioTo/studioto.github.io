@@ -65,8 +65,12 @@ acide, agréable, agressif, aigu, ample, animal, brillant, chaleureux, chaud, cl
 |:---:|
 | Sandro Botticelli, *Le Printemps* (détail), vers 1480 |
 
-|![](https://studioto.github.io/media/moodboard/palette.png)|
-|:---:|
+<div class="palette"><span style="background:#87a23b" title="#87a23b"></span><span style="background:#c42410" title="#c42410"></span><span style="background:#524d35" title="#524d35"></span><span style="background:#68ac7d" title="#68ac7d"></span></div>
+
+<style>
+  .markdown-body .palette { display: flex; gap: 16px; max-width: 640px; margin: 0 auto 16px; }
+  .markdown-body .palette span { flex: 1; aspect-ratio: 1; }
+</style>
 
 |![](https://studioto.github.io/media/moodboard/saintenoy-old-england.jpg)|![](https://studioto.github.io/media/moodboard/gaudi-casa-batllo.jpg)|![](https://studioto.github.io/media/moodboard/lavirotte-29-avenue-rapp.jpg)|
 |:---:|:---:|:---:|
@@ -86,9 +90,7 @@ Design résultant de la fusion de ces différentes sources.
 
 |![](https://studioto.github.io/media/moodboard/hybridation-alphabet.png)|
 |:---:|
-
 |![](https://studioto.github.io/media/moodboard/hybridation-glyphes.png)|
-|:---:|
 
 ## Quel est le rôle du designer ? {#role-designer}
 
