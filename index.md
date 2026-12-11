@@ -42,6 +42,7 @@ Ressources for graphic design from [Tancrède Ottiger](mailto:studioto@ik.me) 
 | [Interpolation vectorielle](/vector-interpolation) | #glyphes | 🎚️ |
 | [Dessin vectoriel *debug*](/vector-debug) | #glyphes | 🖍️ |
 | [Organisation](/organization) | #processus de design | ☑️ |
+| [Moodboard](/moodboard) | #processus de design | 📌 |
 | [Ton](/tone) | #processus de design | 🎺 |
 | [Variations](/variations) | #processus de design | 🎶 |
 | [Compositions](/compositions) | #processus de design | 🎼 |

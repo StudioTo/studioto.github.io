@@ -1,0 +1,101 @@
+---
+title: "Moodboard"
+toc: true
+---
+
+# Moodboard
+
+<!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
+
+- [Comment parler d’un design ?](#comment-parler)
+- [Description d’un design : factuel (objectif)](#factuel-objectif)
+- [Interprétation d’un design : sensible (subjectif)](#sensible-subjectif)
+- [Sensible : inspirations](#sensible-inspirations)
+- [Factuel : références historiques et contemporaines](#factuel-references)
+- [Hybridation](#hybridation)
+- [Quel est le rôle du designer ?](#role-designer)
+
+<!-- /toc -->
+
+1. **Moodboard** : inspirations, références, mots-clés, note d’intention
+2. Dessin à la main
+3. Dessin sur Glyphs
+4. Poster
+
+## Comment parler d’un design ? {#comment-parler}
+
+Comment parler d’un vin ?
+
+### Option 1
+
+Vinifiée en rouge, la Syrah s’exprime de différentes manières en fonction des terroirs. Toutefois, ce cépage donne généralement des vins d’une couleur rouge intense et soutenue, s’assombrissant et se parant de reflets bleutés avec le temps. Les vins de Syrah se caractérisent par leur richesse alcoolique et leur puissance aromatique.
+
+### Option 2
+
+Rêche ou gouleyant, tannique ou généreux ? Au palais, un Syrah apporte des sensations goûteuses, avec un soupçon de poivre et des tanins sensuels évoquant la réglisse. Il se donne avec vigueur, structure et une belle persistance : des atouts qui défient le temps.
+
+factuel
+sensible
+
+## Description d’un design : factuel (objectif) {#factuel-objectif}
+
+|![](https://studioto.github.io/media/moodboard/anatomie.png)|
+|:---:|
+| Hauteur des ascendantes, hauteur des capitales, hauteur de x, ligne de base, hauteur des descendantes, corps, fût, approche, chasse |
+
+|![](https://studioto.github.io/media/moodboard/variations.png)|
+|:---:|
+| Variations : *bold*, *slanted* |
+
+## Interprétation d’un design : sensible (subjectif) {#sensible-subjectif}
+
+acide, agréable, agressif, aigu, ample, animal, brillant, chaleureux, chaud, clair, coulant, cristallin, décharné, dur, doux, épais, équilibré, fatigué, ferme, fondu, fort, frais, généreux, glissant, grossier, harmonieux, herbacé, lourd, loyal, maigre, moisi, mou, nerveux, net, neutre, onctueux, ouvert, piqué, plat, râpeux, riche, robuste, rude, sec, solide, subtil, tendre, végétal, vieux, vif, vigoureux […]
+
+## Sensible : inspirations {#sensible-inspirations}
+
+|![](https://studioto.github.io/media/moodboard/rousseau-jungle.jpg)|![](https://studioto.github.io/media/moodboard/caravage-corbeille-de-fruits.jpg)|
+|:---:|:---:|
+| Henri Rousseau, *Paysage exotique avec lion et lionne en Afrique* | Caravage, *Corbeille de fruits*, vers 1599 |
+
+|![](https://studioto.github.io/media/moodboard/nature-morte-fleurs-fruits.jpg)|![](https://studioto.github.io/media/moodboard/botticelli-printemps-detail.jpg)|
+|:---:|:---:|
+| Nature morte | Sandro Botticelli, *Le Printemps* (détail), vers 1480 |
+
+|![](https://studioto.github.io/media/moodboard/botticelli-printemps-orangers.jpg)|
+|:---:|
+| Sandro Botticelli, *Le Printemps* (détail), vers 1480 |
+
+|![](https://studioto.github.io/media/moodboard/palette.png)|
+|:---:|
+
+|![](https://studioto.github.io/media/moodboard/saintenoy-old-england.jpg)|![](https://studioto.github.io/media/moodboard/gaudi-casa-batllo.jpg)|![](https://studioto.github.io/media/moodboard/lavirotte-29-avenue-rapp.jpg)|
+|:---:|:---:|:---:|
+| Paul Saintenoy, *Old England*, Bruxelles, 1899 | Antoni Gaudí, *Casa Batlló*, Barcelone, 1904-1906 | Jules Lavirotte, 29 avenue Rapp, Paris, 1899-1901 |
+
+Véhicules, musique, photographie, littérature, théâtre […]
+
+## Factuel : références historiques et contemporaines {#factuel-references}
+
+|![](https://studioto.github.io/media/moodboard/riedinger-mediaeval-abhge.jpg)|![](https://studioto.github.io/media/moodboard/riedinger-mediaeval-italic.jpg)|
+|:---:|:---:|
+| Franz Riedinger, *Riedinger Mediaeval* | Franz Riedinger, *Riedinger Mediaeval Italic* |
+
+## Hybridation {#hybridation}
+
+Design résultant de la fusion de ces différentes sources.
+
+|![](https://studioto.github.io/media/moodboard/hybridation-alphabet.png)|
+|:---:|
+
+|![](https://studioto.github.io/media/moodboard/hybridation-glyphes.png)|
+|:---:|
+
+## Quel est le rôle du designer ? {#role-designer}
+
+- Trouver une solution à un problème ?
+- Mettre en forme un message ?
+- Raconter une histoire ?
+- Générer des émotions ?
+- Attirer l’attention ?
+
+À l’aide de lettres, formes et images.
