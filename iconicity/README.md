@@ -53,17 +53,6 @@ toc: true
 |![](https://studioto.github.io/media/iconicity/echelle-iconicite/wileman/iconicite_ralph_e_wileman_2.jpg)|
 | Ralph E. Wileman, *Échelle d’iconicité* dans *Visual Communication*, 1993 |
 
-1. **Signe pictural (concret)**  
-1.1. Photographie  
-1.2. Illustration  
-2. **Signe graphique (concret-abstrait)**  
-2.1. Icône basée sur la silhouette  
-2.2. Icône basée sur les propriétés  
-2.3. Icône arbitraire  
-3. **Signe verbal (abstrait)**  
-3.1. Description  
-3.2. Nom  
-
 |![](https://studioto.github.io/media/iconicity/echelle-iconicite/shoes.jpg){: #abstraction-image}|
 |:---:|
 |<input id="abstraction-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Niveau d’abstraction">|
@@ -130,6 +119,17 @@ toc: true
     update();
   })();
 </script>
+
+1. **Signe pictural (concret)**  
+1.1. Photographie  
+1.2. Illustration  
+2. **Signe graphique (concret-abstrait)**  
+2.1. Icône basée sur la silhouette  
+2.2. Icône basée sur les propriétés  
+2.3. Icône arbitraire  
+3. **Signe verbal (abstrait)**  
+3.1. Description  
+3.2. Nom  
 
 |![](https://studioto.github.io/media/iconicity/echelle-iconicite/moles/iconicite_moles_2.jpg)|
 |:---:|
