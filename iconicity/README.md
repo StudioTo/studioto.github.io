@@ -64,6 +64,73 @@ toc: true
 3.1. Description  
 3.2. Nom  
 
+|![](https://studioto.github.io/media/iconicity/echelle-iconicite/shoes.jpg){: #abstraction-image}|
+|:---:|
+|<input id="abstraction-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Niveau d’abstraction">|
+| Niveau d’abstraction |
+
+<style>
+  /* curseur d'abstraction : flou puis contraste, jusqu'à la silhouette (comme Flou gaussien + Niveaux) */
+  #abstraction-image { clip-path: inset(0); }  /* le flou ne déborde pas de l'image */
+  .markdown-body #abstraction-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .markdown-body #abstraction-slider:focus { outline: none; }
+  .markdown-body #abstraction-slider::-webkit-slider-runnable-track { height: 2px; background: #d0d7de; }
+  .markdown-body #abstraction-slider::-moz-range-track { height: 2px; background: #d0d7de; }
+  .markdown-body #abstraction-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #1f2328;
+    border: 2px solid #1f2328;
+  }
+  .markdown-body #abstraction-slider::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #1f2328;
+    border: 2px solid #1f2328;
+  }
+  .markdown-body #abstraction-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.3); }
+  .markdown-body #abstraction-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.3); }
+</style>
+
+<script>
+  (function () {
+    var img = document.getElementById("abstraction-image");
+    var slider = document.getElementById("abstraction-slider");
+    if (!img || !slider) return;
+
+    // flou max : ~3,6 % de la largeur affichée (≈ 50px sur la chaussure dans Photoshop, image de 1080px)
+    var BLUR = 0.036;
+
+    function update() {
+      var t = slider.value / 100;
+      var blur = Math.min(t / 0.7, 1) * BLUR * img.clientWidth;    // 0 → 70 % : le flou monte
+      var p = Math.max((t - 0.4) / 0.6, 0);                         // 40 → 100 % : les niveaux se resserrent
+      var bright = 1 - p * 0.33;                                    // seuil vers le gris clair (Niveaux : noir 129)
+      var contrast = 1 + p * p * 49;                                // jusqu'à un bord net
+      img.style.filter = "grayscale(1) blur(" + blur.toFixed(1) + "px) brightness(" + bright.toFixed(3) + ") contrast(" + contrast.toFixed(2) + ")";
+    }
+
+    slider.addEventListener("input", update);
+    window.addEventListener("resize", update);
+    update();
+  })();
+</script>
+
 |![](https://studioto.github.io/media/iconicity/echelle-iconicite/moles/iconicite_moles_2.jpg)|
 |:---:|
 | Abraham Moles, *Échelle d’iconicité*, 1971 dans *Les Images démaquillées* de Claude Cossette, 1983 |
