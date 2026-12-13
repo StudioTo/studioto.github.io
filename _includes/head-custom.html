@@ -264,7 +264,10 @@
           });
         });
         bq.textContent = "";
-        lines.forEach(function (l) { bq.appendChild(l); });
+        lines.forEach(function (l) {
+          if (!l.childNodes.length) l.appendChild(document.createElement("br"));   // ligne vide : un <br>, sinon elle disparaît au copier-coller
+          bq.appendChild(l);
+        });
       });
       // emojis, et symboles absents de la police mono (✓ ✕ ⇧ ⌘ → …, plus larges qu'un caractère) :
       // chacun dans une case de 1 caractère mono, pour garder la grille (voir .brief-emoji dans style.scss)
