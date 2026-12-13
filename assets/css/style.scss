@@ -554,10 +554,18 @@ html:not([data-page="/"]) .markdown-body .brief blockquote {
   border: 0;
 }
 
-html:not([data-page="/"]) .markdown-body .brief blockquote::before {
-  content: "|\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |";
+/* une barre par ligne (head-custom.html met chaque ligne de la citation, ligne vide comprise, dans un span.brief-quote-line) :
+   la barre est un vrai « | » du texte, sur la ligne de base de sa ligne ; si la ligne passe à la ligne, chaque suite a aussi sa barre */
+html:not([data-page="/"]) .markdown-body .brief .brief-quote-line {
+  display: block;
+  position: relative;
+  min-height: 20px;            /* ligne vide = une ligne (20px), avec sa barre */
+}
+
+html:not([data-page="/"]) .markdown-body .brief .brief-quote-line::before {
+  content: "|\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |";
   position: absolute;
-  left: 0;
+  left: -3ch;
   top: 0;
   bottom: 0;
   overflow: hidden;

@@ -36,6 +36,9 @@ Classer les polices de caractères
 - page de droite
 - localiser dans la typothèque le dossier de la classification concernée par l’image
 - choisir et activer une police de cette classification
+
+4. Analyse et mise en page
+
 - dans un bloc texte qui épouse les marges, inscrire avec la police activée les informations suivantes :
 
 > Classification

@@ -246,6 +246,26 @@
         var block = pre.closest(".highlighter-rouge") || pre;   // GitHub Pages : div.highlighter-rouge > div.highlight > pre
         block.parentNode.replaceChild(ul, block);
       });
+      // citations (> …) : une ligne du fichier = un span.brief-quote-line, ligne vide comprise,
+      // chacun avec sa propre barre « | » (voir .brief-quote-line dans style.scss) — sinon les marges des <p> décalent les barres
+      box.querySelectorAll("blockquote").forEach(function (bq) {
+        var lines = [], first = true;
+        var newLine = function () { var l = document.createElement("span"); l.className = "brief-quote-line"; lines.push(l); return l; };
+        Array.prototype.slice.call(bq.childNodes).forEach(function (child) {
+          if (child.nodeType === 3 && !/\S/.test(child.nodeValue)) return;   // espaces entre les <p>
+          if (!first) newLine();                                              // ligne vide entre deux paragraphes
+          first = false;
+          if (child.nodeName !== "P") { newLine().appendChild(child); return; }
+          var line = newLine();
+          Array.prototype.slice.call(child.childNodes).forEach(function (n) {
+            if (n.nodeName === "BR") { line = newLine(); return; }
+            if (n.nodeType === 3 && line.childNodes.length === 0) n.nodeValue = n.nodeValue.replace(/^\n/, "");
+            line.appendChild(n);
+          });
+        });
+        bq.textContent = "";
+        lines.forEach(function (l) { bq.appendChild(l); });
+      });
       // emojis, et symboles absents de la police mono (✓ ✕ ⇧ ⌘ → …, plus larges qu'un caractère) :
       // chacun dans une case de 1 caractère mono, pour garder la grille (voir .brief-emoji dans style.scss)
       var EMOJI = /(?:[#*0-9]\uFE0F\u20E3|\p{Regional_Indicator}{2}|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)\uFE0F?\p{Emoji_Modifier}?(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?)*|[\u2190-\u24FF\u25A0-\u2BFF]\uFE0E?)/gu;
