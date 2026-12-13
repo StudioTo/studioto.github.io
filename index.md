@@ -27,6 +27,7 @@ Ressources for graphic design from [Tancrède Ottiger](mailto:studioto@ik.me) 
 | [Caractère : mesures](/character-measures) | #unités typographiques | 📏 |
 | [Caractère : optique](/character-optics) | #unités typographiques | 👀 |
 | [Caractère : variations](/character-variations) | #unités typographiques | 🎛️ |
+| [Caractère : contraste](/character-contrast) | #unités typographiques | 🌗 |
 | [Mot : texture](/word-texture) | #unités typographiques | 🎨 |
 | [Mot : graphie](/word-case) | #unités typographiques | ⌨️ |
 | [Mot : articulation](/word-articulation) | #unités typographiques | 🪚 |
