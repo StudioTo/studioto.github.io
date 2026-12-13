@@ -31,11 +31,11 @@ Recomposer un poster dans Figma puis l’adapter au format page d’accueil web
     - formes
     - fonds
 
-    ! recomposition, pas de vectorisation dynamique «en un clic»  
-    ! respecter les polices, les couleurs, les proportions, les alignements
-    ! corriger les imprécisions de l’impression (alignement, orthogonalité, homogénéité des contours, etc.)
+     ❗️ recomposition, pas de vectorisation dynamique «en un clic»  
+     ❗️ respecter les polices, les couleurs, les proportions, les alignements
+     ❗️ corriger les imprécisions de l’impression (alignement, orthogonalité, homogénéité des contours, etc.)
 
-    ! Faire valider la recomposition avant de passer à l’étape suivante
+     ❗️ Faire valider la recomposition avant de passer à l’étape suivante
 
 3. Dupliquer et adapter le poster au format page d’accueil web
 
@@ -46,14 +46,14 @@ Recomposer un poster dans Figma puis l’adapter au format page d’accueil web
     - tous les objets du poster doivent se retrouver dans la page web
     - néanmoins, ils peuvent être placés différemment, changer de proportion, subir une symétrie, une rotation,…
 
-    ! min. 10 essais
-    ! adaptation, pas de déformation «en un clic»
-    ! Faire valider l’adpatation au format web avant de passer à l’étape suivante
+     ❗️ Travail individuelmin. 10 essais
+     ❗️ adaptation, pas de déformation «en un clic»
+     ❗️ Faire valider l’adpatation au format web avant de passer à l’étape suivante
 
 4. animer la transition du format poster au format web
 
-    ! min. 3 essais
-    ! pas de fade in, fade out : tous les éléments restent visibles et se déplacent, se déforment, etc.
+     ❗️ min. 3 essais
+     ❗️ pas de fade in, fade out : tous les éléments restent visibles et se déplacent, se déforment, etc.
 
 ## Ressources
 

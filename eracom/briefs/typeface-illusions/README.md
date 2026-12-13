@@ -41,7 +41,7 @@ Ajuster les réglages optiques d’une composition typographique
   - police : police reçue par mail
   - corps : 50pts
 
-> ⚠️ laisser l’approche à zéro ➡️ corriger le crénage à l’oeil (en métrique)
+  ❗️ laisser l’approche à zéro ➡️ corriger le crénage à l’oeil (en métrique)
 
 3. Primitive shapes 🎁
 

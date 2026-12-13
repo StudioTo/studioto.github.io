@@ -52,7 +52,7 @@ Réaliser un générique pour une série télévisée
     - Tests de pattern d’animation (changement d’état : position, rotation, opacité, etc.)
     - Recherche
 
-    ! Faire valider le moodboard avant de passer à l’étape suivante
+     ❗️ Faire valider le moodboard avant de passer à l’étape suivante
 
 3. Développer un générique
 
@@ -106,7 +106,7 @@ Réaliser un générique pour une série télévisée
         - changement d’échelle
         - […] 
 
-    ! Faire valider vos essais avant de réaliser le générique final
+     ❗️ Faire valider vos essais avant de réaliser le générique final
 
 4. Finaliser le générique, exporter au format video + son
 

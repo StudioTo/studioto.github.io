@@ -9,7 +9,7 @@ toc: false
 
 Créer un specimen pour une police de caractères
 
-Poster libre ? toutes les graisses doivent aparaitre ?
+     ❗️❗️ Poster libre ? toutes les graisses doivent aparaitre ?
 
 1. Préparation du document
 

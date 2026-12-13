@@ -39,25 +39,24 @@ Classer les polices de caractères
 
 4. Analyse et mise en page
 
-- dans un bloc texte qui épouse les marges, inscrire avec la police activée les informations suivantes :
+- pour chaque famille :
+  - identifier la technoligie (technique de production) liée à classification historique
+  - identifier les 3 paramètres de la classification anatomique (squelette, graisse, terminaisons)
+  - dans un bloc texte qui épouse les marges, inscrire avec la police activée les informations suivantes :
 
-> Classification
-> Technique de production des lettres (voir page histoire de l’écriture)
-> 
-> ABCDEFGHIJK
-> LMNOPQRSTUV
-> WXYZ
-> 
-> abcdefghijk
-> lmnopqrstuv
-> wxyz
-> 
-> Référence de l’image adjacente : Bâtiment, Ville, année (voir nom des images)
-
-4. Analyse anatomique 🎁
-
-- lire la page sur l’anatomie + la classification anatomique
-- pour chaque famille, indiquer en dessous de la technique les 3 paramètres anatomiques (possible de se référer à la page classification historique)
+  > Classification historique
+  > Classification anatomique (squelette, graisse, terminaisons)
+  > Technique de production des lettres
+  > 
+  > ABCDEFGHIJK
+  > LMNOPQRSTUV
+  > WXYZ
+  > 
+  > abcdefghijk
+  > lmnopqrstuv
+  > wxyz
+  > 
+  > Référence de l’image adjacente : Bâtiment, Ville, année (voir nom des images)
 
 ## Ressources
 

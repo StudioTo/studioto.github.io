@@ -8,11 +8,12 @@ toc: false
 ## Brief
 
 Appliquer les règles de macrotypographie  
-Travail individuel
 
 1. Compléter le [quiz de microtypo 3](../../../microtypo-quiz-3/) en se basant sur le Guide du typographe romand
 2. Prenez une capture d’écran de votre résultat (backup)
 3. Envoyer votre résultat
+
+  ❗️ Travail individuel
 
 ## Ressources
 

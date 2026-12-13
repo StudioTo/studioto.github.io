@@ -8,11 +8,12 @@ toc: false
 ## Brief
 
 Appliquer les règles de microtypographie (composition)  
-Travail individuel
 
 1. Compléter le [quiz de microtypo 1](../../../microtypo-quiz-1/) en se basant sur le Guide du typographe romand
 2. Prenez une capture d’écran de votre résultat (backup)
 3. Envoyer votre résultat
+
+  ❗️ Travail individuel
 
 ## Ressources
 
