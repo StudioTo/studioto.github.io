@@ -44,7 +44,7 @@ Un moodboard est un document qui sert à préciser la direction artistique d’u
 ## Sources factuelles : références (dans le même médium) {#factuel-references}
 
 On cherche à produire la même fonctionnalité que la source de référence.
-Par exemple : chercher à dessiner des lettres qui peuvent être lues aisément en petite taille dans un long corps de texte.
+Par exemple : chercher à dessiner des lettres qui peuvent être lues aisément en petite taille dans un long corps de texte (par conséquent, qui comporte un faible contraste entre les pleins et les déliés).
 
 - du dessin de lettres
 
