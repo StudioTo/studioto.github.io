@@ -8,7 +8,7 @@ toc: true
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
 - [Comment parler d’un vin ?](#parler-vin)
-- [Comment parler d’un design ?](#comment-parler)
+- [Comment parler d’un design ?](#parler-design)
 - [Comment développer un moodboard ?](#developper-moodboard)
 - [Factuel : références](#factuel-references)
 - [Sensible : inspirations](#sensible-inspirations)
@@ -27,7 +27,7 @@ Vinifiée en rouge, la Syrah s’exprime de différentes manières en fonction d
 
 Rêche ou gouleyant, tannique ou généreux ? Au palais, un Syrah apporte des sensations goûteuses, avec un soupçon de poivre et des tanins sensuels évoquant la réglisse. Il se donne avec vigueur, structure et une belle persistance : des atouts qui défient le temps.
 
-## Comment parler d’un design ? {#comment-parler}
+## Comment parler d’un design ? {#parler-design}
 
 ### Option 1 : de manière objective (factuel)
 
