@@ -48,7 +48,7 @@ Classer les polices de caractères
 > abcdefghijk
 > lmnopqrstuv
 > wxyz
-
+> 
 > Référence de l’image adjacente : Bâtiment, Ville, année (voir nom des images)
 
 4. Analyse anatomique 🎁
