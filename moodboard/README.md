@@ -83,7 +83,9 @@ Par exemple : chercher à produire une sensation organique qui évoque la flui
 
 ## Hybridation {#hybridation}
 
-Design résultant de la fusion de ces différentes sources.
+Le design résulte de l’hybridation de ces 2 types de sources. Un caractère qui :
+- peut être lu aisément en petite taille (structure sérif peu contrastée)
+- rapelle certaines formes organiques que l’on trouve dans la nature (les terminaisons en goutte)
 
 |![](https://studioto.github.io/media/moodboard/hybridation-alphabet.png)|
 |:---:|
