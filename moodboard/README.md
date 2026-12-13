@@ -31,13 +31,7 @@ Rêche ou gouleyant, tannique ou généreux ? Au palais, un Syrah apporte des 
 
 ## Description d’un design de manière objective (factuelle) {#factuel-objectif}
 
-|![](https://studioto.github.io/media/moodboard/anatomie.png)|
-|:---:|
-| Hauteur des ascendantes, hauteur des capitales, hauteur de x, ligne de base, hauteur des descendantes, corps, fût, approche, chasse |
-
-|![](https://studioto.github.io/media/moodboard/variations.png)|
-|:---:|
-| Variations : *bold*, *slanted* |
+aligné, anguleux, arrondi, asymétrique, bas, centré, circulaire, compact, condensé, contrasté, courbe, creux, décalé, dense, diagonal, droit, élargi, espacé, étroit, fin, géométrique, gras, haut, horizontal, incliné, irrégulier, large, léger, linéaire, modulaire, monolinéaire, noir, oblique, opaque, orthogonal, ovale, parallèle, perpendiculaire, plein, pointu, proportionnel, rectiligne, régulier, répété, rond, serré, symétrique, tramé, uniforme, vertical, vide […]
 
 ## Interprétation d’un design de manière subjective (sensible) {#sensible-subjectif}
 
