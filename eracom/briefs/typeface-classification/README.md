@@ -38,18 +38,18 @@ Classer les polices de caractères
 - choisir et activer une police de cette classification
 - dans un bloc texte qui épouse les marges, inscrire avec la police activée les informations suivantes :
 
-  - Classification
-  - + Technique de production des lettres (voir page histoire de l’écriture)
+> Classification
+> Technique de production des lettres (voir page histoire de l’écriture)
 
-  - ABCDEFGHIJK
-  - LMNOPQRSTUV
-  - WXYZ
+ABCDEFGHIJK
+LMNOPQRSTUV
+WXYZ
 
-  - abcdefghijk
-  - lmnopqrstuv
-  - wxyz
+abcdefghijk
+lmnopqrstuv
+wxyz
 
-  - + Référence de l’image adjacente : Bâtiment, Ville, année (voir nom des images)
+Référence de l’image adjacente : Bâtiment, Ville, année (voir nom des images)
 
 4. Analyse anatomique 🎁
 
