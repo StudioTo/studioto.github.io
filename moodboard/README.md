@@ -10,8 +10,8 @@ toc: true
 - [Comment parler d’un vin ?](#parler-vin)
 - [Comment parler d’un design ?](#parler-design)
 - [Comment développer un moodboard ?](#developper-moodboard)
-- [Factuel : références (dans le même médium)](#factuel-references)
-- [Sensible : inspirations (dans les autres médiums)](#sensible-inspirations)
+- [Sources factuelles : références (dans le même médium)](#factuel-references)
+- [Sources sensibles : inspirations (dans les autres médiums)](#sensible-inspirations)
 - [Hybridation](#hybridation)
 - [Quel est le rôle du designer ?](#role-designer)
 
@@ -41,7 +41,10 @@ acide, agréable, agressif, aigu, ample, animal, brillant, chaleureux, chaud, cl
 
 Un moodboard est un document qui sert à préciser la direction artistique d’un projet avant qu’il soit réalisé.
 
-## Factuel : références (dans le même médium) {#factuel-references}
+## Sources factuelles : références (dans le même médium) {#factuel-references}
+
+On cherche à produire la même fonctionnalité que la source de référence.
+Par exemple : chercher à dessiner des lettres qui peuvent être lues aisément en petite taille dans un long corps de texte.
 
 - du dessin de lettres
 
@@ -49,7 +52,10 @@ Un moodboard est un document qui sert à préciser la direction artistique d’u
 |:---:|:---:|
 | Franz Riedinger, *Riedinger Mediaeval* | Franz Riedinger, *Riedinger Mediaeval Italic* |
 
-## Sensible : inspirations (dans les autres médiums) {#sensible-inspirations}
+## Sources sensibles : inspirations (dans les autres médiums) {#sensible-inspirations}
+
+On cherche à produire les mêmes émotions que la source d’inspiration.
+Par exemple : chercher à produire une sensation organique qui évoque la fluidité avec laquelle les plantes poussent dans la nature.
 
 - de la peinture
 - de l’architecture
