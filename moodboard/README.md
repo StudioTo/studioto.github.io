@@ -10,8 +10,8 @@ toc: true
 - [Comment parler d’un vin ?](#parler-vin)
 - [Comment parler d’un design ?](#parler-design)
 - [Comment développer un moodboard ?](#developper-moodboard)
-- [Factuel : références](#factuel-references)
-- [Sensible : inspirations](#sensible-inspirations)
+- [Factuel : références (dans le même médium)](#factuel-references)
+- [Sensible : inspirations (dans les autres médiums)](#sensible-inspirations)
 - [Hybridation](#hybridation)
 - [Quel est le rôle du designer ?](#role-designer)
 
@@ -39,13 +39,25 @@ acide, agréable, agressif, aigu, ample, animal, brillant, chaleureux, chaud, cl
 
 ## Comment développer un moodboard ? {#developper-moodboard}
 
-## Factuel : références {#factuel-references}
+Un moodboard est un document qui sert à préciser la direction artistique d’un projet avant qu’il soit réalisé.
+
+## Factuel : références (dans le même médium) {#factuel-references}
+
+- du dessin de lettres
 
 |![](https://studioto.github.io/media/moodboard/riedinger-mediaeval-abhge.jpg)|![](https://studioto.github.io/media/moodboard/riedinger-mediaeval-italic.jpg)|
 |:---:|:---:|
 | Franz Riedinger, *Riedinger Mediaeval* | Franz Riedinger, *Riedinger Mediaeval Italic* |
 
-## Sensible : inspirations {#sensible-inspirations}
+## Sensible : inspirations (dans les autres médiums) {#sensible-inspirations}
+
+- de la peinture
+- de l’architecture
+- de la sculpture
+- de la photographie
+- de la musique
+- du design industriel
+- […]
 
 |![](https://studioto.github.io/media/moodboard/rousseau-jungle.jpg)|![](https://studioto.github.io/media/moodboard/caravage-corbeille-de-fruits.jpg)|
 |:---:|:---:|
@@ -62,13 +74,6 @@ acide, agréable, agressif, aigu, ample, animal, brillant, chaleureux, chaud, cl
 |![](https://studioto.github.io/media/moodboard/saintenoy-old-england.jpg)|![](https://studioto.github.io/media/moodboard/gaudi-casa-batllo.jpg)|![](https://studioto.github.io/media/moodboard/lavirotte-29-avenue-rapp.jpg)|
 |:---:|:---:|:---:|
 | Paul Saintenoy, *Old England*, Bruxelles, 1899 | Antoni Gaudí, *Casa Batlló*, Barcelone, 1904-1906 | Jules Lavirotte, 29 avenue Rapp, Paris, 1899-1901 |
-
-<div class="palette"><span style="background:#87a23b" title="#87a23b"></span><span style="background:#c42410" title="#c42410"></span><span style="background:#524d35" title="#524d35"></span><span style="background:#68ac7d" title="#68ac7d"></span></div>
-
-<style>
-  .markdown-body .palette { display: flex; gap: 16px; max-width: 640px; margin: 0 auto 16px; }
-  .markdown-body .palette span { flex: 1; aspect-ratio: 1; }
-</style>
 
 ## Hybridation {#hybridation}
 
