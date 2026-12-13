@@ -8,8 +8,8 @@ toc: true
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
 - [Comment parler d’un design ?](#comment-parler)
-- [Description d’un design : factuel (objectif)](#factuel-objectif)
-- [Interprétation d’un design : sensible (subjectif)](#sensible-subjectif)
+- [Description d’un design de manière objective (factuelle)](#factuel-objectif)
+- [Interprétation d’un design de manière subjective (sensible)](#sensible-subjectif)
 - [Sensible : inspirations](#sensible-inspirations)
 - [Factuel : références historiques et contemporaines](#factuel-references)
 - [Hybridation](#hybridation)
@@ -17,27 +17,19 @@ toc: true
 
 <!-- /toc -->
 
-1. **Moodboard** : inspirations, références, mots-clés, note d’intention
-2. Dessin à la main
-3. Dessin sur Glyphs
-4. Poster
-
 ## Comment parler d’un design ? {#comment-parler}
 
 Comment parler d’un vin ?
 
-### Option 1
+### Option 1 : de manière objective
 
 Vinifiée en rouge, la Syrah s’exprime de différentes manières en fonction des terroirs. Toutefois, ce cépage donne généralement des vins d’une couleur rouge intense et soutenue, s’assombrissant et se parant de reflets bleutés avec le temps. Les vins de Syrah se caractérisent par leur richesse alcoolique et leur puissance aromatique.
 
-### Option 2
+### Option 2 : de manière subjective
 
 Rêche ou gouleyant, tannique ou généreux ? Au palais, un Syrah apporte des sensations goûteuses, avec un soupçon de poivre et des tanins sensuels évoquant la réglisse. Il se donne avec vigueur, structure et une belle persistance : des atouts qui défient le temps.
 
-factuel
-sensible
-
-## Description d’un design : factuel (objectif) {#factuel-objectif}
+## Description d’un design de manière objective (factuelle) {#factuel-objectif}
 
 |![](https://studioto.github.io/media/moodboard/anatomie.png)|
 |:---:|
@@ -47,7 +39,7 @@ sensible
 |:---:|
 | Variations : *bold*, *slanted* |
 
-## Interprétation d’un design : sensible (subjectif) {#sensible-subjectif}
+## Interprétation d’un design de manière subjective (sensible) {#sensible-subjectif}
 
 acide, agréable, agressif, aigu, ample, animal, brillant, chaleureux, chaud, clair, coulant, cristallin, décharné, dur, doux, épais, équilibré, fatigué, ferme, fondu, fort, frais, généreux, glissant, grossier, harmonieux, herbacé, lourd, loyal, maigre, moisi, mou, nerveux, net, neutre, onctueux, ouvert, piqué, plat, râpeux, riche, robuste, rude, sec, solide, subtil, tendre, végétal, vieux, vif, vigoureux […]
 
@@ -65,18 +57,16 @@ acide, agréable, agressif, aigu, ample, animal, brillant, chaleureux, chaud, cl
 |:---:|
 | Sandro Botticelli, *Le Printemps* (détail), vers 1480 |
 
+|![](https://studioto.github.io/media/moodboard/saintenoy-old-england.jpg)|![](https://studioto.github.io/media/moodboard/gaudi-casa-batllo.jpg)|![](https://studioto.github.io/media/moodboard/lavirotte-29-avenue-rapp.jpg)|
+|:---:|:---:|:---:|
+| Paul Saintenoy, *Old England*, Bruxelles, 1899 | Antoni Gaudí, *Casa Batlló*, Barcelone, 1904-1906 | Jules Lavirotte, 29 avenue Rapp, Paris, 1899-1901 |
+
 <div class="palette"><span style="background:#87a23b" title="#87a23b"></span><span style="background:#c42410" title="#c42410"></span><span style="background:#524d35" title="#524d35"></span><span style="background:#68ac7d" title="#68ac7d"></span></div>
 
 <style>
   .markdown-body .palette { display: flex; gap: 16px; max-width: 640px; margin: 0 auto 16px; }
   .markdown-body .palette span { flex: 1; aspect-ratio: 1; }
 </style>
-
-|![](https://studioto.github.io/media/moodboard/saintenoy-old-england.jpg)|![](https://studioto.github.io/media/moodboard/gaudi-casa-batllo.jpg)|![](https://studioto.github.io/media/moodboard/lavirotte-29-avenue-rapp.jpg)|
-|:---:|:---:|:---:|
-| Paul Saintenoy, *Old England*, Bruxelles, 1899 | Antoni Gaudí, *Casa Batlló*, Barcelone, 1904-1906 | Jules Lavirotte, 29 avenue Rapp, Paris, 1899-1901 |
-
-Véhicules, musique, photographie, littérature, théâtre […]
 
 ## Factuel : références historiques et contemporaines {#factuel-references}
 
@@ -100,4 +90,4 @@ Design résultant de la fusion de ces différentes sources.
 - Générer des émotions ?
 - Attirer l’attention ?
 
-À l’aide de lettres, formes et images.
+En utilisant des lettres, des formes et des images.
