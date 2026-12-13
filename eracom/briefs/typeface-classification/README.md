@@ -40,16 +40,16 @@ Classer les polices de caractères
 
 > Classification
 > Technique de production des lettres (voir page histoire de l’écriture)
+> 
+> ABCDEFGHIJK
+> LMNOPQRSTUV
+> WXYZ
+> 
+> abcdefghijk
+> lmnopqrstuv
+> wxyz
 
-ABCDEFGHIJK
-LMNOPQRSTUV
-WXYZ
-
-abcdefghijk
-lmnopqrstuv
-wxyz
-
-Référence de l’image adjacente : Bâtiment, Ville, année (voir nom des images)
+> Référence de l’image adjacente : Bâtiment, Ville, année (voir nom des images)
 
 4. Analyse anatomique 🎁
 
