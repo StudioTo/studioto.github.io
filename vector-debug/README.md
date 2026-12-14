@@ -142,11 +142,11 @@ toc: true
 
 |![](https://studioto.github.io/media/vector-debug/typo_debug_25.jpg) |
 |:---:|
-| Points extrêmes (manque)           |
+| Points extrêmes manquants           |
 
 |![](https://studioto.github.io/media/vector-debug/typo_debug_26.jpg) |
 |:---:|
-| Points extrêmes (manque)           |
+| Points extrêmes manquants           |
 
 |![](https://studioto.github.io/media/vector-debug/typo_debug_27.jpg) |
 |:---:|
@@ -154,7 +154,7 @@ toc: true
 
 |![](https://studioto.github.io/media/vector-debug/typo_debug_28.jpg) |
 |:---:|
-| Points extrêmes (manque)           |
+| Points extrêmes manquants           |
 
 |![](https://studioto.github.io/media/vector-debug/typo_debug_29.jpg) |
 |:---:|
