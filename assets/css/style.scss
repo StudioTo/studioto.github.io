@@ -374,8 +374,9 @@ html:not([data-page="/"]) .markdown-body table img {
 }
 
 /* tableau d'une colonne : largeur de l'image (taille naturelle, au plus la colonne de texte de 980px),
-   la légende passe à la ligne sous l'image au lieu d'élargir le tableau */
-html:not([data-page="/"]) .markdown-body table:not(:has(tr > :nth-child(2))) {
+   la légende passe à la ligne sous l'image au lieu d'élargir le tableau ;
+   :has(img) : un tableau d'une colonne sans image (bloc de texte) garde la largeur de son texte, au plus 100 % */
+html:not([data-page="/"]) .markdown-body table:not(:has(tr > :nth-child(2))):has(img) {
   width: min-content;
 }
 
