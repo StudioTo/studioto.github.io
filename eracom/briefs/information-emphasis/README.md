@@ -16,6 +16,7 @@ Mettre en page
     marges : libre
     grille : libre
     caractère : Courier Standard, Medium
+    alignement : aligné à gauche
     contrainte : 1 seul corps
 
 2. Un essai
@@ -25,6 +26,7 @@ Mettre en page
     marges : asymétriques
     grille : libre
     caractère : Bradford
+    alignement : justifié à gauche
     contrainte : titre, folio et section dans les marges
 
 3. Une définition
@@ -34,7 +36,10 @@ Mettre en page
     marges : libre
     grille : 1 colonne
     caractère : Antique Legacy
+    alignement : aligné à gauche
     contrainte : minimum 3 cuts
+
+❗️ Pour les personnes qui ne sont pas à l’aise en anglais, vous pouvez traduire les textes sur DeepL
 
 ## Ressources
 
@@ -43,11 +48,11 @@ Mettre en page
 
 ## Objectifs
 
-✅ Connaître les règles de base de la macrotypographie (C1)  
+✅ Connaître les règles de base de microtypographie et de macrotypographie (C1)  
 ✅ Utiliser un guide de référence pour trouver des règles spécifiques (C3)  
-✅ Utiliser les raccourcis clavier des principaux signes typographique (C3)  
-✅ Utiliser InDesign  (C3)  
 ✅ Appliquer les règles de macrotypographie (C3)  
+✅ Utiliser les raccourcis clavier concernant la typographie dans InDesign (C3)  
+✅ Utiliser InDesign pour hiérarchiser (C3)   
 
 ## Évaluation
 
