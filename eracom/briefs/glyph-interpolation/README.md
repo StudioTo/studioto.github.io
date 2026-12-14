@@ -82,7 +82,7 @@ Critères
 REFERENCES
 
 Support de cours
-https://studioto.github.io/interpolate-vectors
+https://studioto.github.io/vector-interpolation
 
 Glyphs Tutorials
 https://glyphsapp.com/learn
