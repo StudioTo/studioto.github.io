@@ -21,8 +21,11 @@ Laisser chacun s’exprimer sans interruption.
 ## Silence
 Maintenir le silence pendant les sessions d’écoute et de travail. Musique autorisée avec des écouteurs.
 
-## Téléphone
+## Smartphone
 Ranger son téléphone hors de vue pendant la durée du cours.
+
+## Intelligence artificielle
+Ne pas utiliser l’IA, sauf mention explicite dans le brief.
 
 ## Participation
 S’impliquer et on contribuer au cours.
@@ -57,10 +60,10 @@ Il revient à l’élève de se manifester auprès de l’enseignant pour demand
 ## Absence
 En cas d’absence, avertir le plus tôt possible par e-mail avec une justification.
 
-## Absence Prévue
+## Absence prévue
 En cas d’absence prévue à un examen / un rendu, prévenir l’enseignant par écrit avec une justification pour définir les modalités spécifiques de rendu avant le jour j (prévenir uniquement le secrétariat ne suffit pas).
 
-## Absence Imprévue
+## Absence imprévue
 En cas d’absence imprévue à un examen / un rendu, prévenir l’enseignant avec une justification dès que vous êtes en capacité de le faire pour définir les modalités spécifiques de rendu (le jour même ou dès la fin du certificat médical, au plus tard dès le début du cours suivant).
 
 ## Evaluation
@@ -69,10 +72,10 @@ Dans le cas ou une personne n’est pas appelée pour présenter son travail lor
 ## Retard
 Un travail est considéré comme en retard si il n’est pas prêt à la date (et heure) mentionnée dans le brief. Il s’en suit que la note est péjorée en conséquence.
 
-## Rendu Partiel
+## Rendu partiel
 Il est primordial de rendre le travail au moment du rendu, même si il n’est pas terminé. Un travail partiel est évalué alors qu’un non rendu est sanctionné par un 1.
 
-## Non Rendu
+## Non rendu
 Un travail est considéré comme non rendu si il n’est pas rendu à la date mentionnée sur le brief et se retrouve sanctionné par un 1.
 
 <!-- |![](links/Eval28.gif) |
