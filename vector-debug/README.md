@@ -7,14 +7,13 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Checklist](#checklist)
-- [Exemples](#exemples)
+- [Checklist (Erreurs communes de dessin dans les lettres)](#checklist-erreurs-communes-de-dessin-dans-les-lettres)
+- [Erreurs de construction](#erreurs-de-construction)
+- [Erreurs de dessin vectoriel](#erreurs-de-dessin-vectoriel)
 
 <!-- /toc -->
 
-  Erreurs communes de dessin dans les lettres
-
-## Checklist
+## Checklist (Erreurs communes de dessin dans les lettres)
 
 - [ ] Utiliser la calligraphie pour comprendre le contraste
 - [ ] Des formes de même largeur ont besoin d’une correction optique
@@ -45,7 +44,7 @@ toc: true
 - [ ] Recadrer
 - [ ] Ajuster les niveaux
 
-## Exemples
+## Erreurs de construction
 
 |![](https://studioto.github.io/media/vector-debug/typo_debug_1.jpg) |
 |:---:|
@@ -70,6 +69,8 @@ toc: true
 |![](https://studioto.github.io/media/vector-debug/typo_debug_7.jpg) |
 |:---:|
 | Les futs doivent tous avoir la même largeur           |
+
+## Erreurs de dessin vectoriel
 
 |![](https://studioto.github.io/media/vector-debug/typo_debug_8.jpg) |
 |:---:|
