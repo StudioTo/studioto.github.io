@@ -1,9 +1,9 @@
 ---
-title: "Calligraphie expérimentale"
+title: "Template"
 toc: false
 ---
 
-# Calligraphie expérimentale
+# Template
 
 ## Brief
 
