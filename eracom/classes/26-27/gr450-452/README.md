@@ -20,7 +20,7 @@ Sem. 2 Dessin vectoriel : calligraphie (outil random) + no glyphs + anode & more
 
 ## 24.08.2026
 
-[📄 Brief Remake Layout](../../../briefs/remake-layout/)  
+[📄 Brief Layout Remake](../../../briefs/layout-remake/)  
 [🎥 a) Importation du texte](https://kdrive.t-o.studio/app/share/105447/3da71e7d-ce17-4c98-9be2-c1119d0928c0)
 
 <!-- Fin du documentaire + distrib journeaux -->
@@ -65,7 +65,7 @@ Remake 1 page (images from Moma) -->
 ## 26.10.2026
 
 ⚠️ Évaluation layout  
-[📄 Brief Remake Sign](../../../briefs/remake-sign/)  
+[📄 Brief Sign Remake](../../../briefs/sign-remake/)  
 a) Échelle d’iconicité  
 
 ## 02.11.2026
@@ -91,7 +91,7 @@ d) Finaliser les tracés pour la production / la distribution
 ## 07.12.2026
 
 ⚠️ Évaluation signe  
-📄 [Brief Remake Lettering](../../../briefs/remake-lettering/)  
+📄 [Brief Lettering Remake](../../../briefs/lettering-remake/)  
   
 1-3. Choisir un lettrage  
 4\. Installer Glyphs  

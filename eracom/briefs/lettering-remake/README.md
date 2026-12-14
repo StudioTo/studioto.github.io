@@ -1,9 +1,9 @@
 ---
-title: "Remake lettering"
+title: "Lettering remake"
 toc: false
 ---
 
-# Remake lettering
+# Lettering remake
 
 ## Brief
 

@@ -1,9 +1,9 @@
 ---
-title: "Remake sign"
+title: "Sign remake"
 toc: false
 ---
 
-# Remake sign
+# Sign remake
 
 ## Brief
 

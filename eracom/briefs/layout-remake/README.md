@@ -1,9 +1,9 @@
 ---
-title: "Remake layout"
+title: "Layout remake"
 toc: false
 ---
 
-# Remake layout
+# Layout remake
 
 ## Brief
 
