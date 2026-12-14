@@ -1,9 +1,24 @@
 ---
-title: "Typo playlist"
+title: "Logotype"
 toc: false
 ---
 
-# Typo playlist
+# Logotype
+
+<!--
+‼️ Demo Process
+
+test autant pour valider que pour invalider
+choix basé sur la vérification et non la projection
+on peut tout à fait garder la graphie de base
+
+video sans gap dans l'animation
+seul le sujet d'intéret change
+
+contre example
+position + fonte
+impossible à comparer pour l'oeil
+-->
 
 ## Brief
 
