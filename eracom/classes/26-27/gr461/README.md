@@ -81,7 +81,7 @@ toc: false
 ## 14.12.2026
 
 ⚠️ Évaluation ex. 3  
-📄 [4.1 Colonne : règles d’optimisation]()
+📄 [4.1 Colonne : règles d’optimisation](../../../briefs/macrotypography-optimization/) 
 
 ## 21.12.2026
 📄 [4.2 Colonne : mise en page]()
