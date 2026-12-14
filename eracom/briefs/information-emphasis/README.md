@@ -39,7 +39,7 @@ Mettre en page
     alignement : aligné à gauche
     contrainte : minimum 3 cuts
 
-❗️ Pour les personnes qui ne sont pas à l’aise en anglais, vous pouvez traduire les textes sur DeepL
+❗️ Pour les personnes qui ne sont pas à l’aise en anglais, vous pouvez traduire les textes en français sur DeepL
 
 ## Ressources
 
