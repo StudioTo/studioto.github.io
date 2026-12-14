@@ -46,7 +46,7 @@ Tout travail non finalisé dans le délai imparti doit être achevé hors classe
 Rendre des travaux proprement exécutés et correspondant aux normes de rendus.
 
 ## Concentration
-Rester concentré sur la tâche du cours uniquement (par ex.: pas d’autre application, fichier ou page web ouvertes sans rapport avec le court).
+Travailler uniquement sur le cours. Interdit de travailler sur autre chose pendant le cours (aucune application, aucun fichier ni aucune page web ouverts sans rapport avec le cours).
 
 ## Responsabilité
 Assumer ses actions et leurs conséquences.
