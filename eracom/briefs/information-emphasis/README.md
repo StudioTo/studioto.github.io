@@ -16,7 +16,7 @@ Mettre en page
     marges : libre
     grille : libre
     caractère : Courier Standard, Medium
-    alignement : aligné à gauche
+    alignement : aligné à gauche (drapeau)
     contrainte : 1 seul corps
 
 2. Un essai
@@ -36,7 +36,7 @@ Mettre en page
     marges : libre
     grille : 1 colonne
     caractère : Antique Legacy
-    alignement : aligné à gauche
+    alignement : justifié à gauche
     contrainte : minimum 3 cuts
 
 ❗️ Pour les personnes qui ne sont pas à l’aise en anglais, vous pouvez traduire les textes en français sur DeepL
