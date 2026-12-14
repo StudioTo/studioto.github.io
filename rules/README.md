@@ -25,7 +25,7 @@ Maintenir le silence pendant les sessions d’écoute et de travail. Musique aut
 Ranger son téléphone hors de vue pendant la durée du cours.
 
 ## Intelligence artificielle
-Ne pas utiliser l’IA, sauf mention explicite dans le brief.
+Ne pas utiliser l’IA, sauf si autorisé explicitement dans le brief.
 
 ## Participation
 S’impliquer et on contribuer au cours.
@@ -45,8 +45,8 @@ Tout travail non finalisé dans le délai imparti doit être achevé hors classe
 ## Soin
 Rendre des travaux proprement exécutés et correspondant aux normes de rendus.
 
-## Concentration
-Travailler uniquement sur le cours. Interdit de travailler sur autre chose pendant le cours (aucune application, aucun fichier ni aucune page web ouverts sans rapport avec le cours).
+## Occupation
+La seule occupation autorisée est de travailler sur le sujet du cours. Interdit de travailler sur autre chose pendant le cours : fermer les applications, onglets web et autres fichiers qui n’ont pas de rapport avec le cours.
 
 ## Responsabilité
 Assumer ses actions et leurs conséquences.
