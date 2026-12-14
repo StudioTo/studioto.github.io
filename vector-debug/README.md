@@ -7,13 +7,13 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Checklist (Erreurs communes de dessin dans les lettres)](#checklist-erreurs-communes-de-dessin-dans-les-lettres)
+- [Checklist (erreurs communes)](#checklist-erreurs-communes)
 - [Erreurs de construction](#erreurs-de-construction)
 - [Erreurs de dessin vectoriel](#erreurs-de-dessin-vectoriel)
 
 <!-- /toc -->
 
-## Checklist (Erreurs communes de dessin dans les lettres)
+## Checklist (erreurs communes)
 
 - [ ] Utiliser la calligraphie pour comprendre le contraste
 - [ ] Des formes de même largeur ont besoin d’une correction optique
