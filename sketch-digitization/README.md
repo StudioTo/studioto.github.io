@@ -7,7 +7,6 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Créer une nouvelle fonte](#créer-une-nouvelle-fonte)
 - [Nouveau fichier](#nouveau-fichier)
 - [Nommer la fonte](#nommer-la-fonte)
 - [Enregistrer le fichier](#enregistrer-le-fichier)
@@ -22,8 +21,6 @@ toc: true
 - [Espacer](#espacer)
 
 <!-- /toc -->
-
-## Créer une nouvelle fonte
 
 ## Nouveau fichier
 
