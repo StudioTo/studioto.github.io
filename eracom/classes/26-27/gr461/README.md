@@ -84,7 +84,7 @@ toc: false
 📄 [4.1 Colonne : règles d’optimisation](../../../briefs/macrotypography-optimization/) 
 
 ## 21.12.2026
-📄 [4.2 Colonne : mise en page]()
+📄 [4.2 Colonne : mise en page](../../../briefs/information-emphasis) 
 
 ## 28.12.2026
 
