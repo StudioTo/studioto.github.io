@@ -15,7 +15,7 @@ Mettre en page
     format : A4, 1 page simple
     marges : libre
     grille : libre
-    caractère : Courier, Regular
+    caractère : Courier Standard, Medium
     contrainte : 1 seul corps
 
 2. Un essai
