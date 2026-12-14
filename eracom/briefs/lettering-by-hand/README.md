@@ -7,35 +7,57 @@ toc: false
 
 ## Brief
 
-YOU ARE WHAT YOU EAT
+Typo 5 : Lettrage [rendu 00.00.0000]
 
-Amenez en classe un «exemplaire» de votre boisson préférée ainsi qu’un «exemplaire» de votre nourriture préférée de type junk food (par ex.: un coca et un mars).
+Références
 
-Les 2 aliments doivent être emballés dans leur packaging original du commerce (bouteille, canette, sachet, paquet, boîte, etc).
+https://studioto.github.io/character-construction/
+https://studioto.github.io/vector-debug/
 
-Réalisez un lettering de votre prénom sur la base du logo de votre boisson et ainsi qu’un lettering de votre nom sur la base du logo de votre nourriture, ou inversément.
+Brief
 
-Finalement, rassemblez votre prénom et nom pour former un seul logo (composition).
+1. Lire les pages de références
+2. Sélectionner 2 packagings de l’industrie alimentaire :
+    - une boisson
+    - un produit alimentaire
+3. Scanner les packagings à la photocopieuse (pas d’image provenant d’internet, vrais packagings physiques)
+    - packaging entier à plat
+    - le logo doit être bien visible
+4. Rassembler les packagings dans un PDF
+5. Sur la base d’un packaging, dessiner les lettres du prénom, sur la base de l’autre dessiner les lettres du nom
+    - dessin à la main uniquement (pas de règle), feutre noir et typex liquide
+    - hauteur de x de minimum 4cm
+6. Archiver toutes les recherches
+7. Réaliser une composition avec prénom + nom
 
-• format A4 horizontal
-• hauteur de x min. 4cm
-• feutre noir, typex, photocopieuse
-• rendu scanné sur le serveur (compo prénom + nom, scan 1, prénom, scan 2, nom)
+Rendu
 
+https://studioto.github.io/submission/
+https://studioto.github.io/production/
 
-<!--
-‼️
-+ animation finale classe entière?
-+ toolbox A3 sheet/poster
+Format :
+PDF noir/blanc
+297 x 210 mm (A4 horizontal)
 
-A  A  A  A  A
-A  A  A  A  A
-A  A  A  A  A
+p.1 : composition prénom + nom
+p2 : prénom
+p3 : packaging source prénom
+p4 : nom
+p5 : packaging source nom
 
-Bc  Bc  Bc  Bc
-Bc  Bc  Bc  Bc
-Bc  Bc  Bc  Bc
--->
+Emplacement :
+sur Teams
+
+Délai :
+début du cours mentionné en en-tête
+
+Evaluation
+
+Auto-évaluation (doit être faite au moment du rendu)
+https://studioto.github.io/evaluation/#exercice
+
+￼
+
 
 
 
