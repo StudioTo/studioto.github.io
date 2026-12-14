@@ -32,27 +32,20 @@ Points importants :
 
 — les dessins doivent respecter les hauteurs (ligne de base, hauteur de x, hauteur des capitales)
   → utiliser les points diamants
-— les types de points doivent être justes, les points placés aux extremums
+— le type de point doit être juste, les points doivent être placés aux extremums
   → utiliser les points carrés bleu (coins) ou ronds verts (courbes)
 — le sens des tracés doit être juste (l’aperçu doit être correct), les tracés doivent être fermés
-  → utiliser les points triangle
+  → utiliser les points triangle (premier point + sens du tracé)
 — les éléments récurents du dessins doivent être les mêmes (les fûts, la moitié du «o»)
 — les compensations optiques doivent être cohérentes (même valeur haut et bas pour toutes
-  les lettres)
+  les lettres compensées)
 
 Rendu
 
 • fichier Glyphs
 • contenant au minimum «n» et «o», plus de lettres si vous avez terminé plus tôt
-• sur le serveur, nommé correctement (GR431_Nom_Prenom_NO)
+• sur Teams, nommé correctement (GR431_Nom_Prenom_NO)
 
-
-
-                                                  Planning
-
-
-                                                  01.03 Dessin vectoriel «n» + «o»
-                                                  15.03 Rendu sur le serveur au début du cours
 
 
 ## Ressources

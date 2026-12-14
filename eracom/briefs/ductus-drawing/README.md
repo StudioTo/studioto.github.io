@@ -7,47 +7,39 @@ toc: false
 
 ## Brief
 
+PUZZLE
+
 A l’aide d’une plume calligraphique, tracez de nombreuses variantes de «n» et de «o», sur une hauteur de x égale 4.5 fois la largeur du bec de la plume.
 
-A l’aide de la photocopieuse, formez des paires de «n» et «o» qui cohabitent harmonieusement.
+A l’aide de la photocopieuse, formez des paires de «n» et «o» qui fonctionnent ensemble.
 
 Une fois votre paire définie, scannez-la en 600 dpi / noir et blanc.
 
-Au verso se trouve les notes de dessin de Irene Wellington, une influente calligraphe britannique, qui a étudié auprès de Edward Johnston (un dessinateur de caractères de renom qui a grandement contribué à la modernisation de la calligraphie du XXe siècle).
+Sur la base de vos deux lettres initiales, marquez la hauteur de x et définissez des hauteurs pour les ascendantes et pour les descendantes à l’aide de guides.
 
-Sur la base de vos deux lettres initiales, définissez une hauteur de x ainsi qu’une hauteur des capitales (guides photoshop).
+Basez vous sur les indications du ductus de Irene Wellington au verso (calligraphe britannique du XXe siècle) pour recomposer dans Photoshop les lettres du mot «anode».
 
-A l’aide de photoshop et des indications du ductus de Irene Wellington, recomposez ensuite toutes les lettres du mot «anode».
+Une fois le mot «anode» validé, recomposez toutes les lettres minuscules de l’alphabet sauf :
+g, k, s, v, w, x, y, z. Il manquera la barre horizontale des lettres «a, e, f, t».
 
-Une fois le mot «anode» validé, recomposez le reste des lettres mentionnées.
+✓ Opérations autorisées (agencement des formes) :
 
-Opérations autorisées :
-— sélectionner
-— copier/coller
-— déplacement
+— multiplier
+— déplacer
+— superposer
+— rotation (180° uniquement)
 
-Opérations interdites :
-— effacer
+✕ Opérations interdites (modification des formes) :
+
+— dessin à la plume / au pinceau
+— ajout de formes géométriques
 — symétrie
-— ajout de forme géométrique
-— dessin de tracé vectoriel
 
 Rendu
 
-• fichier PSD
+• 2 fichiers PSD (1 anode, 1 a-z)
 • format A3 horizontal
-• a — z (sauf g, s, v, w, x, y, z) + mot anode
 • sur le serveur, nommé correctement
-
-
-
-                                                  Planning
-
-
-                                                  26.01 Calligraphie, définission «n» + «o»
-                                                  02.02 Composition des lettres
-                                                  09.02 Composition de la planche finale
-                                                  23.02 Rendu sur le serveur
 
 
 ## Ressources
