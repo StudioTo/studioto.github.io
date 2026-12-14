@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-# Lettre
+### Lettre
 
 Typo 1.1 : Caractère (anatomie) [rendu 00.00.0000]
 
@@ -22,7 +22,7 @@ Brief
 
 1. Lire les pages de références
 2. Découper les cartes
-3. Re-constituer les paires de lettres (détail + Aa) 
+3. Re-constituer les paires de lettres (détail + Aa)
 4. Remplir au feutre fin noir les cases Hst en fonction de la classification historique (1er niveau seulement)
     - Incises
     - Scriptes
@@ -66,8 +66,7 @@ Evaluation
 1 note à la fin des 4 exercices Signe
 https://studioto.github.io/evaluation/#exercice
 
-
-# Mot
+### Mot
 
 Typo 1.2 : Caractère (mesures) [rendu 00.00.0000]
 
@@ -106,8 +105,7 @@ Evaluation
 1 note à la fin des 4 exercices Signe
 https://studioto.github.io/evaluation/#exercice
 
-
-# Phrase
+### Phrase
 
 Typo 1.3 : Caractère (optique) [rendu 00.00.0000]
 
@@ -143,7 +141,7 @@ Evaluation
 1 note à la fin des 4 exercices Signe
 https://studioto.github.io/evaluation/#exercice
 
-# Colonne
+### Colonne
 
 Typo 1.4 : Caractère (variations) [rendu 00.00.0000]
 
@@ -178,8 +176,8 @@ https://studioto.github.io/evaluation/#exercice
 
 ## Ressources
 
-✉️ 
-📎 
+✉️
+📎
 📖
 
 ## Objectifs

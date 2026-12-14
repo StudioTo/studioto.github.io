@@ -61,12 +61,10 @@ Evaluation
 Auto-évaluation (doit être faite au moment du rendu)
 https://studioto.github.io/evaluation/#exercice
 
-
-
 ## Ressources
 
-✉️ 
-📎 
+✉️
+📎
 📖
 
 ## Objectifs
