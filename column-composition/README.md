@@ -26,7 +26,7 @@ La composition des colonnes concerne l’organisation du texte en largeur et en 
 |:---:|
 | Le nombre de mots par ligne influence directement la lisibilité du texte (optimum 8-12) |
 
-### Inter-ligne {#inter-ligne}
+### Interligne {#interligne}
 
 |![](https://studioto.github.io/media/column-composition/0-colonne47.gif) |
 |:---:|

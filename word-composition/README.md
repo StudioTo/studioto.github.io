@@ -9,7 +9,7 @@ toc: true
 
 - [Introduction](#introduction)
 - [Direction](#direction)
-- [Inter-lettrage](#inter-lettrage)
+- [Interlettrage](#interlettrage)
 - [Sources](#sources)
 
 <!-- /toc -->
@@ -27,7 +27,7 @@ La composition du mot se réfère à l’organisation globale de ses lettres dan
 |:---:|
 | En typographie occidentale, le sens de lecture se fait de gauche à droite et de haut en bas, mais il existe d’autres systèmes  |
 
-## Inter-lettrage  
+## Interlettrage  
 
 |![](https://studioto.github.io/media/word-composition/0-mot43.gif) |
 |:---:|

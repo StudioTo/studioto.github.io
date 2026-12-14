@@ -21,7 +21,7 @@ La composition de la ligne se réfère à l’espacement vertical et horizontal 
 
 |![](https://studioto.github.io/media/line-composition/0-ligne12.gif) |
 |:---:|
-| Inter-lignage | 
+| Interlignage | 
 
 |![](https://studioto.github.io/media/line-composition/0-ligne20.gif) |
 |:---:|

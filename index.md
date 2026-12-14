@@ -90,7 +90,7 @@ Ressources for graphic design from [Tancrède Ottiger](mailto:studioto@ik.me) 
 ## [Voir / Lire](/see-things)
 ## [Gris de texte](/see-shades)
 ## [Longueur de ligne](/set-line-width)
-## [Inter-lignes](/set-line-height)
+## [Interlignes](/set-line-height)
 ## [Gris de texte](/see-shades)
 ## [Support](/support-technicals)
 --->

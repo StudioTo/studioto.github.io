@@ -27,7 +27,7 @@ Le signe, le mot, la ligne et la colonne constituent les unités de base de la t
 	**Outil :** à la main
 
 - **Mot** (1 note)  
-	Moduler l’impact visuel des mots en faisant varier leurs contours grâce aux changements de casse et d’inter-lettrage. 
+	Moduler l’impact visuel des mots en faisant varier leurs contours grâce aux changements de casse et d’interlettrage. 
 	
 	**Compétence :** composer une marque verbale (logotype)  
 	**Outil :** InDesign
@@ -39,7 +39,7 @@ Le signe, le mot, la ligne et la colonne constituent les unités de base de la t
 	**Outil :** InDesign
 
 - **Colonne** (1 note)  
-	Disposer des blocs de texte dans un format donné (macro-typo) doit prendre en compte toutes les unités typographiques pour établir un gris de texte adéquat. Le réglage des colonnes doit notamment considérer la relation entre le corps du caractère, la longueur des lignes (largeur de la colonne) et leur espacement vertical (inter-lignes).
+	Disposer des blocs de texte dans un format donné (macro-typo) doit prendre en compte toutes les unités typographiques pour établir un gris de texte adéquat. Le réglage des colonnes doit notamment considérer la relation entre le corps du caractère, la longueur des lignes (largeur de la colonne) et leur espacement vertical (interlignes).
 	
 	**Compétence :** mettre en page des blocs de texte dans un format à visée de lecture continue (livre, publication)  
 	**Outil :** InDesign
