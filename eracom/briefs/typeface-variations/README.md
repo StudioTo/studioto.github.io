@@ -53,6 +53,8 @@ Créer un specimen pour une police de caractères
 📎 [Classification historique](../../../historical-classification/)  
 📎 [Classification anatomique](../../../anatomical-classification/)  
 
+📎 [Specimen](https://studioto.github.io/specimens/)
+
 ## Objectifs
 
 ✅ Connaître les variations des caractères (C1)  

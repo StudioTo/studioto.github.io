@@ -7,79 +7,58 @@ toc: false
 
 ## Brief
 
-Créer un specimen pour une police de caractères
+Specimen
 
-1. Préparation du document
+Une feuille A3 verticale qui comporte 3 phrases :
 
-- créer un fichier InDesign
+→		1 avec la police que vous aimez le plus
+→		1 avec une police qui ne vous fait aucun effet (neutre)
+→		1 avec la police que vous aimez le moins
 
-  - mode : impression
-  - nombre de pages : 1
-  - affichage des pages : simple (vis-à-vis décoché)
-  - format de page : A3 (297 × 420 mm)
-  - orientation : portrait
-  - marges : 10 mm
-  - fonds-perdus : 3 mm
+Vous devez posséder le fichier de ces polices sur votre ordinateur.
 
-- créer des repères (grille)
+Une feuille A3 verticale qui comporte:
 
-  - colonnes : 4
-  - gouttière : 5 mm
-  - rangées : 4
-  - gouttière : 5 mm
+→		minimum 10 images de specimens typographiques
 
-  - ajuster les repères : marges
+●		Rendu 09.10.2020, 08h15
+		2 feuilles A3 scotchées l’une sous l’autre sur le mur du fond
 
-2. Création de blocs textes pour chaque section
+3.		Choisissez une famille de polices de caractères qui vous servira à documenter
+		votre travail à l'Eracom. La famille doit comporter au minimum 3 graisses
+		et 1 italique.
+		
+4.		Réalisez le spécimen de la famille choisie, qui doit comporter :
 
-```
- a | a | c | c
-———————––––––––
- b | b | c | c
-———————––––––––
- d | d | d | d
-———————––––––––
- d | d | d | d
-```
+→		couverture
+→		navigation : titre, chapitre, folio
+→		aperçu de la police
+		26 capitales, 26 bas de casse, 10 chiffres & 5 symboles de ponctuation
+→		pangramme
+		phrase qui contient les 26 lettres de l'alphabet
+→		cascade en 10 corps
+		mise en page du même mot à différents corps
+→		caractéristiques spécifiques (zoom)
+		dimensions, contraste, terminasons, etc.
+→		gris de texte en 3 tailles
+		impression produite sur l'œil par la vision générale d'un texte
+→		fonctionnalités opentype
+		fonctions pour le positionnement et la substitution des glyphes
+→		character set complet
+		tous les glyphes d'une police de caractères
+		
+		Chacun des éléments pré-cités doit occuper une page entière (minimum).
+		L'ordre de ces éléments dans l'édition est libre.
 
-- a. section graisses
+[…]	contenu texte : définition du mot qui sert de nom à la famille.
+		(wikipedia, etc.)
 
-  - […]
-  - Police XZY Light
-  - Police XZY Light Italic
-  - Police XZY Regular
-  - Police XZY Italic
-  - Police XZY Medium
-  - Police XZY Medium Italic
-  - Police XZY Bold
-  - Police XZY Bold Italic
-  - […]
-
-- b. section informations
-
-  - Designer
-  - Fonderie
-  - Classification (historique + anatomique –> voir tags)
-  - Phrase descriptive (voir texte fonderie)
-
-- c. section opentype (fenêtre Caractère > OpenType)
-
-  - Consulter la page web de la fonderie pour trouver la liste des fonctionnalités disponibles
-
-  - colonne gauche : fonctionnalité OFF
-  - colonne droite : fonctionnalité ON
-
-- d. section character set (fenêtre Glyphes > Afficher)
-
-  - 1 catégorie = 1 ligne
-
-<!-- 3.  Recherche d’informations complémentaires 🎁
-
-    Designer
-    Fonderie
-    Phrase d’explication du concept de la police
-    Classification historique
-    Classification anatomique -->
+●		Rendu 20.11.2020, 08h15
+		1 spécimen
+		12 pages
+		Format 210 × 297 mm (A4)
+		Reliure piqué-pli
+		2 exemplaires
 
 ## Ressources
 

@@ -7,6 +7,16 @@ toc: false
 
 ## Brief
 
+<!--
+‼️ Intro page histoire (historique) + dessin au tableau (anatomique)
+
+tout baser sur les 2 pages 
+https://studioto.github.io/historical-classification/
+https://studioto.github.io/anatomical-classification/
++
+https://studioto.github.io/typography-history/
+-->
+
 Classer les polices de caractères
 - selon l’époque de leur dessin original
 - selon les caractéristiques morphologiques de leur dessin
