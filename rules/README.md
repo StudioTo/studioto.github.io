@@ -81,6 +81,6 @@ Un travail est considéré comme non rendu si il n’est pas rendu à la date me
 
 <!-- Un travail est considéré comme non rendu: 1. Si la personne est présente mais ne rend rien 2. Si la personne est absente et ne donne aucune nouvelle jusqu'au cours prochain. Un travail non rendu est sanctionné par un 1. -->
 
-## Notes
+## Source
 
 [^1]: [Cavandoli, Osvaldo, *La Linea*. Italie : Cavandoli / Gamma Film, 1969](/bibliography/#cavandoli-1969)

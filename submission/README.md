@@ -10,7 +10,7 @@ toc: true
 - [Analogue & Digital](#analogue--digital)
 - [Nomenclature](#nomenclature)
 - [À éviter](#à-éviter)
-- [Notes](#notes)
+- [Source](#source)
 
 <!-- /toc -->
 
@@ -55,6 +55,6 @@ toc: true
 |:---:|
 | Mauvaise orientation, manque de netteté ou de contraste | 
 
-## Notes
+## Source
 
 [^1]: [Cavandoli, Osvaldo, *La Linea*. Italie : Cavandoli / Gamma Film, 1969](/bibliography/#cavandoli-1969)
