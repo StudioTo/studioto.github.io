@@ -28,7 +28,7 @@ Ranger son téléphone hors de vue pendant la durée du cours.
 Ne pas utiliser l’IA, sauf si autorisé explicitement dans le brief.
 
 ## Participation
-S’impliquer et on contribuer au cours.
+S’impliquer et contribuer au cours.
 
 ## Ponctualité
 Arriver à l’heure et être prêt à travailler.
@@ -43,7 +43,7 @@ En cas de problème technique ou de perte de fichiers, il est attendu que vous p
 Tout travail non finalisé dans le délai imparti doit être achevé hors classe et remis au début de la séance suivante.
 
 ## Soin
-Rendre des travaux proprement exécutés et correspondant aux normes de rendus.
+Rendre des travaux proprement exécutés et correspondants aux normes de rendus.
 
 ## Occupation
 La seule occupation autorisée est de travailler sur le sujet du cours. Interdit de travailler sur autre chose pendant le cours : fermer les applications, onglets web et autres fichiers qui n’ont pas de rapport avec le cours.
@@ -52,7 +52,7 @@ La seule occupation autorisée est de travailler sur le sujet du cours. Interdit
 Assumer ses actions et leurs conséquences.
 
 ## Question
-En cas de doute, demander de l’aide plutôt que de rester bloqué. Poser les question directement à l’enseignant plutôt qu’aux collègues.
+En cas de doute, demander de l’aide plutôt que de rester bloqué. Poser les questions directement à l’enseignant plutôt qu’aux collègues.
 
 ## Proactivité
 Il revient à l’élève de se manifester auprès de l’enseignant pour demander un rattrapage ou solliciter un prolongement de délai. L’enseignant n’est pas tenu de rappeler ces règles ni de signaler un oubli.
@@ -61,22 +61,22 @@ Il revient à l’élève de se manifester auprès de l’enseignant pour demand
 En cas d’absence, avertir le plus tôt possible par e-mail avec une justification.
 
 ## Absence prévue
-En cas d’absence prévue à un examen / un rendu, prévenir l’enseignant par écrit avec une justification pour définir les modalités spécifiques de rendu avant le jour j (prévenir uniquement le secrétariat ne suffit pas).
+En cas d’absence prévue à un examen / un rendu, prévenir l’enseignant par écrit avec une justification pour définir les modalités spécifiques de rendu avant le jour J (prévenir uniquement le secrétariat ne suffit pas).
 
 ## Absence imprévue
 En cas d’absence imprévue à un examen / un rendu, prévenir l’enseignant avec une justification dès que vous êtes en capacité de le faire pour définir les modalités spécifiques de rendu (le jour même ou dès la fin du certificat médical, au plus tard dès le début du cours suivant).
 
-## Evaluation
-Dans le cas ou une personne n’est pas appelée pour présenter son travail lors d’une évaludation, il est de sa responsabilité de se manifester au moment même du cours (ou au plus tard au début du cours suivant). Dans le cas contraire, l’évaluation est considérée comme non rendue.
+## Évaluation
+Dans le cas où une personne n’est pas appelée pour présenter son travail lors d’une évaluation, il est de sa responsabilité de se manifester au moment même du cours (ou au plus tard au début du cours suivant). Dans le cas contraire, l’évaluation est considérée comme non rendue.
 
 ## Retard
-Un travail est considéré comme en retard si il n’est pas prêt à la date (et heure) mentionnée dans le brief. Il s’en suit que la note est péjorée en conséquence.
+Un travail est considéré comme en retard s’il n’est pas prêt à la date (et heure) mentionnée dans le brief. Il s’ensuit que la note est péjorée en conséquence.
 
 ## Rendu partiel
-Il est primordial de rendre le travail au moment du rendu, même si il n’est pas terminé. Un travail partiel est évalué alors qu’un non rendu est sanctionné par un 1.
+Il est primordial de rendre le travail au moment du rendu, même s’il n’est pas terminé. Un travail partiel est évalué alors qu’un non rendu est sanctionné par un 1.
 
 ## Non rendu
-Un travail est considéré comme non rendu si il n’est pas rendu à la date mentionnée sur le brief et se retrouve sanctionné par un 1.
+Un travail est considéré comme non rendu s’il n’est pas rendu à la date mentionnée sur le brief et se retrouve sanctionné par un 1.
 
 <!-- |![](links/Eval28.gif) |
 |:---:|
