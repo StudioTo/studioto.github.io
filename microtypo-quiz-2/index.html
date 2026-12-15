@@ -211,6 +211,10 @@
                     display: flex; align-items: center; justify-content: center; white-space: pre; }
     .choice { display: flex; align-items: center; justify-content: center; gap: 10px; }
     #start-back { position: absolute; left: 22px; bottom: 22px; z-index: 2; }
+    /* écran final : adresse en petit texte gris (comme la consigne sous les pastilles), puis bouton Copier */
+    #final-controls { flex-direction: column; row-gap: 28px; }
+    #send-to { font-size: 17px; line-height: 20px; color: darkgrey; text-align: center; white-space: nowrap;
+               text-shadow: 0 0 .08em white, 0 0 .08em white, 0 0 .15em white, 0 0 .25em white, 0 0 .4em white; } /* halo blanc : lisible sur le dessin */
     #name-screen .controls { bottom: 22px; } /* 20 px du trait du cadre, comme les autres boutons */
     .round:disabled { opacity: .35; cursor: default; background: darkgrey; }
     #hint-toggle, #back { position: absolute; left: 52px; bottom: 82px; z-index: 2; }
@@ -359,7 +363,7 @@
     <p id="save-code" class="ref" hidden></p>
 </div>
 
-<!-- écran 4 : résultat final, code de vérification, bouton Envoyer (mail) -->
+<!-- écran 4 : résultat final, code de vérification, bouton Copier -->
 <div id="final-screen" class="end-text" hidden>
     <canvas id="paint" aria-hidden="true"></canvas>
     <p id="final-name" class="player-name"></p>
@@ -367,7 +371,7 @@
     <p id="final-date"></p>
     <p id="final-ref" class="ref"></p>
 </div>
-<div class="controls" id="final-controls" hidden><button type="button" class="pill" id="send">Envoyer</button></div>
+<div class="controls" id="final-controls" hidden><div id="send-to">envoyer à studioto@ik.me</div><button type="button" class="pill" id="send">Copier</button></div>
 
 <div id="quiz-ui" hidden>
     <button type="button" class="round" id="hint-toggle" title="Afficher / masquer la sélection" aria-pressed="true"><svg class="ibeam" width="13" height="26" viewBox="0 0 13 26" aria-hidden="true"><path d="M2.5 0.5 Q6.5 0.5 6.5 4 Q6.5 0.5 10.5 0.5 M6.5 4 V22 M2.5 25.5 Q6.5 25.5 6.5 22 Q6.5 25.5 10.5 25.5" fill="none" stroke="white" stroke-width="1"/></svg></button>
@@ -448,7 +452,19 @@ async function isCorrect(i, t) {
 const QUIZ = 2;
 // [numéro fixe, sel, texte, contrôle(s), masque(s), fonctions libres] des versions précédentes (ne jamais retirer une entrée)
 const LEGACY = [[33, "202d624e724b", "défaut\t0123456789\nalignés aux capitales\t0123456789\nalignés aux bas de casse\t0123456789\nalignés aux petites capitales\t0123456789", "8f9e70cce1c2f842c2f3e70585a6f8e3", "45937fcef6c2de2663ef565723e0bb89", 0], [37, "488542cd43a9", "défaut\t({[bas de casse]})\ncapitales\t({[CAPITALES]})\npetites-capitales\t({[Petites Capitales]})\ntout en petites-capitales\t({[Petites Capitales]})", "93c30f49c7fa520652cf0f269f2230a1", "898487beb7ba95d0aab7f3ac7849a982", 0]];
-const MAIL = "studioto@ik.me", MAIL_SUBJECT = "MicroTypo 2 Score";
+const MAIL_SUBJECT = "MicroTypo 2 Score";
+// Copier : résultat dans le presse-papiers (repli execCommand si l'API n'est pas disponible)
+function copyText(t, btn) {
+    const done = () => { btn.textContent = "Copié"; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = "Copier"; }, 1500); };
+    const old = () => {
+        const a = document.createElement("textarea");
+        a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select();
+        try { if (document.execCommand("copy")) done(); } catch (e) {}
+        a.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, old); else old();
+}
 const MASK_AT = 6;      // position des masques dans chaque question
 const M50 = (1n << 50n) - 1n;
 const vals = new Map();   // numéro fixe de la question → part de l'empreinte
@@ -1298,13 +1314,13 @@ window.addEventListener("resize", () => { if (view === "menu" || view === "final
 $("name-input").addEventListener("input", () => { fitName(); paintName(); });
 $("code-input").addEventListener("input", fitName);
 
-// Envoyer : mail à l'enseignant avec nom, score, note, date et code de vérification
+// Copier : texte pour l'enseignant avec nom, score, note, date et code de vérification
 $("send").addEventListener("click", () => {
     const d = new Date(state.finished), p = n => String(n).padStart(2, "0");
     const body = "Nom : " + state.name + "\nScore : " + solved.size + " / " + N + "\nNote : " + String(grade()).replace(".", ",")
         + "\nDate : " + d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes())
         + "\nCode : " + saveCode() + "\n";
-    location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(MAIL_SUBJECT) + "&body=" + encodeURIComponent(body);
+    copyText(MAIL_SUBJECT + "\n" + body, $("send"));
 });
 $("finish").addEventListener("click", () => {
     state.finished = Date.now();
