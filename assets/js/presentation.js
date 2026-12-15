@@ -15,7 +15,7 @@
 
   var SKIP = /^(SCRIPT|STYLE|LINK|META|HR|TEMPLATE)$/;
   var PAD = 60;                        // marge en haut, à gauche, à droite (px)
-  var FOOT = 146;                      // en bas : marge + pied de page + marge (voir style.scss)                        // marge autour de chaque diapositive (px)
+  var FOOT = 131;                      // en bas : marge + pied de page + marge (voir style.scss)                        // marge autour de chaque diapositive (px)
 
   var state = null;                    // { overlay, slides, moved, index, scroll }
 
