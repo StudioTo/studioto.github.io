@@ -27,7 +27,7 @@ Mettre en page dans InDesign, avec les polices de la typothèque :
     grille : libre
     caractère : Bradford
     alignement : justifié à gauche
-    contrainte : titre, folio et section dans les marges
+    contrainte : titre et folio dans les marges
 
 3. Une définition
 
