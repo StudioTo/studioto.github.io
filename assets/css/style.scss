@@ -1100,6 +1100,15 @@ html:not([data-page="/"]) .markdown-body .pres .brief.pres-after-step > :not(ol)
   outline: none;
 }
 
+/* date fermée : plus d'espace sous sa ligne, la date suivante vient juste en dessous (lignes à 54px d'écart, comme un tableau) */
+.markdown-body h2.planning-closed {
+  margin-bottom: 0;
+}
+
+.markdown-body h2.planning-after-closed {
+  margin-top: 0;
+}
+
 .markdown-body > .planning-hidden {
   display: none;
 }

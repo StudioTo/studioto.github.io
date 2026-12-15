@@ -312,10 +312,13 @@
         if (!m) return;
         var items = [];
         for (var n = h.nextElementSibling; n && !/^H[12]$/.test(n.tagName); n = n.nextElementSibling) items.push(n);
+        var next = n && n.tagName === "H2" ? n : null;
         var iso = m[3] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2);
         function set(open) {
           h.setAttribute("aria-expanded", open ? "true" : "false");
           items.forEach(function (n) { n.classList.toggle("planning-hidden", !open); });
+          h.classList.toggle("planning-closed", !open);
+          if (next) next.classList.toggle("planning-after-closed", !open);   // date fermée : la suivante vient juste sous sa ligne
         }
         function toggle() { set(h.getAttribute("aria-expanded") !== "true"); }
         h.setAttribute("data-planning-date", "");
