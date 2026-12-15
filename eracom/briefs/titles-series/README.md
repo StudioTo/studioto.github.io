@@ -37,6 +37,8 @@ Réaliser un générique pour une série télévisée
 
     min. 1 planche : restitution de l’univers de la série (ce qu’on peut voir dans la série)
 
+    ❗️ éléments qui proviennent de la série
+
     - Thème
     - Personnages
     - Époque
@@ -45,6 +47,8 @@ Réaliser un générique pour une série télévisée
     - Météo
 
     min. 1 planche : recherche de langage graphique pour le générique (ce que vous proposez)
+
+    ❗️ éléments qui ne proviennent PAS de la série
 
     - Sélection de polices
     - Recherche de formes
