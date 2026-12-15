@@ -9,6 +9,7 @@
 // diapositives (ils restent interactifs : GIF, curseurs…) puis remis à leur place en sortant.
 // Clavier : → ↓ espace Page↓ = suivante, ← ↑ Page↑ = précédente, Début / Fin, Échap = sortir.
 // Clic : moitié gauche = précédente, moitié droite = suivante.
+// Pied de page : titre de la page, chapitre (##) en cours, numéro 00 / 00.
 (function () {
   "use strict";
 
@@ -42,7 +43,7 @@
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", p.title.textContent.trim());
 
-    var slides = [], moved = [];
+    var slides = [], moved = [], chapters = [], chapter = "";
 
     function slide(kind) {
       var s = document.createElement("div");
@@ -52,6 +53,7 @@
       s.appendChild(inner);
       overlay.appendChild(s);
       slides.push(s);
+      chapters.push(chapter);
       return inner;
     }
 
@@ -76,7 +78,12 @@
     var sources = null;                // ## Sources : le titre et ses lignes sur la même diapositive
     list.forEach(function (n) {
       if (SKIP.test(n.tagName) || hidden(n) || isEmpty(n)) return;
-      if (n.tagName === "H2") sources = null;
+      if (n.tagName === "H2") {
+        sources = null;
+        var c = n.cloneNode(true);                       // chapitre en cours : texte du ##, sans son emoji
+        c.querySelectorAll(".heading-emoji, .anchor").forEach(function (x) { x.remove(); });
+        chapter = c.textContent.replace(/\s+/g, " ").trim();
+      }
       if (n.tagName === "H2" && n.id === "sources") sources = slide("text pres-sources");
       if (sources) {
         var sm = document.createComment("pres");
@@ -94,12 +101,21 @@
       slide(kind).appendChild(n);
     });
 
-    var counter = document.createElement("div");
+    // pied de page : titre de la page à gauche, chapitre en cours au milieu, 00 / 00 à droite
+    var foot = document.createElement("div");
+    foot.className = "pres-foot";
+    foot.setAttribute("aria-hidden", "true");
+    var fTitle = document.createElement("span"), fChapter = document.createElement("span"), counter = document.createElement("span");
+    fTitle.className = "pres-foot-title";
+    fChapter.className = "pres-foot-chapter";
     counter.className = "pres-counter";
-    counter.setAttribute("aria-hidden", "true");
-    overlay.appendChild(counter);
+    fTitle.textContent = p.title.textContent.replace(/\s+/g, " ").trim();
+    foot.appendChild(fTitle);
+    foot.appendChild(fChapter);
+    foot.appendChild(counter);
+    overlay.appendChild(foot);
 
-    return { overlay: overlay, slides: slides, moved: moved, counter: counter };
+    return { overlay: overlay, slides: slides, moved: moved, counter: counter, chapter: fChapter, chapters: chapters };
   }
 
   // images : la plus grande taille possible sans déborder (valeurs entières)
@@ -137,7 +153,9 @@
     s.querySelectorAll("img").forEach(function (img) {
       if (!img.complete) img.addEventListener("load", function () { if (state && state.index === i) fit(s); }, { once: true });
     });
-    st.counter.textContent = (i + 1) + " / " + st.slides.length;
+    var n = String(st.slides.length), pad = function (x) { x = String(x); while (x.length < Math.max(2, n.length)) x = "0" + x; return x; };
+    st.counter.textContent = pad(i + 1) + " / " + pad(n);
+    st.chapter.textContent = st.chapters[i];
   }
 
   function open() {
@@ -146,6 +164,7 @@
     var b = build(p);
     state = {
       overlay: b.overlay, slides: b.slides, moved: b.moved, counter: b.counter,
+      chapter: b.chapter, chapters: b.chapters,
       index: 0, scroll: window.scrollY
     };
     p.body.appendChild(b.overlay);
