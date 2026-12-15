@@ -1047,13 +1047,34 @@ html:not([data-page="/"]) .markdown-body .pres-figure table th:not(:has(img)) {
   pointer-events: none;
 }
 
-/* texte trop long pour la diapositive (presentation.js) : 2 colonnes (puis la liste continue
-   sur la diapositive suivante ; autre texte : 3 colonnes), 60px entre elles,
-   un élément de liste (avec ses sous-éléments) ne se coupe pas d'une colonne à l'autre */
-.markdown-body .pres-cols-2 .pres-inner { column-count: 2; column-gap: 60px; }
-.markdown-body .pres-cols-3 .pres-inner { column-count: 3; column-gap: 60px; }
-.markdown-body .pres-cols-2 .pres-inner li,
-.markdown-body .pres-cols-3 .pres-inner li { break-inside: avoid; }
+/* briefs : une diapositive par étape, chacune dans son cadre gris, police mono à la taille du texte
+   des diapositives (38px / 48px) ; marges internes et espaces entre blocs agrandis dans le même rapport
+   (17px → 38px : 16px → 36px, une ligne vide = 48px) */
+html:not([data-page="/"]) .markdown-body .pres .brief {
+  margin: 0;
+  padding: 36px;
+  font-size: 38px;
+  line-height: 48px;
+}
+
+html:not([data-page="/"]) .markdown-body .pres .brief > * {
+  margin-bottom: 48px;
+}
+
+html:not([data-page="/"]) .markdown-body .pres .brief > :last-child {
+  margin-bottom: 0;
+}
+
+html:not([data-page="/"]) .markdown-body .pres .brief p,
+html:not([data-page="/"]) .markdown-body .pres .brief li {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* suite d'une étape sur la diapositive suivante : même retrait que sous l'étape */
+html:not([data-page="/"]) .markdown-body .pres .brief.pres-after-step > :not(ol) {
+  margin-left: 3ch;
+}
 
 /* éléments de liste repris sur la diapositive suivante */
 .markdown-body .pres .pres-hide {

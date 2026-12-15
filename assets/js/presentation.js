@@ -76,6 +76,42 @@
     }
     for (; el; el = el.nextElementSibling) list.push(el);
 
+    function move(n, into) {                             // déplace n dans into, en marquant sa place
+      var m = document.createComment("pres");
+      n.parentNode.insertBefore(m, n);
+      moved.push([m, n]);
+      into.appendChild(n);
+    }
+
+    // brief (div.brief) : texte d'introduction sur une diapositive, puis une diapositive par étape
+    // numérotée (avec ses tirets et son texte), chacune dans son propre cadre gris ;
+    // la numérotation continue grâce à counter-reset
+    function brief(div) {
+      var groups = [], cur = null, step = 0;
+      Array.prototype.slice.call(div.children).forEach(function (c) {
+        if (c.tagName === "OL") {
+          Array.prototype.slice.call(c.children).forEach(function (li) {
+            cur = { step: step++, items: [li], ol: true };
+            groups.push(cur);
+          });
+        } else {
+          if (!cur) { cur = { step: 0, items: [] }; groups.push(cur); }
+          cur.items.push(c);
+        }
+      });
+      groups.forEach(function (g) {
+        var box = document.createElement("div");
+        box.className = div.className;
+        box.style.counterReset = "brief " + g.step;
+        slide("text pres-brief").appendChild(box);
+        var into = box;
+        g.items.forEach(function (n, j) {
+          if (j === 0 && g.ol) { into = document.createElement("ol"); box.appendChild(into); move(n, into); into = box; }
+          else move(n, box);
+        });
+      });
+    }
+
     var sources = null;                // ## Sources : le titre et ses lignes sur la même diapositive
     list.forEach(function (n) {
       if (SKIP.test(n.tagName) || hidden(n) || isEmpty(n)) return;
@@ -93,6 +129,7 @@
         sources.appendChild(n);
         return;
       }
+      if (n.classList.contains("brief")) { brief(n); return; }
       var kind = /^H[1-6]$/.test(n.tagName) ? "heading"
         : n.tagName === "TABLE" || n.querySelector(":scope > table") ? "figure"
         : "text";
@@ -149,44 +186,50 @@
     }
   }
 
-  // texte trop long pour la diapositive : d'abord 2 colonnes ; si ça ne suffit pas, une liste continue
-  // sur une ou plusieurs diapositives suivantes (copies de la liste, numérotation qui continue) ;
-  // un autre texte trop long passe en 3 colonnes. Refait à chaque changement de taille de l'écran.
+  // texte trop long pour la diapositive (jamais de colonnes) : la suite passe sur une ou plusieurs
+  // diapositives suivantes (copies), bloc par bloc ; une liste seule ou un brief se coupent entre
+  // leurs éléments (numérotation qui continue). Refait à chaque changement de taille de l'écran.
   function fits(s) {
     return s.scrollHeight <= s.clientHeight && s.scrollWidth <= s.clientWidth;
+  }
+
+  function container(inner) {
+    var k = inner.children;
+    if (k.length === 1 && (/^(UL|OL)$/.test(k[0].tagName) || k[0].classList.contains("brief"))) return k[0];
+    return inner;
   }
 
   function split(s) {
     var was = s.classList.contains("is-current");
     s.classList.add("is-current");                       // mesurable (affichée le temps du calcul)
-    s.classList.remove("pres-cols-2", "pres-cols-3");
-    if (!fits(s)) {
-      s.classList.add("pres-cols-2");
-      var inner = s.firstChild, kids = inner.children;
-      var list = kids.length === 1 && /^(UL|OL)$/.test(kids[0].tagName) ? kids[0] : null;
-      var items = list ? Array.prototype.slice.call(list.children) : [];
-      if (!fits(s) && items.length > 1) {
-        var k = items.length;
-        while (k > 1 && !fits(s)) { k--; items[k].classList.add("pres-hide"); }
-        if (k < items.length) {
-          var cont = document.createElement("div");
-          cont.className = s.className.replace(/\s*is-current/, "").replace(/\s*pres-cols-\d/, "") + " pres-cont";
-          cont.setAttribute("data-chapter", s.getAttribute("data-chapter") || "");
-          var ci = document.createElement("div");
-          ci.className = "pres-inner";
-          var copy = list.cloneNode(true);
-          var lis = Array.prototype.slice.call(copy.children);
-          lis.forEach(function (li, j) { if (j < k) li.remove(); else li.classList.remove("pres-hide"); });
-          if (copy.tagName === "OL") copy.setAttribute("start", (parseInt(list.getAttribute("start"), 10) || 1) + k);
-          ci.appendChild(copy);
-          cont.appendChild(ci);
-          s.parentNode.insertBefore(cont, s.nextSibling);
-          split(cont);
-        }
-      } else if (!fits(s)) {
-        s.classList.remove("pres-cols-2");
-        s.classList.add("pres-cols-3");
+    var inner = s.firstChild, box = container(inner);
+    var units = Array.prototype.slice.call(box.children).filter(function (u) { return !u.classList.contains("pres-hide"); });
+    var k = units.length;
+    while (k > 1 && !fits(s)) { k--; units[k].classList.add("pres-hide"); }
+    if (k < units.length) {
+      var cont = document.createElement("div");
+      cont.className = s.className.replace(/\s*is-current/, "") + (/pres-cont/.test(s.className) ? "" : " pres-cont");
+      cont.setAttribute("data-chapter", s.getAttribute("data-chapter") || "");
+      var ci = inner.cloneNode(true);
+      var cb = box === inner ? ci : ci.firstElementChild;
+      var kids = Array.prototype.slice.call(cb.children);
+      // garder seulement les blocs cachés (la suite) ; compter les étapes et éléments déjà montrés
+      var shownSteps = 0;
+      kids.forEach(function (u, j) {
+        if (j < k) {
+          shownSteps += u.tagName === "OL" ? u.children.length : 0;
+          u.remove();
+        } else u.classList.remove("pres-hide");
+      });
+      if (cb.tagName === "OL") cb.setAttribute("start", (parseInt(box.getAttribute("start"), 10) || 1) + k);
+      if (cb.classList.contains("brief")) {
+        var m = /brief\s+(\d+)/.exec(box.style.counterReset || "");
+        cb.style.counterReset = "brief " + ((m ? +m[1] : 0) + shownSteps);
+        if (shownSteps || box.classList.contains("pres-after-step")) cb.classList.add("pres-after-step");
       }
+      cont.appendChild(ci);
+      s.parentNode.insertBefore(cont, s.nextSibling);
+      split(cont);
     }
     if (!was) s.classList.remove("is-current");
   }
