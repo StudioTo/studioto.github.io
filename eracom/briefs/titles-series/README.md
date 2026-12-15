@@ -71,8 +71,9 @@ Réaliser un générique pour une série télévisée
         - Code (animation)
         - […]
 
-    - uniquement typo (provenant de la typothèque) + formes vectorielles (pas de photographies !)
-    - Minimum 3 hiérarchies typo :
+    ❗️ uniquement typo (provenant de la typothèque) + formes vectorielles (pas de photographies !)
+    ❗️ la typo doit être au centre (et non les illustrations si il y en a)
+    ❗️ Minimum 3 hiérarchies typo :
 
         Crédit individuels (taille L), par ex. casting  
   
