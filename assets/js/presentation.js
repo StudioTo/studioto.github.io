@@ -1,10 +1,11 @@
 // ---------- mode présentation : clic sur le titre de la page
 // Plein écran, une diapositive par élément de la page :
 //   – titre de la page (#, avec sa ligne) : diapositive de titre
+//   – table des matières : une diapositive (clic sur une entrée : diapositive de cette section)
 //   – chaque titre ## / ### / #### : une diapositive
 //   – chaque tableau (image(s) et légende) : une diapositive
 //   – chaque paragraphe, liste, citation, bloc de code : une diapositive
-// La table des matières n'est pas reprise. Les éléments de la page sont déplacés dans les
+// Les éléments de la page sont déplacés dans les
 // diapositives (ils restent interactifs : GIF, curseurs…) puis remis à leur place en sortant.
 // Clavier : → ↓ espace Page↓ = suivante, ← ↑ Page↑ = précédente, Début / Fin, Échap = sortir.
 // Clic : moitié gauche = précédente, moitié droite = suivante.
@@ -62,8 +63,14 @@
     slide("title").appendChild(t);
 
     var el = p.title.nextElementSibling;
-    if (el && el.tagName === "UL") el = el.nextElementSibling;      // table des matières
     var list = [];
+    if (el && el.tagName === "UL") {                                 // table des matières : diapositive 2
+      var tm = document.createComment("pres");
+      el.parentNode.insertBefore(tm, el);
+      moved.push([tm, el]);
+      slide("text pres-toc").appendChild(el);
+      el = tm.nextElementSibling;
+    }
     for (; el; el = el.nextElementSibling) list.push(el);
 
     list.forEach(function (n) {
@@ -189,6 +196,14 @@
 
   function onClick(e) {
     if (!state || !state.overlay.contains(e.target) || e.button !== 0) return;
+    var a = e.target.closest("a[href^='#']");
+    if (a) {                                                // renvoi dans la page (table des matières, notes)
+      var id = decodeURIComponent(a.getAttribute("href").slice(1));
+      var to = id && document.getElementById(id);
+      var k = to ? state.slides.findIndex(function (s) { return s.contains(to); }) : -1;
+      if (k >= 0) { e.preventDefault(); show(k); }
+      return;
+    }
     if (e.target.closest("a, input, button, label, select, textarea, summary, canvas, [contenteditable]")) return;
     var sel = window.getSelection && window.getSelection();
     if (sel && !sel.isCollapsed) return;                    // sélection de texte

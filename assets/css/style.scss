@@ -945,6 +945,22 @@ html:not([data-page="/"]) .markdown-body .pres-text blockquote {
   height: 8px;
 }
 
+/* table des matières : tirets — comme dans la page */
+.markdown-body .pres-toc ul {
+  margin: 0;
+  padding-left: 64px;
+}
+
+.markdown-body .pres-toc ul > li:not(.task-list-item)::before {
+  content: "—";
+  left: -64px;
+  top: 0;
+  width: 64px;
+  height: auto;
+  border-radius: 0;
+  background: none;
+}
+
 /* images : aussi grandes que possible dans l'écran (hauteur calculée par presentation.js) */
 html:not([data-page="/"]) .markdown-body .pres-figure table {
   margin: 0 auto;
