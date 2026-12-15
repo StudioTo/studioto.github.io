@@ -146,7 +146,7 @@ html:not([data-page="/"]) .markdown-body > h1:first-child + h1 {
   font-style: italic;
   font-weight: 400;
   border-bottom: var(--line);
-  cursor: pointer;             /* clic : retour à la table des matières */
+  cursor: pointer;             /* clic : mode présentation (assets/js/presentation.js) */
 }
 
 .markdown-body h2 {
@@ -858,3 +858,128 @@ html[data-page="/"] .markdown-body table tr:focus-within .index-emoji {
 }
 html.has-ticker .markdown-body { padding-bottom: 120px; }   /* la dernière ligne de l'index ne passe pas sous le ticker */
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+/* ---------- Mode présentation (clic sur le titre de la page, assets/js/presentation.js) ----------
+   plein écran blanc, une diapositive visible à la fois, contenu centré dans l'écran ;
+   tailles doublées pour la projection : titres 64px / 80px, texte 32px / 40px, légendes 19px / 25px */
+html.pres-open {
+  overflow: hidden;
+}
+
+.markdown-body .pres {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #fff;
+  outline: none;
+}
+
+.markdown-body .pres::backdrop {
+  background: #fff;
+}
+
+.markdown-body .pres-slide {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 40px;
+  overflow: auto;              /* contenu trop long (liste, page spéciale) : défile dans sa diapositive */
+}
+
+.markdown-body .pres-slide.is-current {
+  display: flex;
+}
+
+.markdown-body .pres-inner {
+  margin: auto;                /* centré horizontalement et verticalement, défile s'il est plus grand */
+  max-width: 100%;
+}
+
+.markdown-body .pres-text .pres-inner,
+.markdown-body .pres-heading .pres-inner,
+.markdown-body .pres-title .pres-inner {
+  width: 980px;
+}
+
+.markdown-body .pres-inner > :first-child { margin-top: 0; }
+.markdown-body .pres-inner > :last-child { margin-bottom: 0; }
+
+/* titre de la page et titres ## : 64px / 80px, capitales centrées entre le haut et la ligne
+   (32px / 40px avec 5px et 9px → tout doublé : 10px et 18px) */
+.markdown-body .pres h1,
+.markdown-body .pres h2 {
+  position: static;
+  margin: 0;
+  padding: 10px 0 18px;
+  font-size: 64px;
+  line-height: 80px;
+  font-weight: 400;
+  border-bottom: var(--line);
+  box-shadow: none;
+}
+
+.markdown-body .pres h1 { font-style: italic; }
+.markdown-body .pres h3 { margin: 0; font-size: 52px; line-height: 64px; }
+.markdown-body .pres h4 { margin: 0; font-size: 42px; line-height: 52px; }
+
+/* texte, listes, citations : 32px / 40px */
+html:not([data-page="/"]) .markdown-body .pres-text p,
+html:not([data-page="/"]) .markdown-body .pres-text li,
+html:not([data-page="/"]) .markdown-body .pres-text dd,
+html:not([data-page="/"]) .markdown-body .pres-text dt,
+html:not([data-page="/"]) .markdown-body .pres-text blockquote {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+/* listes à 32px / 40px : retrait 40px, puce de 8px centrée sur les capitales (milieu à 22px) */
+.markdown-body .pres-text ul,
+.markdown-body .pres-text ol {
+  padding-left: 40px;
+}
+
+.markdown-body .pres-text ul > li:not(.task-list-item)::before {
+  left: -28px;
+  top: 18px;
+  width: 8px;
+  height: 8px;
+}
+
+/* images : aussi grandes que possible dans l'écran (hauteur calculée par presentation.js) */
+html:not([data-page="/"]) .markdown-body .pres-figure table {
+  margin: 0 auto;
+}
+
+html:not([data-page="/"]) .markdown-body .pres-figure table img {
+  max-height: var(--pres-img, 80vh);
+  object-fit: contain;
+}
+
+html:not([data-page="/"]) .markdown-body .pres-figure table:not(:has(tr > :nth-child(2))) img {
+  max-width: calc(100vw - 80px);
+}
+
+/* légendes : 19px / 25px, capitales centrées (milieu à 14px : 9px au-dessus, 12px dessous) */
+html:not([data-page="/"]) .markdown-body .pres-figure table td,
+html:not([data-page="/"]) .markdown-body .pres-figure table th,
+html:not([data-page="/"]) .markdown-body .pres-figure table td p,
+html:not([data-page="/"]) .markdown-body .pres-figure table th p {
+  font-size: 19px;
+  line-height: 25px;
+}
+
+html:not([data-page="/"]) .markdown-body .pres-figure table td:not(:has(img)),
+html:not([data-page="/"]) .markdown-body .pres-figure table th:not(:has(img)) {
+  padding: 9px 13px 12px;
+}
+
+/* numéro de la diapositive : en bas à droite, gris, comme les tags de l'index */
+.markdown-body .pres-counter {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  font-size: 16px;
+  line-height: 20px;
+  color: #6e7781;
+  pointer-events: none;
+}

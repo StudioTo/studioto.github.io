@@ -1,0 +1,212 @@
+// ---------- mode présentation : clic sur le titre de la page
+// Plein écran, une diapositive par élément de la page :
+//   – titre de la page (#, avec sa ligne) : diapositive de titre
+//   – chaque titre ## / ### / #### : une diapositive
+//   – chaque tableau (image(s) et légende) : une diapositive
+//   – chaque paragraphe, liste, citation, bloc de code : une diapositive
+// La table des matières n'est pas reprise. Les éléments de la page sont déplacés dans les
+// diapositives (ils restent interactifs : GIF, curseurs…) puis remis à leur place en sortant.
+// Clavier : → ↓ espace Page↓ = suivante, ← ↑ Page↑ = précédente, Début / Fin, Échap = sortir.
+// Clic : moitié gauche = précédente, moitié droite = suivante.
+(function () {
+  "use strict";
+
+  var SKIP = /^(SCRIPT|STYLE|LINK|META|HR|TEMPLATE)$/;
+  var PAD = 40;                        // marge autour de chaque diapositive (px)
+
+  var state = null;                    // { overlay, slides, moved, index, scroll }
+
+  function parts() {
+    if (document.documentElement.getAttribute("data-page") === "/") return null;
+    var body = document.querySelector(".markdown-body");
+    var site = body && body.querySelector(":scope > h1:first-child");
+    var title = site && site.nextElementSibling;
+    if (!title || title.tagName !== "H1") return null;
+    return { body: body, title: title };
+  }
+
+  function isEmpty(el) {
+    if (el.querySelector("img, video, iframe, canvas, svg, input, table")) return false;
+    return !/\S/.test(el.textContent.replace(/ /g, " "));
+  }
+
+  function hidden(el) {
+    return getComputedStyle(el).display === "none";
+  }
+
+  function build(p) {
+    var overlay = document.createElement("div");
+    overlay.className = "pres";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", p.title.textContent.trim());
+
+    var slides = [], moved = [];
+
+    function slide(kind) {
+      var s = document.createElement("div");
+      s.className = "pres-slide pres-" + kind;
+      var inner = document.createElement("div");
+      inner.className = "pres-inner";
+      s.appendChild(inner);
+      overlay.appendChild(s);
+      slides.push(s);
+      return inner;
+    }
+
+    // titre : copie (l'original reste dans l'en-tête collant de la page)
+    var t = p.title.cloneNode(true);
+    t.removeAttribute("data-page-title");
+    t.removeAttribute("title");
+    t.removeAttribute("style");
+    slide("title").appendChild(t);
+
+    var el = p.title.nextElementSibling;
+    if (el && el.tagName === "UL") el = el.nextElementSibling;      // table des matières
+    var list = [];
+    for (; el; el = el.nextElementSibling) list.push(el);
+
+    list.forEach(function (n) {
+      if (SKIP.test(n.tagName) || hidden(n) || isEmpty(n)) return;
+      var kind = /^H[1-6]$/.test(n.tagName) ? "heading"
+        : n.tagName === "TABLE" || n.querySelector(":scope > table") ? "figure"
+        : "text";
+      var mark = document.createComment("pres");
+      n.parentNode.insertBefore(mark, n);
+      moved.push([mark, n]);
+      slide(kind).appendChild(n);
+    });
+
+    var counter = document.createElement("div");
+    counter.className = "pres-counter";
+    counter.setAttribute("aria-hidden", "true");
+    overlay.appendChild(counter);
+
+    return { overlay: overlay, slides: slides, moved: moved, counter: counter };
+  }
+
+  // images : la plus grande taille possible sans déborder (valeurs entières)
+  function fit(s) {
+    var inner = s.firstChild;
+    var imgs = inner.querySelectorAll("img");
+    if (!imgs.length) return;
+    var availH = window.innerHeight - 2 * PAD;
+    s.style.setProperty("--pres-img", availH + "px");
+    // hauteur prise par les légendes et les lignes sans image
+    var rows = inner.querySelectorAll("tr"), imgRows = 0, imgH = 0;
+    rows.forEach(function (r) {
+      if (r.querySelector("img")) {
+        imgRows++;
+        var h = 0;
+        r.querySelectorAll("img").forEach(function (i) { h = Math.max(h, i.getBoundingClientRect().height); });
+        imgH += h;
+      }
+    });
+    if (!imgRows) imgRows = 1;
+    var other = inner.getBoundingClientRect().height - imgH;
+    var max = Math.max(80, Math.floor((availH - other) / imgRows));
+    s.style.setProperty("--pres-img", max + "px");
+  }
+
+  function show(i) {
+    var st = state;
+    i = Math.max(0, Math.min(st.slides.length - 1, i));
+    st.slides.forEach(function (s, k) { s.classList.toggle("is-current", k === i); });
+    st.index = i;
+    var s = st.slides[i];
+    s.scrollTop = 0;
+    fit(s);
+    // les images pas encore chargées : nouvel ajustement à leur arrivée
+    s.querySelectorAll("img").forEach(function (img) {
+      if (!img.complete) img.addEventListener("load", function () { if (state && state.index === i) fit(s); }, { once: true });
+    });
+    st.counter.textContent = (i + 1) + " / " + st.slides.length;
+  }
+
+  function open() {
+    var p = parts();
+    if (!p || state) return;
+    var b = build(p);
+    state = {
+      overlay: b.overlay, slides: b.slides, moved: b.moved, counter: b.counter,
+      index: 0, scroll: window.scrollY
+    };
+    p.body.appendChild(b.overlay);
+    document.documentElement.classList.add("pres-open");
+    show(0);
+    var o = b.overlay;
+    var fs = o.requestFullscreen || o.webkitRequestFullscreen;
+    if (fs) {
+      try {
+        var r = fs.call(o);
+        if (r && r.catch) r.catch(function () {});
+      } catch (e) {}
+    }
+    o.setAttribute("tabindex", "-1");
+    o.focus({ preventScroll: true });
+  }
+
+  function fsElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement;
+  }
+
+  function close() {
+    var st = state;
+    if (!st) return;
+    state = null;
+    if (fsElement()) {
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      try {
+        var r = ex.call(document);
+        if (r && r.catch) r.catch(function () {});
+      } catch (e) {}
+    }
+    st.moved.forEach(function (m) {
+      m[0].parentNode.replaceChild(m[1], m[0]);
+    });
+    st.overlay.remove();
+    document.documentElement.classList.remove("pres-open");
+    window.scrollTo({ top: st.scroll, behavior: "instant" });
+  }
+
+  function onKey(e) {
+    if (!state) return;
+    var k = e.key;
+    if (k === "Escape") { e.preventDefault(); close(); return; }
+    var tag = e.target && e.target.tagName;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var i = state.index;
+    if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " " || k === "Enter") i++;
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || k === "Backspace") i--;
+    else if (k === "Home") i = 0;
+    else if (k === "End") i = state.slides.length - 1;
+    else return;
+    e.preventDefault();
+    if (e.shiftKey && k === " ") i -= 2;
+    show(i);
+  }
+
+  function onClick(e) {
+    if (!state || !state.overlay.contains(e.target) || e.button !== 0) return;
+    if (e.target.closest("a, input, button, label, select, textarea, summary, canvas, [contenteditable]")) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && !sel.isCollapsed) return;                    // sélection de texte
+    show(state.index + (e.clientX < window.innerWidth / 2 ? -1 : 1));
+  }
+
+  function setup() {
+    var p = parts();
+    if (!p) return;
+    p.title.setAttribute("title", "Présentation");
+    p.title.addEventListener("click", open);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    function fsChange() { if (state && !fsElement() && state.fs) close(); if (state && fsElement()) state.fs = true; }
+    document.addEventListener("fullscreenchange", fsChange);
+    document.addEventListener("webkitfullscreenchange", fsChange);
+    window.addEventListener("resize", function () { if (state) fit(state.slides[state.index]); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+})();

@@ -1,9 +1,10 @@
 <!--
   Liens : couleur aléatoire au survol, différente à chaque fois.
   Titre du site (StudioTo) : au survol, deux couleurs différentes, une pour « Studio », une pour « To ».
-  En-tête collant : mesure sa hauteur (--sticky-top, --sticky-h) ; clic sur le titre de la page :
-  retour à la table des matières.
+  En-tête collant : mesure sa hauteur (--sticky-top, --sticky-h).
 -->
+<!-- clic sur le titre de la page : mode présentation plein écran (une diapositive par image, texte, titre) -->
+<script src="{{ '/assets/js/presentation.js' | relative_url }}" defer></script>
 <!-- GIF : au survol, trois colonnes (gauche = image précédente, milieu = pause / lecture, droite = image suivante) -->
 <script src="{{ '/assets/js/gif-player.js' | relative_url }}" defer></script>
 {% if page.url == "/" %}
@@ -30,7 +31,7 @@
     }
 
     // ---------- tous les liens (sauf le titre du site)
-    // liens, et titre de la page (cliquable : retour à la table des matières)
+    // liens, et titre de la page (cliquable : mode présentation)
     function target(e) {
       return e.target.closest && (e.target.closest("a") || e.target.closest("[data-page-title]"));
     }
@@ -100,7 +101,7 @@
   })();
 </script>
 <script>
-  // ---------- en-tête collant et titre de page cliquable
+  // ---------- en-tête collant (le clic sur le titre de page est géré par assets/js/presentation.js)
   (function () {
     function parts() {
       var body = document.querySelector(".markdown-body");
@@ -125,14 +126,7 @@
     function setup() {
       var p = parts();
       if (!p) return;
-      if (p.title) {
-        p.title.setAttribute("title", "Retour à la table des matières");
-        p.title.setAttribute("data-page-title", "");
-        p.title.addEventListener("click", function () {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-        });
-      }
+      if (p.title) p.title.setAttribute("data-page-title", "");   // couleur au survol, comme un lien
       measure();
       window.addEventListener("resize", measure);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
