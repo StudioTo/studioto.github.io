@@ -2,7 +2,7 @@
 // Plein écran, une diapositive par élément de la page :
 //   – titre de la page (#, avec sa ligne) : diapositive de titre
 //   – table des matières : une diapositive (clic sur une entrée : diapositive de cette section)
-//   – chaque titre ## / ### / #### : une diapositive (## Sources, et dans les briefs ## Ressources et
+//   – chaque titre ## / ### / #### : une diapositive (## Sources, et dans les briefs ## Ressources, ## Objectifs et
 //     ## Évaluation : titre et contenu sur la même)
 //   – chaque tableau (image(s) et légende) : une diapositive
 //   – chaque paragraphe, liste, citation, bloc de code : une diapositive
@@ -123,8 +123,8 @@
         c.querySelectorAll(".heading-emoji, .anchor").forEach(function (x) { x.remove(); });
         chapter = c.textContent.replace(/\s+/g, " ").trim();
       }
-      // ## Sources (et, dans les briefs, ## Ressources et ## Évaluation) : titre et contenu sur la même diapositive
-      var together = n.id === "sources" || (isBrief && (n.id === "ressources" || n.id === "évaluation"));
+      // ## Sources (et, dans les briefs, ## Ressources, ## Objectifs et ## Évaluation) : titre et contenu sur la même diapositive
+      var together = n.id === "sources" || (isBrief && (n.id === "ressources" || n.id === "objectifs" || n.id === "évaluation"));
       if (n.tagName === "H2" && together) sources = slide("text pres-sources");
       if (sources) {
         var sm = document.createComment("pres");
