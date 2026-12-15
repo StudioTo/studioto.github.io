@@ -77,7 +77,7 @@ Réaliser un générique pour une série télévisée
         - Code (animation)
         - […]
 
-    ❗️ uniquement typo (provenant de la typothèque) + formes vectorielles (pas de photographies !)
+    ❗️ uniquement typo (provenant de la typothèque) + formes vectorielles (pas de photographie, pas de 3d)
     ❗️ la typo doit être au centre (et non les illustrations si il y en a)
     ❗️ Minimum 3 hiérarchies typo :
 
