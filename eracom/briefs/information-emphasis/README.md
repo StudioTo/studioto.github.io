@@ -7,7 +7,7 @@ toc: false
 
 ## Brief
 
-Mettre en page dans InDesign :
+Mettre en page dans InDesign, avec les polices de la typothèque :
 
 1. Une consigne
 
@@ -15,7 +15,7 @@ Mettre en page dans InDesign :
     format : A4 vertical, 1 page simple
     marges : libre
     grille : libre
-    caractère : Courier Standard, Medium
+    caractère : CourierStd, Medium
     alignement : aligné à gauche (drapeau)
     contrainte : 1 seul corps
 
@@ -35,11 +35,12 @@ Mettre en page dans InDesign :
     format : A8 horizontal, 1 page
     marges : libre
     grille : 1 colonne
-    caractère : Antique Legacy
+    caractère : Antique Legacy (sauf Times New Roman pour ti.pɔ.ɡʁa.fi)
     alignement : justifié à gauche
     contrainte : minimum 3 cuts
 
-❗️ Pour les personnes qui ne sont pas à l’aise en anglais, vous pouvez traduire les textes en français sur DeepL
+❗️  Pour les personnes qui ne sont pas à l’aise en anglais,
+    vous pouvez traduire les textes en français sur DeepL
 
 ## Ressources
 
