@@ -218,9 +218,6 @@
     var n = String(st.slides.length), pad = function (x) { x = String(x); while (x.length < Math.max(2, n.length)) x = "0" + x; return x; };
     st.counter.textContent = pad(i + 1) + " / " + pad(n);
     st.chapter.textContent = s.getAttribute("data-chapter") || "";
-    // diapositives de titre souligné (titre de la page, ##) : sans pied de page
-    var underlined = s.classList.contains("pres-title") || (s.classList.contains("pres-heading") && !!s.querySelector(".pres-inner > h2"));
-    st.overlay.classList.toggle("pres-nofoot", underlined);
   }
 
   function open() {

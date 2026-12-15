@@ -1060,11 +1060,6 @@ html:not([data-page="/"]) .markdown-body .pres-figure table th:not(:has(img)) {
   display: none;
 }
 
-/* pas de pied de page sur les diapositives de titre souligné (titre de la page, ##) */
-.markdown-body .pres-nofoot .pres-foot {
-  display: none;
-}
-
 .markdown-body .pres-foot > span {
   overflow: hidden;
   white-space: nowrap;
