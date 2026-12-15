@@ -5,12 +5,6 @@ toc: true
 
 # Matériel
 
-<!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
-
-1. [Matériel](#matériel-1)
-
-<!-- /toc -->
-
 ## Matériel
 
 |![](https://studioto.github.io/media/material/tech_materiel.jpg) |
