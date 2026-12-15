@@ -149,6 +149,30 @@ html:not([data-page="/"]) .markdown-body > h1:first-child + h1 {
   cursor: pointer;             /* clic : mode présentation (assets/js/presentation.js) */
 }
 
+/* au survol du titre de la page : ▶ tout à droite (mode présentation), posé sur la ligne de base,
+   haut comme les capitales (New Computer Modern à 32px : 683/1000 → 22px), couleur du titre */
+html:not([data-page="/"]) .markdown-body > h1:first-child + h1 {
+  display: flex;
+  align-items: baseline;
+  column-gap: 16px;
+}
+
+html:not([data-page="/"]) .markdown-body > h1:first-child + h1::after {
+  content: "";
+  flex: none;
+  margin-left: auto;
+  width: 0;
+  height: 0;
+  border-left: 19px solid currentColor;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  visibility: hidden;
+}
+
+html:not([data-page="/"]) .markdown-body > h1:first-child + h1:hover::after {
+  visibility: visible;
+}
+
 .markdown-body h2 {
   margin: 43px 0 16px;         /* 43 + 5 = 48px au-dessus du texte du titre */
   /* capitales centrées entre les lignes grises : New Computer Modern à 32px / 40px,
@@ -891,14 +915,16 @@ html.pres-open {
 }
 
 .markdown-body .pres-inner {
-  margin: auto;                /* centré horizontalement et verticalement, défile s'il est plus grand */
+  margin: auto;                /* images : centrées horizontalement et verticalement, défile si plus grand */
   max-width: 100%;
 }
 
+/* titres, table des matières, texte : en haut à gauche, sur toute la largeur de l'écran */
 .markdown-body .pres-text .pres-inner,
 .markdown-body .pres-heading .pres-inner,
 .markdown-body .pres-title .pres-inner {
-  width: 980px;
+  margin: 0;
+  width: 100%;
 }
 
 .markdown-body .pres-inner > :first-child { margin-top: 0; }
@@ -943,6 +969,20 @@ html:not([data-page="/"]) .markdown-body .pres-text blockquote {
   top: 18px;
   width: 8px;
   height: 8px;
+}
+
+/* ## Sources : titre et sources sur la même diapositive, sources à 32px / 40px comme le texte */
+.markdown-body .pres-sources h2 + * {
+  margin-top: 16px;
+}
+
+html:not([data-page="/"]) .markdown-body .pres-sources h2#sources + ul > li {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+html:not([data-page="/"]) .markdown-body .pres-sources h2#sources + ul > li::before {
+  top: 18px;
 }
 
 /* table des matières : tirets — comme dans la page */

@@ -2,7 +2,7 @@
 // Plein écran, une diapositive par élément de la page :
 //   – titre de la page (#, avec sa ligne) : diapositive de titre
 //   – table des matières : une diapositive (clic sur une entrée : diapositive de cette section)
-//   – chaque titre ## / ### / #### : une diapositive
+//   – chaque titre ## / ### / #### : une diapositive (## Sources : titre et sources sur la même)
 //   – chaque tableau (image(s) et légende) : une diapositive
 //   – chaque paragraphe, liste, citation, bloc de code : une diapositive
 // Les éléments de la page sont déplacés dans les
@@ -73,8 +73,18 @@
     }
     for (; el; el = el.nextElementSibling) list.push(el);
 
+    var sources = null;                // ## Sources : le titre et ses lignes sur la même diapositive
     list.forEach(function (n) {
       if (SKIP.test(n.tagName) || hidden(n) || isEmpty(n)) return;
+      if (n.tagName === "H2") sources = null;
+      if (n.tagName === "H2" && n.id === "sources") sources = slide("text pres-sources");
+      if (sources) {
+        var sm = document.createComment("pres");
+        n.parentNode.insertBefore(sm, n);
+        moved.push([sm, n]);
+        sources.appendChild(n);
+        return;
+      }
       var kind = /^H[1-6]$/.test(n.tagName) ? "heading"
         : n.tagName === "TABLE" || n.querySelector(":scope > table") ? "figure"
         : "text";
