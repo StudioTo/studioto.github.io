@@ -29,6 +29,8 @@ Réaliser un générique pour une série télévisée
         - Camera Department (tous)
         - Sound Department (tous)
 
+        ❗️ vous êtes autorisés à utiliser une I.A. pour récupérer ce contenu rapidement (uniquement pour cette étape)
+
 2. Développer un moodboard :
 
     format : A3  
