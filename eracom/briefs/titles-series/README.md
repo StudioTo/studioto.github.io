@@ -20,7 +20,7 @@ Réaliser un générique pour une série télévisée
         - Director
         - Writer
         - Producer (min. 3)
-        - Casting (min. 10)
+        - Cast (min. 10)
         - Music
         - Photography
         - Set Design
