@@ -7,12 +7,12 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Figuration-Abstraction](#figuration-abstraction)
-- [Mot-Image](#mot-image)
-- [Isotype](#isotype)
-- [Échelle d’iconicité](#wileman-iconicite)
-- [Icône-Symbole](#icone-symbole)
-- [Sources](#sources)
+1. [Figuration-Abstraction](#figuration-abstraction)
+2. [Mot-Image](#mot-image)
+3. [Isotype](#isotype)
+4. [Échelle d’iconicité](#wileman-iconicite)
+5. [Icône-Symbole](#icone-symbole)
+6. [Sources](#sources)
 
 <!-- /toc -->
 

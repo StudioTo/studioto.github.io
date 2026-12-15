@@ -7,13 +7,13 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Règles](#règles)
-- [Fûts](#fûts)
-- [Courbes](#courbes)
-- [Proportions](#proportions)
-- [Minuscules](#minuscules)
-- [Sources](#sources)
-- [Notes](#notes)
+1. [Règles](#règles)
+2. [Fûts](#fûts)
+3. [Courbes](#courbes)
+4. [Proportions](#proportions)
+5. [Minuscules](#minuscules)
+6. [Sources](#sources)
+7. [Notes](#notes)
 
 <!-- /toc -->
 

@@ -7,10 +7,10 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Composition](#composition)
-- [Articulation](#articulation)
-- [Mise en page](#mise-en-page)
-- [Sources](#sources)
+1. [Composition](#composition)
+2. [Articulation](#articulation)
+3. [Mise en page](#mise-en-page)
+4. [Sources](#sources)
 
 <!-- /toc -->
 

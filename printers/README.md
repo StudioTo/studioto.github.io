@@ -7,11 +7,11 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Login](#login)
-- [Menu](#menu)
-- [Copie : Photocopier](#copie-photocopier)
-- [Relâcher : Imprimer](#relâcher-imprimer)
-- [Numérisation : Scanner](#numérisation-scanner)
+1. [Login](#login)
+2. [Menu](#menu)
+3. [Copie : Photocopier](#copie-photocopier)
+4. [Relâcher : Imprimer](#relâcher-imprimer)
+5. [Numérisation : Scanner](#numérisation-scanner)
 
 <!-- /toc -->
 

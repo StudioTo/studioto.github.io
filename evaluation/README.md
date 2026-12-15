@@ -7,8 +7,8 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Exercice](#exercice)
-- [Projet](#projet)
+1. [Exercice](#exercice)
+2. [Projet](#projet)
 
 <!-- /toc -->
 

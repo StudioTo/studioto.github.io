@@ -7,15 +7,15 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Introduction](#introduction)
-- [Connaître le vocabulaire de la typographie](#connaître-le-vocabulaire-de-la-typographie)
-- [Connaître les systèmes de classification des caractères](#connaître-les-systèmes-de-classification-des-caractères)
-- [Comprendre les unités typographiques](#comprendre-les-unités-typographiques)
-- [Comprendre les niveaux de typographie](#comprendre-les-niveaux-de-typographie)
-- [Comprendre la tension entre lisibilité et impact visuel](#comprendre-la-tension-entre-lisibilité-et-impact-visuel)
-- [Savoir faire des choix typographiques pertinents](#savoir-faire-des-choix-typographiques-pertinents)
-- [Maîtriser la composition typographique](#maîtriser-la-composition-typographique)
-- [Développer un regard critique et créatif](#développer-un-regard-critique-et-créatif)
+1. [Introduction](#introduction)
+2. [Connaître le vocabulaire de la typographie](#connaître-le-vocabulaire-de-la-typographie)
+3. [Connaître les systèmes de classification des caractères](#connaître-les-systèmes-de-classification-des-caractères)
+4. [Comprendre les unités typographiques](#comprendre-les-unités-typographiques)
+5. [Comprendre les niveaux de typographie](#comprendre-les-niveaux-de-typographie)
+6. [Comprendre la tension entre lisibilité et impact visuel](#comprendre-la-tension-entre-lisibilité-et-impact-visuel)
+7. [Savoir faire des choix typographiques pertinents](#savoir-faire-des-choix-typographiques-pertinents)
+8. [Maîtriser la composition typographique](#maîtriser-la-composition-typographique)
+9. [Développer un regard critique et créatif](#développer-un-regard-critique-et-créatif)
 
 <!-- /toc -->
 

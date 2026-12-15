@@ -7,10 +7,10 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Graisse](#graisse)
-- [Largeur](#largeur)
-- [Inclinaison](#inclinaison)
-- [Sources](#sources)
+1. [Graisse](#graisse)
+2. [Largeur](#largeur)
+3. [Inclinaison](#inclinaison)
+4. [Sources](#sources)
 
 <!-- /toc -->
 

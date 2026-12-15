@@ -7,13 +7,13 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Comment parler d’un vin ?](#parler-vin)
-- [Comment parler d’un design ?](#parler-design)
-- [Comment développer un moodboard ?](#developper-moodboard)
-- [Sources factuelles : références (dans le même médium)](#factuel-references)
-- [Sources sensibles : inspirations (dans les autres médiums)](#sensible-inspirations)
-- [Hybridation](#hybridation)
-- [Quel est le rôle du designer ?](#role-designer)
+1. [Comment parler d’un vin ?](#parler-vin)
+2. [Comment parler d’un design ?](#parler-design)
+3. [Comment développer un moodboard ?](#developper-moodboard)
+4. [Sources factuelles : références (dans le même médium)](#factuel-references)
+5. [Sources sensibles : inspirations (dans les autres médiums)](#sensible-inspirations)
+6. [Hybridation](#hybridation)
+7. [Quel est le rôle du designer ?](#role-designer)
 
 <!-- /toc -->
 

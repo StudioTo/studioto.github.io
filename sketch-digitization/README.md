@@ -7,18 +7,18 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Nouveau fichier](#nouveau-fichier)
-- [Nommer la fonte](#nommer-la-fonte)
-- [Enregistrer le fichier](#enregistrer-le-fichier)
-- [Préparer votre scan](#préparer-votre-scan)
-- [Importer votre scan](#importer-votre-scan)
-- [Redimenssioner](#redimenssioner)
-- [Définissez les proportions](#définissez-les-proportions)
-- [Vérouiller le scan](#vérouiller-le-scan)
-- [Dessiner](#dessiner)
-- [Prévisualiser](#prévisualiser)
-- [Éditer](#éditer)
-- [Espacer](#espacer)
+1. [Nouveau fichier](#nouveau-fichier)
+2. [Nommer la fonte](#nommer-la-fonte)
+3. [Enregistrer le fichier](#enregistrer-le-fichier)
+4. [Préparer votre scan](#préparer-votre-scan)
+5. [Importer votre scan](#importer-votre-scan)
+6. [Redimenssioner](#redimenssioner)
+7. [Définissez les proportions](#définissez-les-proportions)
+8. [Vérouiller le scan](#vérouiller-le-scan)
+9. [Dessiner](#dessiner)
+10. [Prévisualiser](#prévisualiser)
+11. [Éditer](#éditer)
+12. [Espacer](#espacer)
 
 <!-- /toc -->
 

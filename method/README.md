@@ -7,12 +7,12 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Savoir-faire](#savoir-faire)
-- [Apprendre les règles / Dépasser les règles](#apprendre-les-règles--dépasser-les-règles)
-- [Collection de paramètres](#collection-de-paramètres)
-- [Produire](#produire)
-- [Documenter](#documenter)
-- [Collaborer](#collaborer)
+1. [Savoir-faire](#savoir-faire)
+2. [Apprendre les règles / Dépasser les règles](#apprendre-les-règles--dépasser-les-règles)
+3. [Collection de paramètres](#collection-de-paramètres)
+4. [Produire](#produire)
+5. [Documenter](#documenter)
+6. [Collaborer](#collaborer)
 
 <!-- /toc -->
 

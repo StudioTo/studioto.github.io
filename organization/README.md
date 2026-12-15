@@ -7,13 +7,13 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Processus](#processus)
-- [Sujet](#sujet)
-- [Contenu](#contenu)
-- [Public](#public)
-- [Langue](#langue)
-- [Format](#format)
-- [Technique](#technique)
+1. [Processus](#processus)
+2. [Sujet](#sujet)
+3. [Contenu](#contenu)
+4. [Public](#public)
+5. [Langue](#langue)
+6. [Format](#format)
+7. [Technique](#technique)
 
 <!-- /toc -->
 

@@ -7,13 +7,13 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Introduction](#introduction)
-- [Similarité](#similarité)
-- [Proximité](#proximité)
-- [Continuité](#continuité)
-- [Prégnance](#prégnance)
-- [Clôture](#clôture)
-- [Figure-Fond](#figure-fond)
+1. [Introduction](#introduction)
+2. [Similarité](#similarité)
+3. [Proximité](#proximité)
+4. [Continuité](#continuité)
+5. [Prégnance](#prégnance)
+6. [Clôture](#clôture)
+7. [Figure-Fond](#figure-fond)
 
 <!-- /toc -->
 

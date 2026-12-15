@@ -7,11 +7,11 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Forme](#forme)
-- [Orientation](#orientation)
-- [Position](#position)
-- [Dimension](#dimension)
-- [Rythme](#rythme)
+1. [Forme](#forme)
+2. [Orientation](#orientation)
+3. [Position](#position)
+4. [Dimension](#dimension)
+5. [Rythme](#rythme)
 
 <!-- /toc -->
 

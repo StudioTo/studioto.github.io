@@ -7,17 +7,17 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Introduction](#introduction)
-- [Checklist](#checklist)
-- [Langue](#langue)
-- [Ponctuation](#ponctuation)
-- [Espaces](#espaces)
-- [Césures](#cesures)
-- [Parenthèses](#parentheses)
-- [Chiffres](#chiffres)
-- [Symboles](#symboles)
-- [Substitutions](#substitutions)
-- [Sources](#sources)
+1. [Introduction](#introduction)
+2. [Checklist](#checklist)
+3. [Langue](#langue)
+4. [Ponctuation](#ponctuation)
+5. [Espaces](#espaces)
+6. [Césures](#cesures)
+7. [Parenthèses](#parentheses)
+8. [Chiffres](#chiffres)
+9. [Symboles](#symboles)
+10. [Substitutions](#substitutions)
+11. [Sources](#sources)
 
 <!-- /toc -->
 

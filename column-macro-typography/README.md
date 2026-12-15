@@ -7,14 +7,14 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Introduction](#introduction)
-- [Mirroir de page](#mirroir-de-page)
-- [Zone de texte](#zone-de-texte)
-- [Marges](#marges)
-- [Gris de texte](#gris-de-texte)
-- [Division verticale](#division-verticale)
-- [Grille de ligne de base](#grille-de-ligne-de-base)
-- [Sources](#sources)
+1. [Introduction](#introduction)
+2. [Mirroir de page](#mirroir-de-page)
+3. [Zone de texte](#zone-de-texte)
+4. [Marges](#marges)
+5. [Gris de texte](#gris-de-texte)
+6. [Division verticale](#division-verticale)
+7. [Grille de ligne de base](#grille-de-ligne-de-base)
+8. [Sources](#sources)
 
 <!-- /toc -->
 

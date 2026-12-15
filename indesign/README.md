@@ -7,15 +7,15 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [1. Document](#1-document)
-- [3. Import](#3-import)
-- [2. Gabarit](#2-gabarit)
-- [4. Texte](#4-texte)
-- [5. Image](#5-image)
-- [6. Nuance](#6-nuance)
-- [7. Vérification](#7-vérification)
-- [8. Export](#8-export)
-- [Sources](#sources)
+1. [1. Document](#1-document)
+2. [3. Import](#3-import)
+3. [2. Gabarit](#2-gabarit)
+4. [4. Texte](#4-texte)
+5. [5. Image](#5-image)
+6. [6. Nuance](#6-nuance)
+7. [7. Vérification](#7-vérification)
+8. [8. Export](#8-export)
+9. [Sources](#sources)
 
 <!-- /toc -->
 

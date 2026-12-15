@@ -7,9 +7,9 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Checklist (erreurs communes)](#checklist-erreurs-communes)
-- [Erreurs de construction](#erreurs-de-construction)
-- [Erreurs de dessin vectoriel](#erreurs-de-dessin-vectoriel)
+1. [Checklist (erreurs communes)](#checklist-erreurs-communes)
+2. [Erreurs de construction](#erreurs-de-construction)
+3. [Erreurs de dessin vectoriel](#erreurs-de-dessin-vectoriel)
 
 <!-- /toc -->
 

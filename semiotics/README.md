@@ -7,15 +7,15 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Signes](#signes)
-- [Langage](#langage)
-- [Expression](#expression)
-- [Caractère](#caractere)
-- [Dénotation vs Connotation](#denotation-vs-connotation)
-- [Explicite vs Implicite](#explicite-vs-implicite)
-- [Axes sémantiques](#axes-semantiques)
-- [Typologie](#typologie)
-- [Sources](#sources)
+1. [Signes](#signes)
+2. [Langage](#langage)
+3. [Expression](#expression)
+4. [Caractère](#caractere)
+5. [Dénotation vs Connotation](#denotation-vs-connotation)
+6. [Explicite vs Implicite](#explicite-vs-implicite)
+7. [Axes sémantiques](#axes-semantiques)
+8. [Typologie](#typologie)
+9. [Sources](#sources)
 
 <!-- /toc -->
 

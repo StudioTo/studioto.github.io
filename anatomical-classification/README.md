@@ -7,10 +7,10 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Tableau](#tableau)
-- [Squelette - Graisse - Enveloppe](#squelette-graisse-enveloppe)
-- [Combinaisons](#combinaisons)
-- [Sources](#sources)
+1. [Tableau](#tableau)
+2. [Squelette - Graisse - Enveloppe](#squelette-graisse-enveloppe)
+3. [Combinaisons](#combinaisons)
+4. [Sources](#sources)
 
 <!-- /toc -->
 

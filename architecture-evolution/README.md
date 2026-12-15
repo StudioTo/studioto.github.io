@@ -7,14 +7,14 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Incises](#incises)
-- [Manuaires](#manuaires)
-- [Cursives](#cursives)
-- [Sérifs](#sérifs)
-- [Slab-Sérifs](#slab-sérifs)
-- [Sans-Sérifs](#sans-sérifs)
-- [Expressives](#expressives)
-- [Non-alphabétiques](#non-alphabétiques)
+1. [Incises](#incises)
+2. [Manuaires](#manuaires)
+3. [Cursives](#cursives)
+4. [Sérifs](#sérifs)
+5. [Slab-Sérifs](#slab-sérifs)
+6. [Sans-Sérifs](#sans-sérifs)
+7. [Expressives](#expressives)
+8. [Non-alphabétiques](#non-alphabétiques)
 
 <!-- /toc -->
 

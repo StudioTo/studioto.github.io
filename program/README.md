@@ -7,9 +7,9 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Typographie S1 (GR-ID)](#typographie-s1-gr-id)
-- [Typographie S2 (GR)](#typographie-s2-gr)
-- [Travaux réalisés](#travaux-réalisés)
+1. [Typographie S1 (GR-ID)](#typographie-s1-gr-id)
+2. [Typographie S2 (GR)](#typographie-s2-gr)
+3. [Travaux réalisés](#travaux-réalisés)
 
 <!-- /toc -->
 

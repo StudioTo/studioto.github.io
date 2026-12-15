@@ -7,13 +7,13 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Le champ de la typographie](#le-champ-de-la-typographie)
-- [Les unités typographiques](#les-unités-typographiques)
-- [1. Le caractère](#le-caractere)
-- [2. Le mot](#le-mot)
-- [3. La ligne](#la-ligne)
-- [4. La colonne](#la-colonne)
-- [Sources](#sources)
+1. [Le champ de la typographie](#le-champ-de-la-typographie)
+2. [Les unités typographiques](#les-unités-typographiques)
+3. [1. Le caractère](#le-caractere)
+4. [2. Le mot](#le-mot)
+5. [3. La ligne](#la-ligne)
+6. [4. La colonne](#la-colonne)
+7. [Sources](#sources)
 
 <!-- /toc -->
 

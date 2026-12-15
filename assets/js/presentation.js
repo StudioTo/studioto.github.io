@@ -64,7 +64,7 @@
 
     var el = p.title.nextElementSibling;
     var list = [];
-    if (el && el.tagName === "UL") {                                 // table des matières : diapositive 2
+    if (el && el.tagName === "OL") {                                 // table des matières : diapositive 2
       var tm = document.createComment("pres");
       el.parentNode.insertBefore(tm, el);
       moved.push([tm, el]);

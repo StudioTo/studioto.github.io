@@ -7,7 +7,7 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Matériel](#matériel-1)
+1. [Matériel](#matériel-1)
 
 <!-- /toc -->
 

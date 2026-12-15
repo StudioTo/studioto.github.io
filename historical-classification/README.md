@@ -7,16 +7,16 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Tableau](#tableau)
-- [Timeline](#timeline)
-- [Incises](#incises)
-- [Scripts](#scripts)
-- [Sérifs](#serifs)
-- [Expressives](#expressives)
-- [Slab-Sérifs](#slab-serifs)
-- [Sans-Sérifs](#sans-serifs)
-- [Hybrides](#hybrides)
-- [Sources](#sources)
+1. [Tableau](#tableau)
+2. [Timeline](#timeline)
+3. [Incises](#incises)
+4. [Scripts](#scripts)
+5. [Sérifs](#serifs)
+6. [Expressives](#expressives)
+7. [Slab-Sérifs](#slab-serifs)
+8. [Sans-Sérifs](#sans-serifs)
+9. [Hybrides](#hybrides)
+10. [Sources](#sources)
 
 <!-- /toc -->
 

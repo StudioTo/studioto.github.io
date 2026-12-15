@@ -7,14 +7,14 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Checklist](#checklist)
-- [Interfaçe](#interfaçe)
-- [Outils](#outils)
-- [Principes de dessin](#principes-de-dessin)
-- [Mesures](#mesures)
-- [Export](#export)
-- [Test](#test)
-- [Debug des erreurs communes](#debug-des-erreurs-communes)
+1. [Checklist](#checklist)
+2. [Interfaçe](#interfaçe)
+3. [Outils](#outils)
+4. [Principes de dessin](#principes-de-dessin)
+5. [Mesures](#mesures)
+6. [Export](#export)
+7. [Test](#test)
+8. [Debug des erreurs communes](#debug-des-erreurs-communes)
 
 <!-- /toc -->
 

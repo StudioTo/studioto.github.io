@@ -7,10 +7,10 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Analogue & Digital](#analogue--digital)
-- [Nomenclature](#nomenclature)
-- [À éviter](#à-éviter)
-- [Source](#source)
+1. [Analogue & Digital](#analogue--digital)
+2. [Nomenclature](#nomenclature)
+3. [À éviter](#à-éviter)
+4. [Source](#source)
 
 <!-- /toc -->
 

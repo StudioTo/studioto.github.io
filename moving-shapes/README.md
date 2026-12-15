@@ -7,8 +7,8 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Introduction](#introduction)
-- [Sources](#sources)
+1. [Introduction](#introduction)
+2. [Sources](#sources)
 
 <!-- /toc -->
 

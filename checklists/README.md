@@ -7,11 +7,11 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [InDesign](#indesign)
-- [Micro-Typo](#micro-typo)
-- [Dessin vectoriel](#dessin-vectoriel)
-- [Sources](#sources)
-- [Notes](#notes)
+1. [InDesign](#indesign)
+2. [Micro-Typo](#micro-typo)
+3. [Dessin vectoriel](#dessin-vectoriel)
+4. [Sources](#sources)
+5. [Notes](#notes)
 
 <!-- /toc -->
 

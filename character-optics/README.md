@@ -7,14 +7,14 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Illusion](#illusion)
-- [Illusion de proportions](#illusion-de-proportions)
-- [Illusion de dimensions](#illusion-de-dimensions)
-- [Illusion de contraste](#illusion-de-contraste)
-- [Illusion de position](#illusion-de-position)
-- [Formes → Caractères](#formes--caracteres)
-- [Sources](#sources)
-- [Notes](#notes)
+1. [Illusion](#illusion)
+2. [Illusion de proportions](#illusion-de-proportions)
+3. [Illusion de dimensions](#illusion-de-dimensions)
+4. [Illusion de contraste](#illusion-de-contraste)
+5. [Illusion de position](#illusion-de-position)
+6. [Formes → Caractères](#formes--caracteres)
+7. [Sources](#sources)
+8. [Notes](#notes)
 
 <!-- /toc -->
 

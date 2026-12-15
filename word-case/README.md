@@ -7,10 +7,10 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Introduction](#introduction)
-- [Casse](#casse)
-- [Ponctuation](#ponctuation)
-- [Sources](#sources)
+1. [Introduction](#introduction)
+2. [Casse](#casse)
+3. [Ponctuation](#ponctuation)
+4. [Sources](#sources)
 
 <!-- /toc -->
 

@@ -149,28 +149,25 @@ html:not([data-page="/"]) .markdown-body > h1:first-child + h1 {
   cursor: pointer;             /* clic : mode présentation (assets/js/presentation.js) */
 }
 
-/* au survol du titre de la page : ▶ tout à droite (mode présentation), posé sur la ligne de base,
-   haut comme les capitales (New Computer Modern à 32px : 683/1000 → 22px), couleur du titre */
+/* au survol du titre de la page : emoji ▶️ tout à droite (mode présentation),
+   comme les emojis de l'index : même taille que le titre, sur la ligne de base, transparent sauf au survol */
 html:not([data-page="/"]) .markdown-body > h1:first-child + h1 {
   display: flex;
   align-items: baseline;
-  column-gap: 16px;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 html:not([data-page="/"]) .markdown-body > h1:first-child + h1::after {
-  content: "";
+  content: "\25B6\FE0F";
   flex: none;
-  margin-left: auto;
-  width: 0;
-  height: 0;
-  border-left: 19px solid currentColor;
-  border-top: 11px solid transparent;
-  border-bottom: 11px solid transparent;
-  visibility: hidden;
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0;
 }
 
 html:not([data-page="/"]) .markdown-body > h1:first-child + h1:hover::after {
-  visibility: visible;
+  opacity: 1;
 }
 
 .markdown-body h2 {
@@ -201,10 +198,10 @@ html:not([data-page="/"]) .markdown-body .footnotes li {
 .markdown-body h5,
 .markdown-body h6 { margin: 24px 0 16px; font-size: 16px; line-height: 20px; }
 
-/* table des matières (générée au commit) : entre le titre et le contenu,
-   même taille que les légendes sous les images (16px), tirets — ;
+/* table des matières (générée au commit, liste numérotée 1. 2. 3.) : entre le titre et le contenu,
+   même taille que les légendes sous les images (16px), numéros alignés à droite comme dans toutes les listes ;
    pas de ligne entre les entrées, une ligne sous la table, même espace dessus et dessous */
-html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + ul {
+html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + ol {
   margin: 0 0 48px;
   padding-left: 54px;          /* retrait = hauteur entre les lignes grises du titre de page : 7 + 40 + 7 */
   padding-top: var(--line-gap);
@@ -212,30 +209,20 @@ html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + ul {
   border-bottom: var(--line);
 }
 
-html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + ul > li {
+html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + ol > li {
   margin: 0;
   font-size: 16px;
   line-height: 20px;
 }
 
-html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + ul > li::before {
-  content: "—";
-  left: -24px;
-  top: 0;
-  width: 24px;
-  height: auto;
-  border-radius: 0;
-  background: none;
-}
-
 /* titre ## juste après le titre de page (sans table des matières) : même espace qu'entre deux sections
    (comme sous un paragraphe : marge du ## = 43px) — exceptions : frise de l'histoire, table des caractères */
-html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + h2:not(ul) {   /* :not(ul) : passe devant la règle 24px ci-dessous */
+html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + h2:not(ol) {   /* :not(ol) : passe devant la règle 24px ci-dessous */
   margin-top: 43px;
 }
 
 /* sans table des matières : même espace entre le titre et le contenu */
-html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + :not(ul) {
+html:not([data-page="/"]) .markdown-body > h1:first-child + h1 + :not(ol) {
   margin-top: 24px;
 }
 
@@ -985,20 +972,9 @@ html:not([data-page="/"]) .markdown-body .pres-sources h2#sources + ul > li::bef
   top: 18px;
 }
 
-/* table des matières : tirets — comme dans la page */
-.markdown-body .pres-toc ul {
+/* table des matières : liste numérotée, sans marge */
+.markdown-body .pres-toc ol {
   margin: 0;
-  padding-left: 64px;
-}
-
-.markdown-body .pres-toc ul > li:not(.task-list-item)::before {
-  content: "—";
-  left: -64px;
-  top: 0;
-  width: 64px;
-  height: auto;
-  border-radius: 0;
-  background: none;
 }
 
 /* images : aussi grandes que possible dans l'écran (hauteur calculée par presentation.js) */

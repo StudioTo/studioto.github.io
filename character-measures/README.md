@@ -7,12 +7,12 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Mesures verticales](#mesures-verticales)
-- [Mesures horizontales](#mesures-horizontales)
-- [Surfaces](#surfaces)
-- [Casse](#casse)
-- [Morphologie](#morphologie)
-- [Sources](#sources)
+1. [Mesures verticales](#mesures-verticales)
+2. [Mesures horizontales](#mesures-horizontales)
+3. [Surfaces](#surfaces)
+4. [Casse](#casse)
+5. [Morphologie](#morphologie)
+6. [Sources](#sources)
 
 <!-- /toc -->
 

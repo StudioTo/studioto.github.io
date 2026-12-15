@@ -7,13 +7,13 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Morphologie](#morphologie)
-- [Connotation](#connotation)
-- [Axes sémantiques](#axes-sémantiques)
-- [Typologie](#typologie)
-- [Gris de texte](#gris-de-texte)
-- [Contrastes](#contrastes)
-- [Sources](#sources)
+1. [Morphologie](#morphologie)
+2. [Connotation](#connotation)
+3. [Axes sémantiques](#axes-sémantiques)
+4. [Typologie](#typologie)
+5. [Gris de texte](#gris-de-texte)
+6. [Contrastes](#contrastes)
+7. [Sources](#sources)
 
 <!-- /toc -->
 

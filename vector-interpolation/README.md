@@ -7,11 +7,11 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Axes](#axes)
-- [Masters](#masters)
-- [Debug dessins](#debug-dessins)
-- [Export](#export)
-- [Tester](#tester)
+1. [Axes](#axes)
+2. [Masters](#masters)
+3. [Debug dessins](#debug-dessins)
+4. [Export](#export)
+5. [Tester](#tester)
 
 <!-- /toc -->
 

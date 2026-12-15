@@ -7,10 +7,10 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Introduction](#introduction)
-- [Direction](#direction)
-- [Interlettrage](#interlettrage)
-- [Sources](#sources)
+1. [Introduction](#introduction)
+2. [Direction](#direction)
+3. [Interlettrage](#interlettrage)
+4. [Sources](#sources)
 
 <!-- /toc -->
 

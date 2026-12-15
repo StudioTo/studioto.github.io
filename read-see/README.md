@@ -7,10 +7,10 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Textuel vs Pictural](#textuel-vs-pictural)
-- [Lisibilité des caractères](#lisibilite)
-- [Lisibilité vs Impact visuel](#lisibilite-vs-impact)
-- [Sources](#sources)
+1. [Textuel vs Pictural](#textuel-vs-pictural)
+2. [Lisibilité des caractères](#lisibilite)
+3. [Lisibilité vs Impact visuel](#lisibilite-vs-impact)
+4. [Sources](#sources)
 
 <!-- /toc -->
 

@@ -7,11 +7,11 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-- [Typologie](#typologie)
-- [Squelette](#squelette)
-- [Graisse](#graisse)
-- [Enveloppe](#enveloppe)
-- [Sources](#sources)
+1. [Typologie](#typologie)
+2. [Squelette](#squelette)
+3. [Graisse](#graisse)
+4. [Enveloppe](#enveloppe)
+5. [Sources](#sources)
 
 <!-- /toc -->
 

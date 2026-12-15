@@ -174,7 +174,7 @@
       var body = document.querySelector(".markdown-body");
       if (!body) return;
       body.querySelectorAll("h2, h3, h4, h5, h6").forEach(moveEmoji);
-      var toc = body.querySelector(":scope > h1:first-child + h1 + ul");
+      var toc = body.querySelector(":scope > h1:first-child + h1 + ol");
       if (toc) toc.querySelectorAll(":scope > li > a").forEach(moveEmoji);
     }
 
