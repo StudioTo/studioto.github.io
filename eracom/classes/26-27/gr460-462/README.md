@@ -75,9 +75,11 @@ toc: false
 ## 15.12.2026
 
 ⚠️ Évaluation ex. 3  
-📄 4\. Colonne : optimiser la lisibilité de textes dans différents formats
+📄 [4.1 Colonne : règles d’optimisation](../../../briefs/macrotypography-optimization/) 
 
 ## 22.12.2026
+
+📄 [4.2 Colonne : mise en page](../../../briefs/information-emphasis) 
 
 ## 29.12.2026
 

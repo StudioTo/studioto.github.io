@@ -424,7 +424,7 @@ const QUIZ = 1;
 const MAIL_SUBJECT = "MicroTypo 1 Score";
 // Copier : résultat dans le presse-papiers (repli execCommand si l'API n'est pas disponible)
 function copyText(t, btn) {
-    const done = () => { btn.textContent = "Copié"; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = "Copier"; }, 1500); };
+    const done = () => {};
     const old = () => {
         const a = document.createElement("textarea");
         a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
