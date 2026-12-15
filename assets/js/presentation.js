@@ -140,6 +140,13 @@
     var other = inner.getBoundingClientRect().height - imgH;
     var max = Math.max(80, Math.floor((availH - other) / imgRows));
     s.style.setProperty("--pres-img", max + "px");
+    // les légendes peuvent passer sur plus de lignes quand l'image rétrécit : on corrige le débordement
+    for (var k = 0; k < 3; k++) {
+      var over = Math.ceil(inner.getBoundingClientRect().height) - availH;
+      if (over <= 0 || max <= 80) break;
+      max = Math.max(80, max - Math.ceil(over / imgRows));
+      s.style.setProperty("--pres-img", max + "px");
+    }
   }
 
   function show(i) {
