@@ -33,7 +33,7 @@
     // ---------- tous les liens (sauf le titre du site)
     // liens, et titre de la page (cliquable : mode présentation)
     function target(e) {
-      return e.target.closest && (e.target.closest("a") || e.target.closest("[data-page-title]"));
+      return e.target.closest && (e.target.closest("a") || e.target.closest("[data-page-title]") || e.target.closest("[data-planning-date]"));
     }
 
     function on(e) {
@@ -289,6 +289,59 @@
         if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
         node.parentNode.replaceChild(frag, node);
       });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+  })();
+</script>
+<script>
+  // ---------- plannings des classes (/eracom/classes/…) : chaque date ## (ex. 24.8.2026) contient ce qui suit, jusqu'au ## suivant ;
+  // date passée (fuseau Europe/Zurich) : repliée, seul le titre reste ; clic sur le titre : ouvre / ferme
+  (function () {
+    var DATE = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
+    function today() {   // AAAA-MM-JJ à Zurich
+      try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+      catch (e) { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    }
+    function setup() {
+      if (location.pathname.indexOf("/eracom/classes/") !== 0) return;
+      var body = document.querySelector(".markdown-body");
+      if (!body) return;
+      var now = today();
+      body.querySelectorAll(":scope > h2").forEach(function (h) {
+        var m = DATE.exec(h.textContent.replace(/\s+/g, " ").trim());
+        if (!m) return;
+        var items = [];
+        for (var n = h.nextElementSibling; n && !/^H[12]$/.test(n.tagName); n = n.nextElementSibling) items.push(n);
+        var iso = m[3] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2);
+        function set(open) {
+          h.setAttribute("aria-expanded", open ? "true" : "false");
+          items.forEach(function (n) { n.classList.toggle("planning-hidden", !open); });
+        }
+        function toggle() { set(h.getAttribute("aria-expanded") !== "true"); }
+        h.setAttribute("data-planning-date", "");
+        h.setAttribute("tabindex", "0");
+        h.setAttribute("role", "button");
+        set(iso >= now);
+        h.addEventListener("click", function (e) {
+          if (h.closest(".pres") || e.target.closest("a")) return;   // mode présentation : clic = diapositive suivante
+          toggle();
+        });
+        h.addEventListener("keydown", function (e) {
+          if (h.closest(".pres") || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          toggle();
+        });
+      });
+      // lien vers un élément d'une date repliée : on l'ouvre
+      function reveal() {
+        var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (t && t.classList.contains("planning-hidden")) {
+          for (var h = t.previousElementSibling; h; h = h.previousElementSibling) if (h.hasAttribute("data-planning-date")) { h.click(); break; }
+          t.scrollIntoView();
+        }
+      }
+      reveal();
+      window.addEventListener("hashchange", reveal);
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
   })();

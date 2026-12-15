@@ -35,6 +35,7 @@
   }
 
   function hidden(el) {
+    if (el.classList.contains("planning-hidden")) return false;   // planning : date passée repliée, présentée quand même
     return getComputedStyle(el).display === "none";
   }
 

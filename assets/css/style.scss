@@ -1090,3 +1090,16 @@ html:not([data-page="/"]) .markdown-body .pres .brief.pres-after-step > :not(ol)
 .markdown-body .pres-foot-title { font-style: italic; }
 .markdown-body .pres-foot-chapter { text-align: center; }
 .markdown-body .pres-counter { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- plannings des classes (/eracom/classes/…) : date ## repliable (voir _includes/head-custom.html) */
+.markdown-body h2[data-planning-date] {
+  cursor: pointer;
+}
+
+.markdown-body h2[data-planning-date]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.markdown-body > .planning-hidden {
+  display: none;
+}
