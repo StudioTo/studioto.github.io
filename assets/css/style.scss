@@ -150,7 +150,7 @@ html:not([data-page="/"]) .markdown-body > h1:first-child + h1 {
 }
 
 /* au survol du titre de la page : emoji ▶️ tout à droite (mode présentation),
-   comme les emojis de l'index : même taille que le titre, sur la ligne de base, transparent sauf au survol */
+   comme les emojis de l'index : sur la ligne de base, transparent sauf au survol */
 html:not([data-page="/"]) .markdown-body > h1:first-child + h1 {
   display: flex;
   align-items: baseline;
@@ -161,6 +161,7 @@ html:not([data-page="/"]) .markdown-body > h1:first-child + h1 {
 html:not([data-page="/"]) .markdown-body > h1:first-child + h1::after {
   content: "\25B6\FE0F";
   flex: none;
+  font-size: 26px;             /* 20 % plus petit que le titre (32px → 25.6, arrondi) */
   font-style: normal;
   font-weight: 400;
   opacity: 0;
@@ -913,6 +914,18 @@ html.pres-open {
   margin: 0;
   width: 100%;
 }
+
+/* même marge en haut qu'à gauche (40px), mesurée jusqu'au haut des capitales (New Computer Modern :
+   capitales 683, ascendante 1127, descendante 290) ; le haut de la diapositive compense l'espace
+   au-dessus des capitales du premier élément :
+   64px / 80px + 10px de retrait (titre, ##) → capitales à 33px → 7px
+   52px / 64px (###) → 18px → 22px ; 42px / 52px (####) → 15px → 25px ; 32px / 40px (texte) → 12px → 28px */
+.markdown-body .pres-text { padding-top: 28px; }
+.markdown-body .pres-title,
+.markdown-body .pres-heading:has(.pres-inner > h2),
+.markdown-body .pres-sources { padding-top: 7px; }
+.markdown-body .pres-heading:has(.pres-inner > h3) { padding-top: 22px; }
+.markdown-body .pres-heading:has(.pres-inner > h4) { padding-top: 25px; }
 
 .markdown-body .pres-inner > :first-child { margin-top: 0; }
 .markdown-body .pres-inner > :last-child { margin-bottom: 0; }
