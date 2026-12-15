@@ -44,7 +44,7 @@
     overlay.setAttribute("aria-modal", "true");
     overlay.setAttribute("aria-label", p.title.textContent.trim());
 
-    var slides = [], moved = [], chapters = [], chapter = "";
+    var slides = [], moved = [], chapter = "";
 
     function slide(kind) {
       var s = document.createElement("div");
@@ -54,7 +54,7 @@
       s.appendChild(inner);
       overlay.appendChild(s);
       slides.push(s);
-      chapters.push(chapter);
+      s.setAttribute("data-chapter", chapter);
       return inner;
     }
 
@@ -116,7 +116,7 @@
     foot.appendChild(counter);
     overlay.appendChild(foot);
 
-    return { overlay: overlay, slides: slides, moved: moved, counter: counter, chapter: fChapter, chapters: chapters };
+    return { overlay: overlay, slides: slides, moved: moved, counter: counter, chapter: fChapter };
   }
 
   // images : la plus grande taille possible sans déborder (valeurs entières)
@@ -149,6 +149,60 @@
     }
   }
 
+  // texte trop long pour la diapositive : d'abord 2 colonnes ; si ça ne suffit pas, une liste continue
+  // sur une ou plusieurs diapositives suivantes (copies de la liste, numérotation qui continue) ;
+  // un autre texte trop long passe en 3 colonnes. Refait à chaque changement de taille de l'écran.
+  function fits(s) {
+    return s.scrollHeight <= s.clientHeight && s.scrollWidth <= s.clientWidth;
+  }
+
+  function split(s) {
+    var was = s.classList.contains("is-current");
+    s.classList.add("is-current");                       // mesurable (affichée le temps du calcul)
+    s.classList.remove("pres-cols-2", "pres-cols-3");
+    if (!fits(s)) {
+      s.classList.add("pres-cols-2");
+      var inner = s.firstChild, kids = inner.children;
+      var list = kids.length === 1 && /^(UL|OL)$/.test(kids[0].tagName) ? kids[0] : null;
+      var items = list ? Array.prototype.slice.call(list.children) : [];
+      if (!fits(s) && items.length > 1) {
+        var k = items.length;
+        while (k > 1 && !fits(s)) { k--; items[k].classList.add("pres-hide"); }
+        if (k < items.length) {
+          var cont = document.createElement("div");
+          cont.className = s.className.replace(/\s*is-current/, "").replace(/\s*pres-cols-\d/, "") + " pres-cont";
+          cont.setAttribute("data-chapter", s.getAttribute("data-chapter") || "");
+          var ci = document.createElement("div");
+          ci.className = "pres-inner";
+          var copy = list.cloneNode(true);
+          var lis = Array.prototype.slice.call(copy.children);
+          lis.forEach(function (li, j) { if (j < k) li.remove(); else li.classList.remove("pres-hide"); });
+          if (copy.tagName === "OL") copy.setAttribute("start", (parseInt(list.getAttribute("start"), 10) || 1) + k);
+          ci.appendChild(copy);
+          cont.appendChild(ci);
+          s.parentNode.insertBefore(cont, s.nextSibling);
+          split(cont);
+        }
+      } else if (!fits(s)) {
+        s.classList.remove("pres-cols-2");
+        s.classList.add("pres-cols-3");
+      }
+    }
+    if (!was) s.classList.remove("is-current");
+  }
+
+  function layout() {
+    var st = state;
+    if (!st) return;
+    var cur = st.slides[st.index];
+    while (cur && cur.classList.contains("pres-cont")) cur = cur.previousElementSibling;
+    st.overlay.querySelectorAll(".pres-cont").forEach(function (x) { x.remove(); });
+    st.overlay.querySelectorAll(".pres-hide").forEach(function (x) { x.classList.remove("pres-hide"); });
+    Array.prototype.slice.call(st.overlay.querySelectorAll(".pres-slide.pres-text")).forEach(split);
+    st.slides = Array.prototype.slice.call(st.overlay.querySelectorAll(".pres-slide"));
+    show(Math.max(0, st.slides.indexOf(cur)));
+  }
+
   function show(i) {
     var st = state;
     i = Math.max(0, Math.min(st.slides.length - 1, i));
@@ -163,7 +217,7 @@
     });
     var n = String(st.slides.length), pad = function (x) { x = String(x); while (x.length < Math.max(2, n.length)) x = "0" + x; return x; };
     st.counter.textContent = pad(i + 1) + " / " + pad(n);
-    st.chapter.textContent = st.chapters[i];
+    st.chapter.textContent = s.getAttribute("data-chapter") || "";
     // diapositives de titre souligné (titre de la page, ##) : sans pied de page
     var underlined = s.classList.contains("pres-title") || (s.classList.contains("pres-heading") && !!s.querySelector(".pres-inner > h2"));
     st.overlay.classList.toggle("pres-nofoot", underlined);
@@ -175,12 +229,12 @@
     var b = build(p);
     state = {
       overlay: b.overlay, slides: b.slides, moved: b.moved, counter: b.counter,
-      chapter: b.chapter, chapters: b.chapters,
+      chapter: b.chapter,
       index: 0, scroll: window.scrollY
     };
     p.body.appendChild(b.overlay);
     document.documentElement.classList.add("pres-open");
-    show(0);
+    layout();
     var o = b.overlay;
     var fs = o.requestFullscreen || o.webkitRequestFullscreen;
     if (fs) {
@@ -208,6 +262,7 @@
         if (r && r.catch) r.catch(function () {});
       } catch (e) {}
     }
+    st.overlay.querySelectorAll(".pres-hide").forEach(function (x) { x.classList.remove("pres-hide"); });
     st.moved.forEach(function (m) {
       m[0].parentNode.replaceChild(m[1], m[0]);
     });
@@ -260,7 +315,13 @@
     function fsChange() { if (state && !fsElement() && state.fs) close(); if (state && fsElement()) state.fs = true; }
     document.addEventListener("fullscreenchange", fsChange);
     document.addEventListener("webkitfullscreenchange", fsChange);
-    window.addEventListener("resize", function () { if (state) fit(state.slides[state.index]); });
+    var timer;
+    window.addEventListener("resize", function () {
+      if (!state) return;
+      fit(state.slides[state.index]);
+      clearTimeout(timer);
+      timer = setTimeout(layout, 150);                   // plein écran, fenêtre redimensionnée
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();

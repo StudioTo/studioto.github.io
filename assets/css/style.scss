@@ -1033,9 +1033,11 @@ html:not([data-page="/"]) .markdown-body .pres-figure table th:not(:has(img)) {
    (16px / 20px : ligne de base à 17px du haut de la ligne, 3px au-dessus du bas → bottom 60 − 3 = 57px) */
 .markdown-body .pres-foot {
   position: absolute;
-  left: 60px;
-  right: 60px;
-  bottom: 57px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 60px 57px;        /* fond blanc jusqu'au bas de l'écran : rien ne passe dessous */
+  background: #fff;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   gap: 16px;
@@ -1043,6 +1045,19 @@ html:not([data-page="/"]) .markdown-body .pres-figure table th:not(:has(img)) {
   line-height: 20px;
   color: inherit;
   pointer-events: none;
+}
+
+/* texte trop long pour la diapositive (presentation.js) : 2 colonnes (puis la liste continue
+   sur la diapositive suivante ; autre texte : 3 colonnes), 60px entre elles,
+   un élément de liste (avec ses sous-éléments) ne se coupe pas d'une colonne à l'autre */
+.markdown-body .pres-cols-2 .pres-inner { column-count: 2; column-gap: 60px; }
+.markdown-body .pres-cols-3 .pres-inner { column-count: 3; column-gap: 60px; }
+.markdown-body .pres-cols-2 .pres-inner li,
+.markdown-body .pres-cols-3 .pres-inner li { break-inside: avoid; }
+
+/* éléments de liste repris sur la diapositive suivante */
+.markdown-body .pres .pres-hide {
+  display: none;
 }
 
 /* pas de pied de page sur les diapositives de titre souligné (titre de la page, ##) */
