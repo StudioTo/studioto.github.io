@@ -14,7 +14,8 @@
   "use strict";
 
   var SKIP = /^(SCRIPT|STYLE|LINK|META|HR|TEMPLATE)$/;
-  var PAD = 60;                        // marge autour de chaque diapositive (px)
+  var PAD = 60;                        // marge en haut, à gauche, à droite (px)
+  var FOOT = 146;                      // en bas : marge + pied de page + marge (voir style.scss)                        // marge autour de chaque diapositive (px)
 
   var state = null;                    // { overlay, slides, moved, index, scroll }
 
@@ -123,7 +124,7 @@
     var inner = s.firstChild;
     var imgs = inner.querySelectorAll("img");
     if (!imgs.length) return;
-    var availH = window.innerHeight - 2 * PAD;
+    var availH = window.innerHeight - PAD - FOOT;
     s.style.setProperty("--pres-img", availH + "px");
     // hauteur prise par les légendes et les lignes sans image
     var rows = inner.querySelectorAll("tr"), imgRows = 0, imgH = 0;

@@ -4,12 +4,12 @@
   En-tête collant : mesure sa hauteur (--sticky-top, --sticky-h).
 -->
 <!-- clic sur le titre de la page : mode présentation plein écran (une diapositive par image, texte, titre) -->
-<script src="{{ '/assets/js/presentation.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/presentation.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
 <!-- GIF : au survol, trois colonnes (gauche = image précédente, milieu = pause / lecture, droite = image suivante) -->
-<script src="{{ '/assets/js/gif-player.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/gif-player.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
 {% if page.url == "/" %}
 <!-- accueil : recherche, tri et emoji du tableau d'index -->
-<script src="{{ '/assets/js/index-table.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/index-table.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
 {% endif %}
 <script>
   // adresse de la page, pour les styles propres à une page (ex. accueil : data-page="/")
