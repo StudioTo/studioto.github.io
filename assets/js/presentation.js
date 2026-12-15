@@ -14,7 +14,7 @@
   "use strict";
 
   var SKIP = /^(SCRIPT|STYLE|LINK|META|HR|TEMPLATE)$/;
-  var PAD = 40;                        // marge autour de chaque diapositive (px)
+  var PAD = 60;                        // marge autour de chaque diapositive (px)
 
   var state = null;                    // { overlay, slides, moved, index, scroll }
 
