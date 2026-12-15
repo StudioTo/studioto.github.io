@@ -7,9 +7,9 @@ toc: false
 
 ## Brief
 
-Mettre en page
+Mettre en page dans InDesign :
 
-1. Un brief
+1. Une consigne
 
     contenu : brief attribué par mail
     format : A4 vertical, 1 page simple
