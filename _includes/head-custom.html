@@ -210,6 +210,36 @@
   })();
 </script>
 <script>
+  // ---------- lignes qui commencent par un emoji (✅ objectifs, 📎 🌐 ✉️ ressources…) : retrait suspendu,
+  //   la suite d'une ligne trop longue s'aligne sur le texte, pas sous l'emoji ;
+  //   chaque ligne du paragraphe (séparée par <br>) devient un span.emoji-line (voir style.scss)
+  (function () {
+    var EMOJI = /^\s*\p{Extended_Pictographic}/u;
+    function setup() {
+      if (document.documentElement.getAttribute("data-page") === "/") return;
+      document.querySelectorAll(".markdown-body > p").forEach(function (p) {
+        if (!p.querySelector("br") && !EMOJI.test(p.textContent)) return;
+        var lines = [[]];
+        Array.prototype.slice.call(p.childNodes).forEach(function (n) {
+          if (n.nodeName === "BR") lines.push([]); else lines[lines.length - 1].push(n);
+        });
+        var text = function (l) { return l.map(function (n) { return n.textContent; }).join(""); };
+        if (!lines.some(function (l) { return EMOJI.test(text(l)); })) return;
+        p.textContent = "";
+        lines.forEach(function (l) {
+          if (!/\S/.test(text(l)) && !l.some(function (n) { return n.nodeType === 1; })) return;
+          var span = document.createElement("span");
+          span.className = "emoji-line" + (EMOJI.test(text(l)) ? " emoji-line-hang" : "");
+          l.forEach(function (n) { span.appendChild(n); });
+          if (span.firstChild && span.firstChild.nodeType === 3) span.firstChild.nodeValue = span.firstChild.nodeValue.replace(/^\s+/, "");
+          p.appendChild(span);
+        });
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+  })();
+</script>
+<script>
   // ---------- briefs : tout ce qui suit « ## Brief » (jusqu'au titre ## suivant) prend le style « brief »
   // (mono, fond gris, numéros automatiques, tirets en retrait) — voir assets/css/style.scss
   (function () {

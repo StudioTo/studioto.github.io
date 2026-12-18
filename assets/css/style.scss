@@ -1117,3 +1117,14 @@ html:not([data-page="/"]) .markdown-body .pres li.pres-cont-li::before {
 .markdown-body > .planning-hidden {
   display: none;
 }
+
+/* lignes qui commencent par un emoji (head-custom.html : span.emoji-line) : une ligne du fichier = un bloc ;
+   retrait suspendu de la largeur « emoji + espace » (1.333em dans la police du site), la suite s'aligne sur le texte */
+.markdown-body .emoji-line {
+  display: block;
+}
+
+.markdown-body .emoji-line-hang {
+  padding-left: 1.333em;
+  text-indent: -1.333em;
+}
