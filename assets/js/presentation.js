@@ -194,8 +194,15 @@
   // texte trop long pour la diapositive (jamais de colonnes) : la suite passe sur une ou plusieurs
   // diapositives suivantes (copies), bloc par bloc ; une liste seule ou un brief se coupent entre
   // leurs éléments (numérotation qui continue). Refait à chaque changement de taille de l'écran.
+  // le contenu doit s'arrêter à la marge du bas (60px au-dessus du pied de page) : mesuré sur le bas
+  // des blocs eux-mêmes, car tous les navigateurs ne comptent pas la marge intérieure dans scrollHeight
   function fits(s) {
-    return s.scrollHeight <= s.clientHeight && s.scrollWidth <= s.clientWidth;
+    if (s.scrollHeight > s.clientHeight || s.scrollWidth > s.clientWidth) return false;
+    var limit = s.getBoundingClientRect().top + s.clientHeight - parseFloat(getComputedStyle(s).paddingBottom) + 0.5;
+    return Array.prototype.every.call(s.firstChild.children, function (c) {
+      var r = c.getBoundingClientRect();
+      return r.height === 0 || r.bottom <= limit;
+    });
   }
 
   function container(inner) {
@@ -211,21 +218,68 @@
     var units = Array.prototype.slice.call(box.children).filter(function (u) { return !u.classList.contains("pres-hide"); });
     var k = units.length;
     while (k > 1 && !fits(s)) { k--; units[k].classList.add("pres-hide"); }
-    if (k < units.length) {
+    // brief : un seul bloc encore trop long (une étape, une liste) → il se coupe entre ses propres
+    // blocs ou éléments (en descendant dans ol > li) ; la suite continue sur la diapositive suivante
+    var cut = null, cutAt = 0;
+    if (k === 1 && !fits(s) && box.classList.contains("brief")) {
+      var t = units[0];
+      for (;;) {
+        while (t.children.length === 1 && t.tagName !== "CODE") t = t.firstElementChild;
+        // bloc de code (texte indenté) : coupé ligne par ligne
+        if (t.tagName === "CODE" && !t.querySelector(":scope > .pres-line")) {
+          var lines = t.innerHTML.split("\n");
+          if (lines[lines.length - 1] === "") lines.pop();
+          t.innerHTML = lines.map(function (l) { return '<span class="pres-line">' + l + "\n</span>"; }).join("");
+        }
+        var sub = Array.prototype.slice.call(t.children);
+        var j = sub.length;
+        while (j > 1 && !fits(s)) { j--; sub[j].classList.add("pres-hide"); }
+        if (j < sub.length) { cut = t; cutAt = j; }
+        // encore trop long avec un seul bloc : on descend dans ce bloc
+        if (j === 1 && !fits(s) && sub[0].children.length) { t = sub[0]; continue; }
+        break;
+      }
+      // code : couper de préférence à une ligne vide (paragraphe entier sur la diapositive suivante)
+      if (cut && cut.tagName === "CODE") {
+        var cl = cut.children, b = cutAt;
+        while (b > 1 && cl[b - 1].textContent.trim()) b--;
+        if (b > 1) { for (var x = b; x < cutAt; x++) cl[x].classList.add("pres-hide"); cutAt = b; }
+      }
+      if (cut) cut.setAttribute("data-pres-cut", "");
+    }
+    if (k < units.length || cut) {
       var cont = document.createElement("div");
       cont.className = s.className.replace(/\s*is-current/, "") + (/pres-cont/.test(s.className) ? "" : " pres-cont");
       cont.setAttribute("data-chapter", s.getAttribute("data-chapter") || "");
       var ci = inner.cloneNode(true);
+      if (cut) cut.removeAttribute("data-pres-cut");
       var cb = box === inner ? ci : ci.firstElementChild;
       var kids = Array.prototype.slice.call(cb.children);
       // garder seulement les blocs cachés (la suite) ; compter les étapes et éléments déjà montrés
       var shownSteps = 0;
       kids.forEach(function (u, j) {
         if (j < k) {
+          if (j === k - 1 && cut) return;              // bloc coupé : gardé, sans sa partie déjà montrée
           shownSteps += u.tagName === "OL" ? u.children.length : 0;
           u.remove();
-        } else u.classList.remove("pres-hide");
+        }
       });
+      if (cut) {
+        var cc = ci.querySelector("[data-pres-cut]");
+        cc.removeAttribute("data-pres-cut");
+        Array.prototype.slice.call(cc.children, 0, cutAt).forEach(function (c) { c.remove(); });
+        // pas de ligne vide en haut de la diapositive suivante
+        while (cc.firstElementChild && cc.firstElementChild.classList.contains("pres-line") && !cc.firstElementChild.textContent.trim()) cc.firstElementChild.remove();
+        if (cc.tagName === "OL") cc.setAttribute("start", (parseInt(cc.getAttribute("start"), 10) || 1) + cutAt);
+        // déjà montré : tout ce qui précède la suite (texte compris, ex. « pour chaque famille : »)
+        while (cc.firstChild && cc.firstChild !== cc.firstElementChild) cc.removeChild(cc.firstChild);
+        // suite d'un élément de liste (étape, tiret) : sans numéro ni tiret, numérotation inchangée
+        for (var li = cc; li && li !== cb; li = li.parentElement) {
+          while (li.previousSibling) li.parentNode.removeChild(li.previousSibling);
+          if (li.tagName === "LI") li.classList.add("pres-cont-li");
+        }
+      }
+      ci.querySelectorAll(".pres-hide").forEach(function (x) { x.classList.remove("pres-hide"); });
       if (cb.tagName === "OL") cb.setAttribute("start", (parseInt(box.getAttribute("start"), 10) || 1) + k);
       if (cb.classList.contains("brief")) {
         var m = /brief\s+(\d+)/.exec(box.style.counterReset || "");

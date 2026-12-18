@@ -1076,9 +1076,14 @@ html:not([data-page="/"]) .markdown-body .pres .brief.pres-after-step > :not(ol)
   margin-left: 3ch;
 }
 
+/* suite d'une étape ou d'un élément de liste coupé (trop long pour une diapositive) : sans numéro ni tiret */
+html:not([data-page="/"]) .markdown-body .pres li.pres-cont-li::before {
+  content: none;
+}
+
 /* éléments de liste repris sur la diapositive suivante */
 .markdown-body .pres .pres-hide {
-  display: none;
+  display: none !important;    /* passe aussi devant les lignes de citation des briefs (display: block) */
 }
 
 .markdown-body .pres-foot > span {
