@@ -53,7 +53,7 @@ Ajuster les réglages optiques d’une composition typographique
 ## Ressources
 
 ✉️ Fichier de police (broken font)  
-📎 [Kerning Quizz](https://type.method.ac/)  
+🌐 [Kerning Quizz](https://type.method.ac/)  
 📎 [Optique du caractère](../../../character-optics/)  
 
 ## Objectifs

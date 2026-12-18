@@ -60,7 +60,7 @@ Reconstruire un signe graphique en tracés vectoriels
 ✉️ Gazette de Lausanne (pdf)  
 📎 [Échelle d’iconicité](../../../iconicity)  
 📎 [Dessin vectoriel](../../../vector-drawing)
-<!-- 📎 [Pathfinder](https://www.youtube.com/watch?v=QQhsnG6eGvg)  
+<!-- 🌐 [Pathfinder](https://www.youtube.com/watch?v=QQhsnG6eGvg)  
 📎 [Plume]()  
 📎 [Checklists](../../../checklists/)   -->
 
