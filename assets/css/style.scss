@@ -547,8 +547,8 @@ html:not([data-page="/"]) .markdown-body .brief .brief-mark {
   text-indent: 0;
 }
 
-/* liste indentée de 8 espaces (bloc de code remis en liste par head-custom.html) : un cran plus loin, comme dans le fichier */
-html:not([data-page="/"]) .markdown-body .brief ul.from-pre {
+/* liste, texte et citations indentés de 8 espaces (bloc de code remis en forme par head-custom.html) : un cran plus loin, comme dans le fichier */
+html:not([data-page="/"]) .markdown-body .brief .from-pre:is(ul, p, blockquote) {
   margin-left: 4ch;
 }
 
@@ -1137,6 +1137,12 @@ html:not([data-page="/"]) .markdown-body .pres .brief p,
 html:not([data-page="/"]) .markdown-body .pres .brief li {
   font-size: inherit;
   line-height: inherit;
+}
+
+/* ligne vide dans une étape ou un tiret : 48px aussi (20px sur la page web) */
+html:not([data-page="/"]) .markdown-body .pres .brief li > * + *:nth-child(n),
+html:not([data-page="/"]) .markdown-body .pres .brief li:has(> p) + li {
+  margin-top: 48px;
 }
 
 /* suite d'une étape sur la diapositive suivante : même retrait que sous l'étape */

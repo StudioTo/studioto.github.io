@@ -283,15 +283,40 @@
       if (box.children.length) h.parentNode.insertBefore(box, h.nextSibling);
       // liste indentée de 8 espaces (sous un texte déjà en retrait) : le Markdown en fait un bloc de code ;
       // on la remet en vraie liste, un cran plus loin, pour qu'elle ressemble aux autres listes du brief
+      // idem pour un bloc indenté qui contient des citations (« > … ») : textes en <p>, lignes « > » en <blockquote>
+      // (barre « | » + tabulation, barre pas copiée), retrait commun du fichier retiré
       var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+      var link = function (t) { return esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>'); };   // [texte](lien)
       box.querySelectorAll("pre").forEach(function (pre) {
         var lines = pre.textContent.replace(/\s+$/, "").split("\n");
+        if (lines.some(function (l) { return /^\s*>/.test(l); })) {
+          var full = lines.filter(function (l) { return /\S/.test(l); });
+          var indent = Math.min.apply(null, full.map(function (l) { return l.match(/^\s*/)[0].length; }));
+          var frag = document.createDocumentFragment(), group = null, kind = "";
+          lines.forEach(function (l) {
+            if (!/\S/.test(l)) { group = null; return; }          // ligne vide : nouveau bloc
+            var quote = /^\s*>/.test(l), k = quote ? "blockquote" : "p";
+            if (!group || kind !== k) {
+              var el = document.createElement(k);
+              el.className = "from-pre";
+              group = quote ? el.appendChild(document.createElement("p")) : el;
+              kind = k;
+              frag.appendChild(el);
+            } else group.appendChild(document.createElement("br"));
+            var t = document.createElement("template");
+            t.innerHTML = link((quote ? l.replace(/^\s*> ?/, "") : l.slice(indent)).replace(/\s+$/, ""));
+            group.appendChild(t.content);
+          });
+          var old = pre.closest(".highlighter-rouge") || pre;
+          old.parentNode.replaceChild(frag, old);
+          return;
+        }
         if (!lines.length || !lines.every(function (l) { return /^\s*[-–*]\s+\S/.test(l); })) return;
         var ul = document.createElement("ul");
         ul.className = "from-pre";
         lines.forEach(function (l) {
           var li = document.createElement("li");
-          li.innerHTML = esc(l.replace(/^\s*[-–*]\s+/, "")).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');   // [texte](lien)
+          li.innerHTML = link(l.replace(/^\s*[-–*]\s+/, ""));
           ul.appendChild(li);
         });
         var block = pre.closest(".highlighter-rouge") || pre;   // GitHub Pages : div.highlighter-rouge > div.highlight > pre
