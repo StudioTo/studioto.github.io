@@ -3,7 +3,7 @@
 //   – titre de la page (#, avec sa ligne) : diapositive de titre
 //   – table des matières : une diapositive (clic sur une entrée : diapositive de cette section)
 //   – chaque titre ## / ### / #### : une diapositive (## Sources, et dans les briefs ## Intro, ## Ressources, ## Objectifs et
-//     ## Évaluation : titre et contenu sur la même)
+//     ## Évaluation : titre et contenu sur la même ; page Règles : chaque ## et son contenu sur la même)
 //   – chaque tableau (image(s) et légende) : une diapositive
 //   – chaque paragraphe, liste, citation, bloc de code : une diapositive
 // Les éléments de la page sont déplacés dans les
@@ -118,6 +118,7 @@
     }
 
     var isBrief = location.pathname.indexOf("/eracom/briefs/") === 0;
+    var isRules = /^\/rules(\/|$)/.test(location.pathname);     // Règles : chaque règle (##) et son contenu ensemble
     var sources = null;                // ## Sources : le titre et ses lignes sur la même diapositive
     list.forEach(function (n) {
       if (SKIP.test(n.tagName) || n.hasAttribute("data-pres-skip") || hidden(n) || isEmpty(n)) return;
@@ -133,8 +134,8 @@
         });
         chapter = html.replace(/\s+/g, " ").trim();
       }
-      // ## Sources (et, dans les briefs, ## Intro, ## Ressources, ## Objectifs et ## Évaluation) : titre et contenu sur la même diapositive
-      var together = n.id === "sources" || (isBrief && (n.id === "intro" || n.id === "ressources" || n.id === "objectifs" || n.id === "évaluation"));
+      // ## Sources (et, dans les briefs, ## Intro, ## Ressources, ## Objectifs et ## Évaluation ; sur la page Règles, chaque ##) : titre et contenu sur la même diapositive
+      var together = n.id === "sources" || isRules || (isBrief && (n.id === "intro" || n.id === "ressources" || n.id === "objectifs" || n.id === "évaluation"));
       if (n.tagName === "H2" && together) sources = slide("text pres-sources");
       if (sources) {
         var sm = document.createComment("pres");
