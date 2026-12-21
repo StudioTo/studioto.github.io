@@ -11,8 +11,20 @@
 @import "{{ site.theme }}";
 
 /* ---------- Polices ---------- */
+/* WebCM n'a pas d'espace fine insécable (U+202F, guillemets « », avant ; : ! ?) :
+   sans ceci le navigateur la prend dans une police de secours, trop large.
+   Police d'un seul glyphe vide, 1/5 de cadratin (= espace fine U+2009 de WebCM),
+   générée par ~/GitHub/_tools/espace_fine_font.py */
+@font-face {
+  font-family: "WebCM Espace fine";
+  src: url("/assets/fonts/espace-fine/webcm-espace-fine.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+202F;
+  font-display: swap;
+}
+
 :root {
-  --font-text: "WebCM Serif 10", "Latin Modern Roman", "Computer Modern Serif", Georgia, serif;
+  --font-text: "WebCM Serif 10", "WebCM Espace fine", "Latin Modern Roman", "Computer Modern Serif", Georgia, serif;
   --font-mono: "WebCM Mono 10", "Latin Modern Mono", ui-monospace, monospace;
 }
 
