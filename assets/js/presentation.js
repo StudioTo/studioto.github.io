@@ -11,12 +11,15 @@
 // Clavier : → ↓ espace Page↓ = suivante, ← ↑ Page↑ = précédente, Début / Fin, Échap = sortir.
 // Clic : moitié gauche = précédente, moitié droite = suivante.
 // Pied de page : titre de la page, chapitre (##) en cours, numéro 00 / 00.
+// Pour les pages qui ajoutent leurs propres éléments : un élément [data-pres-skip] n'a pas de diapositive ;
+// événements sur document : « pres:open » (detail : overlay, slides, show), « pres:show » (detail : index,
+// slides, show) et « pres:close » (detail : overlay). La marge du bas des diapositives (padding-bottom
+// de .pres-slide) peut être agrandie par la page : le calcul de la taille des images la suit.
 (function () {
   "use strict";
 
   var SKIP = /^(SCRIPT|STYLE|LINK|META|HR|TEMPLATE)$/;
   var PAD = 60;                        // marge en haut, à gauche, à droite (px)
-  var FOOT = 131;                      // en bas : marge + pied de page + marge (voir style.scss)                        // marge autour de chaque diapositive (px)
 
   var state = null;                    // { overlay, slides, moved, index, scroll }
 
@@ -117,12 +120,18 @@
     var isBrief = location.pathname.indexOf("/eracom/briefs/") === 0;
     var sources = null;                // ## Sources : le titre et ses lignes sur la même diapositive
     list.forEach(function (n) {
-      if (SKIP.test(n.tagName) || hidden(n) || isEmpty(n)) return;
+      if (SKIP.test(n.tagName) || n.hasAttribute("data-pres-skip") || hidden(n) || isEmpty(n)) return;
       if (n.tagName === "H2") {
         sources = null;
         var c = n.cloneNode(true);                       // chapitre en cours : texte du ##, sans son emoji
         c.querySelectorAll(".heading-emoji, .anchor").forEach(function (x) { x.remove(); });
-        chapter = c.textContent.replace(/\s+/g, " ").trim();
+        // appels de note : gardés en exposant (<sup>), sans leur lien ; tout le reste en texte
+        var html = "";
+        c.childNodes.forEach(function (x) {
+          if (x.nodeName === "SUP") { var sp = document.createElement("sup"); sp.textContent = x.textContent; html += sp.outerHTML; }
+          else { var d = document.createElement("span"); d.textContent = x.textContent; html += d.innerHTML; }
+        });
+        chapter = html.replace(/\s+/g, " ").trim();
       }
       // ## Sources (et, dans les briefs, ## Ressources, ## Objectifs et ## Évaluation) : titre et contenu sur la même diapositive
       var together = n.id === "sources" || (isBrief && (n.id === "ressources" || n.id === "objectifs" || n.id === "évaluation"));
@@ -166,7 +175,7 @@
     var inner = s.firstChild;
     var imgs = inner.querySelectorAll("img");
     if (!imgs.length) return;
-    var availH = window.innerHeight - PAD - FOOT;
+    var availH = window.innerHeight - PAD - parseFloat(getComputedStyle(s).paddingBottom);   // en bas : marge + pied de page + marge
     s.style.setProperty("--pres-img", availH + "px");
     // hauteur prise par les légendes et les lignes sans image
     var rows = inner.querySelectorAll("tr"), imgRows = 0, imgH = 0;
@@ -319,7 +328,12 @@
     });
     var n = String(st.slides.length), pad = function (x) { x = String(x); while (x.length < Math.max(2, n.length)) x = "0" + x; return x; };
     st.counter.textContent = pad(i + 1) + " / " + pad(n);
-    st.chapter.textContent = s.getAttribute("data-chapter") || "";
+    st.chapter.innerHTML = s.getAttribute("data-chapter") || "";   // texte échappé + <sup> des appels de note
+    emit("pres:show", { index: i, slides: st.slides, show: show });
+  }
+
+  function emit(name, detail) {
+    document.dispatchEvent(new CustomEvent(name, { detail: detail }));
   }
 
   function open() {
@@ -333,6 +347,7 @@
     };
     p.body.appendChild(b.overlay);
     document.documentElement.classList.add("pres-open");
+    emit("pres:open", { overlay: b.overlay, slides: b.slides, show: show });
     layout();
     var o = b.overlay;
     var fs = o.requestFullscreen || o.webkitRequestFullscreen;
@@ -365,6 +380,7 @@
     st.moved.forEach(function (m) {
       m[0].parentNode.replaceChild(m[1], m[0]);
     });
+    emit("pres:close", { overlay: st.overlay });
     st.overlay.remove();
     document.documentElement.classList.remove("pres-open");
     window.scrollTo({ top: st.scroll, behavior: "instant" });

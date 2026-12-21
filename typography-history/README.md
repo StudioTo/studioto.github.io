@@ -9,8 +9,7 @@ toc: false
      et par avancée technologique (titres .th-tech, pastille en contour) ; famille et avancée dans la même période
      → une seule pastille, pleine avec un anneau autour.
      Au-dessus l'année (titre daté qui précède), au-dessous le nom : pastille active et pastille survolée -->
-<p class="th-legend"><span class="th-key th-key-cat"></span>Famille de la classification historique<span class="th-key th-key-tech"></span>Avancée technologique</p>
-<nav id="th-timeline" aria-label="Classification historique">
+<nav id="th-timeline" aria-label="Classification historique" data-pres-skip>
   <span class="th-track"><span class="th-line"></span><span class="th-progress"></span></span>
 </nav>
 
@@ -19,7 +18,7 @@ toc: false
   position: sticky;
   top: var(--sticky-h, 119px);
   z-index: 2;                  /* au-dessus de la période épinglée */
-  height: 65px;                /* 4 + 16 (année) + 2 + 21 (frise) + 2 + 16 (catégorie) + 4 */
+  height: 77px;                /* année (milieu des capitales à 16px), frise à 38.5px, nom (milieu à 61px), 16px sous le nom */
   margin: 0 0 24px;
   background: #fff;
   border-bottom: var(--line);
@@ -28,7 +27,7 @@ toc: false
   position: absolute;
   left: 0;
   right: 0;
-  top: 22px;
+  top: 28px;                   /* ligne à 28 + 10.5 = 38.5px */
   height: 21px;
 }
 #th-timeline .th-line {
@@ -92,13 +91,7 @@ toc: false
 #th-timeline .th-dot.both.passed::before {
   box-shadow: 0 0 0 2px #fff, 0 0 0 3px #1f2328;
 }
-/* légende (au-dessus de la frise) et pastilles devant les titres, mêmes formes que dans la frise */
-.th-legend {
-  font-size: 13px;
-  line-height: 16px;
-  color: #6e7781;
-}
-.th-key,
+/* pastilles devant les titres, mêmes formes que dans la frise */
 .markdown-body h2.th-cat::before,
 .markdown-body h2.th-tech::before {
   content: "";
@@ -109,18 +102,15 @@ toc: false
   border-radius: 50%;
   vertical-align: middle;
 }
-.th-key { margin: 0 6px 2px 0; }
-.th-key-tech { margin-left: 18px; }
-.th-key-cat,
 .markdown-body h2.th-cat::before { background: #1f2328; }
-.th-key-tech,
 .markdown-body h2.th-tech::before { border: 1px solid #1f2328; background: #fff; }
 .markdown-body h2.th-cat::before,
 .markdown-body h2.th-tech::before {
-  width: 9px;
-  height: 9px;
-  margin: 0 10px 4px 0;
+  width: 0.28em;               /* 9px à 32px, 18px en présentation (64px) */
+  height: 0.28em;
+  margin: 0 0.3em 0.12em 0;
 }
+.markdown-body h2.th-tech::before { border-width: 0.03em; }
 /* année au-dessus, catégorie au-dessous */
 #th-timeline .th-year,
 #th-timeline .th-name {
@@ -132,17 +122,14 @@ toc: false
   white-space: nowrap;
   visibility: hidden;
 }
-/* textes centrés sur leurs capitales :
-   année entre la ligne grise du haut (0) et la frise (32.5px) → milieu 16px,
-   catégorie entre la frise et la ligne grise du bas (64px) → milieu 48px.
+/* textes placés sur le milieu de leurs capitales :
+   année à 16px sous la ligne grise du haut, nom à 16px au-dessus de la ligne grise du bas (77px) ;
+   entre les textes et la frise (38.5px) : 22.5px du milieu des capitales à la ligne
+   (espace sous l'année et au-dessus du nom agrandi de 50 % : ~12 → 18px entre capitales et ligne).
    New Computer Modern à 13px / 16px : le milieu des capitales est 9px sous le haut de la ligne de texte.
-   (positions relatives à la frise, placée à 22px) */
-#th-timeline .th-year { top: -15px; }    /* 22 − 15 = 7px + 9 = 16px */
-#th-timeline .th-name { top: 17px; }     /* 22 + 17 = 39px + 9 = 48px */
-#th-timeline .th-dot.first .th-year,
-#th-timeline .th-dot.first .th-name { left: 7px; transform: none; }
-#th-timeline .th-dot.last .th-year,
-#th-timeline .th-dot.last .th-name { left: auto; right: 7px; transform: none; }
+   (positions relatives à la frise, placée à 28px) */
+#th-timeline .th-year { top: -21px; }    /* 28 − 21 = 7px + 9 = 16px */
+#th-timeline .th-name { top: 24px; }     /* 28 + 24 = 52px + 9 = 61px */
 #th-timeline .th-dot.active .th-year,
 #th-timeline .th-dot.active .th-name,
 #th-timeline .th-dot.hovered .th-year,
@@ -163,15 +150,37 @@ toc: false
 #th-timeline .th-dot:not(.active) .th-name {
   color: #6e7781;
 }
-/* titres des familles de la classification (.th-cat) : en italique, sur cette page seulement */
-.markdown-body h2.th-cat {
-  font-style: italic;
+/* mode présentation (assets/js/presentation.js) : la frise passe au-dessus du pied de page,
+   la marge du bas des diapositives s'agrandit d'autant ; titres de période non épinglés */
+.markdown-body .pres.th-pres .pres-slide {
+  padding-bottom: 234px;       /* haut de l'année (174px du bas) + marge de 60px */
+}
+.markdown-body .pres #th-timeline {
+  position: absolute;
+  top: auto;
+  left: 60px;
+  right: 60px;
+  bottom: 95px;                /* ligne de la frise à 60px au-dessus des capitales du pied de page (71px du bas) */
+  margin: 0;
+  border: 0;
+  background: transparent;
+  z-index: 1;
+}
+.markdown-body .pres #th-timeline .th-year,
+.markdown-body .pres #th-timeline .th-name {
+  font-size: 16px;
+  line-height: 20px;
+}
+.markdown-body .pres #th-timeline .th-year { top: -30px; }   /* 16px / 20px : espaces agrandis de 50 % comme sur la page */
+.markdown-body .pres #th-timeline .th-name { top: 31px; }
+.markdown-body .pres h2.th-period {
+  position: static;
 }
 /* titre de la période en cours (titres datés) : épinglé sous la frise ;
    chaque nouvelle période recouvre la précédente */
 .markdown-body h2.th-period {
   position: sticky;
-  top: calc(var(--sticky-h, 119px) + 65px);
+  top: calc(var(--sticky-h, 119px) + 77px);
   z-index: 1;                  /* au-dessus du contenu (appels de note, images) qui défile dessous */
   background: #fff;
 }
@@ -205,7 +214,7 @@ toc: false
     };
     // 1re pastille : tout ce qui précède la classification (premiers symboles, depuis −64’000)
     var firstPeriod = heads.filter(function (h) { return /^[\u2212-]?\d/.test(h.textContent.trim()); })[0];
-    // une pastille par période : famille et avancée de la même période réunies (famille d'abord)
+    // une pastille par période : famille et avancée de la même période réunies (famille d'abord, « / » entre les deux)
     var items = [];
     marks.forEach(function (h) {
       var p = period(h), cat = h.classList.contains("th-cat");
@@ -214,10 +223,10 @@ toc: false
       (cat ? it.cat : it.tech).push(name(h));
     });
     items.forEach(function (it) {
-      it.name = it.cat.concat(it.tech).join(" · ");
+      it.name = it.cat.concat(it.tech).join(" / ");
       it.kind = it.cat.length && it.tech.length ? "both" : it.tech.length ? "tech" : "cat";
     });
-    if (firstPeriod) items.unshift({ h: firstPeriod, year: "\u221264\u2019000", name: "Premiers symboles", top: true });
+    if (firstPeriod) items.unshift({ h: firstPeriod, year: "\u221264\u2019000", name: "Premiers symboles", top: true, kind: "tech" });
     var last = Math.max(items.length - 1, 1);
     var barH = function () { return nav.getBoundingClientRect().height; };
 
@@ -229,8 +238,8 @@ toc: false
     // les titres arrivent sous l'en-tête, la frise et la période épinglée
     heads.forEach(function (h) {
       h.style.scrollMarginTop = isPeriod(h)
-        ? "calc(var(--sticky-h, 119px) + 65px)"
-        : "calc(var(--sticky-h, 119px) + 65px + " + PERIOD_H + "px)";
+        ? "calc(var(--sticky-h, 119px) + 77px)"
+        : "calc(var(--sticky-h, 119px) + 77px + " + PERIOD_H + "px)";
     });
 
     var dots = items.map(function (it, i) {
@@ -243,6 +252,7 @@ toc: false
       var n = document.createElement("span"); n.className = "th-name"; n.textContent = it.name;
       b.appendChild(y); b.appendChild(n);
       b.addEventListener("click", function () {
+        if (pres) { pres.show(slideOf(it)); return; }    // présentation : diapositive de ce titre
         if (it.top) window.scrollTo({ top: 0, behavior: "smooth" });   // retour au début de la frise
         else it.h.scrollIntoView({ behavior: "smooth" });
       });
@@ -255,7 +265,63 @@ toc: false
       return b;
     });
 
+    // mode présentation : la frise est déplacée au-dessus du pied de page et suit la diapositive en cours
+    var pres = null, home = null;
+    var slideOf = function (it) {                       // diapositive du titre de période (ou du titre lui-même)
+      var a = it.p || it.h;
+      return pres.slides.findIndex(function (s) { return s.contains(a); });
+    };
+    document.addEventListener("pres:open", function (e) {
+      pres = { slides: e.detail.slides, show: e.detail.show };
+      home = document.createComment("th-timeline");
+      nav.parentNode.insertBefore(home, nav);
+      e.detail.overlay.classList.add("th-pres");
+      e.detail.overlay.appendChild(nav);
+      clamp();
+    });
+    document.addEventListener("pres:show", function (e) {
+      if (!pres) return;
+      pres.slides = e.detail.slides;
+      pres.show = e.detail.show;
+      var i = e.detail.index, idx = items.map(slideOf), k = 0;
+      for (var j = 1; j < items.length; j++) if (idx[j] >= 0 && idx[j] <= i) k = j;
+      var pos = k;
+      if (k < items.length - 1 && idx[k + 1] > idx[k]) {
+        var start = Math.max(idx[k], 0);
+        pos = k + Math.min(1, Math.max(0, (i - start) / (idx[k + 1] - start)));
+      }
+      progress.style.width = (pos / last * 100) + "%";
+      dots.forEach(function (d, j) {
+        d.classList.toggle("passed", j <= k);
+        d.classList.toggle("active", j === k);
+      });
+    });
+    document.addEventListener("pres:close", function () {
+      if (!pres) return;
+      pres = null;
+      home.parentNode.replaceChild(nav, home);
+      clamp();
+      update();
+    });
+
+    // année et nom centrés sur leur pastille, mais jamais hors de la frise : calés contre le bord
+    // gauche ou droit quand ils dépassent (toutes les pastilles)
+    function clamp() {
+      var W = track.clientWidth;
+      dots.forEach(function (b) {
+        var c = b.offsetLeft + b.offsetWidth / 2;        // centre de la pastille dans la frise
+        b.querySelectorAll(".th-year, .th-name").forEach(function (t) {
+          var w = Math.ceil(t.getBoundingClientRect().width);   // largeur réelle (fractions de pixel)
+          var x = Math.max(0, Math.min(W - w, c - w / 2));
+          t.style.left = (x - b.offsetLeft) + "px";
+          t.style.right = "auto";
+          t.style.transform = "none";
+        });
+      });
+    }
+
     function update() {
+      if (pres) return;
       var y = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--sticky-h"), 10) || 0) + barH() + PERIOD_H + 1;
       var k = 0;                 // avant la 1re catégorie : « Premiers symboles »
       for (var i = 1; i < items.length; i++) {
@@ -281,7 +347,9 @@ toc: false
       dots.forEach(function (d) { d.classList.remove("hovered"); });
     });
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", function () { clamp(); update(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(clamp);
+    clamp();
     update();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
