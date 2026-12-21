@@ -56,7 +56,7 @@ Mettre en page dans InDesign, avec les polices de la typothèque :
 ✅ Utiliser un guide de référence pour trouver des règles spécifiques (C3)  
 ✅ Appliquer les règles de macrotypographie (C3)  
 ✅ Utiliser les raccourcis clavier concernant la typographie dans InDesign (C3)  
-✅ Utiliser InDesign pour hiérarchiser (C3)   
+✅ Utiliser InDesign pour hiérarchiser du texte : grille, blocs texte, styles de paragraphe et de caractère (C3)   
 
 ## Évaluation
 
