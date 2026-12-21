@@ -5,6 +5,10 @@ toc: false
 
 # Lettering remake
 
+## Intro
+
+▶️ [Dessin vectoriel](../../../vector-drawing/) 
+
 ## Brief
 
 Recomposer un lettrage dans un logiciel de dessin vectoriel  
@@ -60,8 +64,7 @@ Recomposer un lettrage dans un logiciel de dessin vectoriel
 
 🌐 [Tutoriels de Glyphs](https://glyphsapp.com/learn)  
 🌐 [Manuel d’utilisation de Glyphs](https://handbook.glyphsapp.com)  
-
-📎 [Dessin vectoriel](../../../vector-drawing/)  
+ 
 📎 [Dessin vectoriel debug](../../../vector-debug/)  
 
 ## Objectifs
