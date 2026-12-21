@@ -19,13 +19,13 @@ Parler et agir avec respect envers tous.tes.
 Laisser chacun s’exprimer sans interruption.
 
 ## Silence
-Maintenir le silence pendant les sessions d’écoute et de travail. Musique autorisée avec des écouteurs.
+Maintenir le silence pendant les sessions d’écoute et de travail. Il est autorisé d’écouter de la musique avec des écouteurs.
 
 ## Smartphone
 Ranger son téléphone hors de vue pendant la durée du cours.
 
 ## Intelligence artificielle
-Ne pas utiliser l’IA, sauf si autorisé explicitement dans le brief.
+Ne pas utiliser l’IA, sauf si le brief l’autorise explicitement.
 
 ## Participation
 S’impliquer et contribuer au cours.
@@ -37,46 +37,46 @@ Arriver à l’heure et être prêt à travailler.
 Respecter les échéances fixées pour chaque travail.
 
 ## Sauvegarde
-En cas de problème technique ou de perte de fichiers, il est attendu que vous puissiez fournir tout de même des sauvegardes récentes (disque dur externe, cloud, etc.).
+Sauvegarder régulièrement ses fichiers (disque dur externe, cloud, etc.) et être en mesure de fournir une sauvegarde récente en cas de problème technique ou de perte.
 
 ## Devoir
-Tout travail non finalisé dans le délai imparti doit être achevé hors classe et remis au début de la séance suivante.
+Achever hors classe tout travail non finalisé dans le délai imparti et le remettre au début de la séance suivante.
 
 ## Soin
-Rendre des travaux proprement exécutés et correspondants aux normes de rendus.
+Rendre des travaux proprement exécutés et conformes aux normes de rendu.
 
 ## Occupation
-La seule occupation autorisée est de travailler sur le sujet du cours. Interdit de travailler sur autre chose pendant le cours : fermer les applications, onglets web et autres fichiers qui n’ont pas de rapport avec le cours.
+Travailler uniquement sur le sujet du cours. Il est interdit de travailler sur autre chose. Fermer les applications, onglets web et autres fichiers qui n’ont pas de rapport avec le cours.
 
 ## Responsabilité
 Assumer ses actions et leurs conséquences.
 
 ## Question
-En cas de doute, demander de l’aide plutôt que de rester bloqué. Poser les questions directement à l’enseignant plutôt qu’aux collègues.
+Demander de l’aide en cas de doute, plutôt que de rester bloqué. Poser les questions directement à l’enseignant plutôt qu’aux collègues.
 
 ## Proactivité
-Il revient à l’élève de se manifester auprès de l’enseignant pour demander un rattrapage ou solliciter un prolongement de délai. L’enseignant n’est pas tenu de rappeler ces règles ni de signaler un oubli.
+Se manifester auprès de l’enseignant pour demander un rattrapage ou solliciter un prolongement de délai. L’enseignant n’est pas tenu de rappeler ces règles ni de signaler un oubli.
 
 ## Absence
-En cas d’absence, avertir le plus tôt possible par e-mail avec une justification.
+Avertir l’enseignant par e-mail le plus tôt possible, avec une justification, en cas d’absence.
 
 ## Absence prévue
-En cas d’absence prévue à un examen / un rendu, prévenir l’enseignant par écrit avec une justification pour définir les modalités spécifiques de rendu avant le jour J (prévenir uniquement le secrétariat ne suffit pas).
+Prévenir l’enseignant par écrit, avec une justification, en cas d’absence prévue à un examen ou à un rendu, et définir avec lui les modalités spécifiques de rendu avant le jour J. Il ne suffit pas de prévenir le secrétariat.
 
 ## Absence imprévue
-En cas d’absence imprévue à un examen / un rendu, prévenir l’enseignant avec une justification dès que vous êtes en capacité de le faire pour définir les modalités spécifiques de rendu (le jour même ou dès la fin du certificat médical, au plus tard dès le début du cours suivant).
+Prévenir l’enseignant dès que possible, avec une justification, en cas d’absence imprévue à un examen ou à un rendu, et définir avec lui les modalités spécifiques de rendu (le jour même ou dès la fin du certificat médical, au plus tard au début du cours suivant).
 
 ## Évaluation
-Dans le cas où une personne n’est pas appelée pour présenter son travail lors d’une évaluation, il est de sa responsabilité de se manifester au moment même du cours (ou au plus tard au début du cours suivant). Dans le cas contraire, l’évaluation est considérée comme non rendue.
+Se manifester pendant le cours (ou au plus tard au début du cours suivant) si l’on n’a pas été appelé pour présenter son travail lors d’une évaluation. Dans le cas contraire, l’évaluation est considérée comme non rendue.
 
 ## Retard
-Un travail est considéré comme en retard s’il n’est pas prêt à la date (et heure) mentionnée dans le brief. Il s’ensuit que la note est péjorée en conséquence.
+Rendre son travail à la date et à l’heure mentionnées dans le brief. Un travail qui n’est pas prêt à ce moment est considéré comme en retard et sa note est péjorée en conséquence. Il peut être rendu au plus tard lors du cours de la semaine suivante.
 
 ## Rendu partiel
-Il est primordial de rendre le travail au moment du rendu, même s’il n’est pas terminé. Un travail partiel est évalué alors qu’un non rendu est sanctionné par un 1.
+Rendre son travail au moment du rendu, même s’il n’est pas terminé. Un travail partiel est évalué, alors qu’un travail non rendu est sanctionné par un 1.
 
 ## Non rendu
-Un travail est considéré comme non rendu s’il n’est pas rendu à la date mentionnée sur le brief et se retrouve sanctionné par un 1.
+Ne pas laisser un travail non rendu. Passé le cours de la semaine suivant la date mentionnée dans le brief, un travail en retard est considéré comme non rendu et sanctionné par un 1.
 
 <!-- |![](links/Eval28.gif) |
 |:---:|
