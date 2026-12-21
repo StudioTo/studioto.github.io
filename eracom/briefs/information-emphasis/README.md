@@ -15,7 +15,7 @@ Mettre en page dans InDesign :
 
 1. Une consigne
 
-    contenu :       consigne attribué par mail
+    contenu :       consigne attribuée par mail
     format :        A4 vertical, 1 page simple
     marges :        libre
     grille :        libre
