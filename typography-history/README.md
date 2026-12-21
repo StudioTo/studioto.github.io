@@ -237,7 +237,7 @@ Un pictographe est un dessin ou une image qui représente un objet, un être ou 
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_002.jpg)|
 |:------------------------------------------:|
-| Grotte d’El Castille, Espagne              |
+| Grotte d’El Castillo, Espagne              |
 
 ## −22’000 : Pictogrammes
 Un pictogramme est un symbole graphique qui transmet une signification par sa ressemblance visuelle avec un objet physique (sens figuré, maison = famille).
@@ -295,15 +295,15 @@ Les alphabets sémitiques sont des systèmes d’écriture qui utilisent princip
 |:-----------------------------------------------------------------------------------------:|
 | Un des plus anciens exemples d’écriture alphabétique phonétique découverts à ce jour         |
 
-## −1600 : Canaanite
+## −1600 : Cananéen
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_012.jpg)                                               |
 |:-----------------------------------------------------------------------------------------:|
-| Frise avec inscription punique (canaanite)       |
+| Inscription punique (écriture plus tardive, issue du phénicien)       |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_013.jpg)                                               |
 |:-----------------------------------------------------------------------------------------:|
-| Alphabet canaanite         |
+| Alphabet cananéen         |
 
 ## −1200 : Phénicien
 
@@ -315,14 +315,14 @@ Les alphabets sémitiques sont des systèmes d’écriture qui utilisent princip
 |:-----------------------------------------------------------------------------------------:|
 | Alphabet phénicien         |
 
-## −1100 : Alphabet occidental moderne
+## −800 : Alphabet occidental moderne
 L’alphabet grec introduit un système complet : chaque symbole représente un son, y compris les voyelles, ce qui permet une transcription plus précise de la langue parlée.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_016.jpg)|
 |:------------------------------------------:|
 | « Alphabet » vient des deux premières lettres grecques, « alpha » (a) et « bêta » (b)             |
 
-## −1100 : Antiquité Grecque
+## −800 : Antiquité Grecque
 Les Grecs libèrent l’écriture des contraintes de la représentation. 
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_028.jpg)|
@@ -401,17 +401,6 @@ Les formes des lettres évoluent : on passe de lettres ciselées dans la pierr
 |:------------------------------------------:|:------------------------------------------:|
 | Charlemagne qui réforme l’écriture et la grammaire                                        | Ductus de la minuscule carolingienne                                         |
 
-## 1202 : Chiffres latins
-  Les chiffres latins proviennent des chiffres indiens (Brahmi), qui ont transité par la civilisation arabe avant d’être adoptés en Europe et d’évoluer en leur forme actuelle.
-
-|![](https://studioto.github.io/media/typography-history/overview-writing-history_080.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_082.jpg)|
-|:------------------------------------------:|:------------------------------------------:|
-| Chiffres romains en usage jusqu’alors                                        | Livre du Calcul, Leonardo Fibonacci                                        |
-
-|![](https://studioto.github.io/media/typography-history/overview-writing-history_081.jpg)|
-|:------------------------------------------:|
-| Généalogie des chiffres latins                                        |
-
 ## 1200 – 1450 : Gothique
 ## Fractures[^cat] {#fractures}
 La minuscule carolingienne devient plus étroite (plus de lettres sur une ligne), les arrondis des lettres commencent à se briser (calligraphie « fracturée »).
@@ -424,17 +413,28 @@ La minuscule carolingienne devient plus étroite (plus de lettres sur une ligne)
 |:------------------------------------------:|
 | Ductus gothique                                        |
 
-## 1350 – 1420 : Écriture de Chancellerie
+## 1202 : Chiffres arabes
+  Les chiffres arabes proviennent des chiffres indiens (Brahmi), qui ont transité par la civilisation arabe avant d’être adoptés en Europe et d’évoluer en leur forme actuelle.
+
+|![](https://studioto.github.io/media/typography-history/overview-writing-history_080.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_082.jpg)|
+|:------------------------------------------:|:------------------------------------------:|
+| Chiffres romains en usage jusqu’alors                                        | Livre du Calcul, Leonardo Fibonacci                                        |
+
+|![](https://studioto.github.io/media/typography-history/overview-writing-history_081.jpg)|
+|:------------------------------------------:|
+| Généalogie des chiffres arabes                                        |
+
+## 1420 : Écriture de Chancellerie
 ## Cursives[^cat] {#cursives}
 L’écriture de chancellerie trouve son origine dans la calligraphie à plume large utilisée par la chancellerie italienne pour les relations commerciales pendant la Renaissance. Cette écriture devait être calligraphiée rapidement, d’où son appellation « cursive » (qui court).
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v4_001.png)|
 |:------------------------------------------:|
-| Écriture de Chancellerie anglaise, Lettre de Henri V, 1418                                         |
+| Écriture de chancellerie anglaise (gothique, différente de la chancellerie italienne), lettre de Henri V, 1418                                         |
   
 ## 1450 : Gutenberg
 ## Caractères mobiles[^tech]
-L’invention de l’imprimerie par Gutenberg marque le début de la Renaissance en révolutionnant la manière dont le savoir est partagé et conservé en Europe.
+L’invention de l’imprimerie à caractères mobiles en Europe par Gutenberg marque le début de la Renaissance en révolutionnant la manière dont le savoir est partagé et conservé en Europe.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_068.jpg)|
 |:------------------------------------------:|
@@ -467,9 +467,9 @@ La Renaissance ravive l’intérêt porté à la littérature classique et met e
 |:------------------------------------------:|
 | Minuscules humanistes : retour aux formes arrondies                                        |
 
-## 1495 : Imprimeurs italiens
+## 1470 : Imprimeurs italiens
 ## Humanes[^cat] {#humanes}
-À Venise, Alde Manuce cherche à reproduire la plus belle graphie possible avec des caractères en métal.
+À Venise, Nicolas Jenson cherche à reproduire la plus belle graphie possible avec des caractères en métal.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_077.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_078.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -490,7 +490,7 @@ Successeur des Vénitiens, Claude Garamond affine le dessin des lettres en privi
 |:------------------------------------------:|
 | Garamond imprimé                                        |
   
-## 1600 – 1660 : Baroque
+## 1692 – 1757 : Baroque
 ## Réales[^cat] {#reales}
 L’esprit des lumières et du roi (réale > rex > roi) : la rationalisation du dessin.
 
@@ -506,7 +506,14 @@ L’esprit des lumières et du roi (réale > rex > roi) : la rationalisation d
 |:------------------------------------------:|
 | Baskerville imprimé                                        |
   
-## 1660 – 1715 : Néo-Classicisme
+## 1760 – 1914 : Révolution Industrielle
+Grâce à des innovations technologiques, on passe d’une économie agraire et artisanale à une économie industrielle (mécanisation de la production, travail dans les usines). 
+
+|![](https://studioto.github.io/media/typography-history/overview-writing-history-v3_005.png)|
+|:------------------------------------------:|
+| Rupture entre le travail de la terre et le travail à l’usine                                        |
+
+## 1804 – 1815 : Néo-Classicisme
 ## Didones[^cat] {#didones}
 Premier empire français : les techniques d’impression deviennent plus précises, le dessin des lettres devient donc encore plus fin.
 
@@ -518,13 +525,6 @@ Premier empire français : les techniques d’impression deviennent plus préc
 |:------------------------------------------:|
 | Didone utilisée pour imprimer le code civil                                        |
   
-## 1760 – 1914 : Révolution Industrielle
-Grâce à des innovations technologiques, on passe d’une économie agraire et artisanale à une économie industrielle (mécanisation de la production, travail dans les usines). 
-
-|![](https://studioto.github.io/media/typography-history/overview-writing-history-v3_005.png)|
-|:------------------------------------------:|
-| Rupture entre le travail de la terre et le travail à l’usine                                        |
-
 ## 1808 : Affiches
 ## Expressives[^cat] {#expressives}
 Pendant les premiers siècles de l’imprimerie, les caractères d’affichage n’existaient généralement pas. L’apparition du format affiche et la généralisation de la signalétique ont favorisé l’apparition de nouvelles formes de lettres (désormais réalisables grâce aux nouvelles techniques d’impression).
@@ -585,7 +585,7 @@ Le terme « grotesque » viendrait de l’italien « grottesco », qui s
 |:------------------------------------------:|
 | Affiche publicitaire pour un saut en parachute dans les jardins de la Rotunda, Dublin                                        |
 
-## 1880 : Automatisation
+## 1886 : Automatisation
 ## Composition à chaud[^tech]
 L’inventeur américain Ottmar Mergenthaler, parfois appelé « le second Gutenberg », se lasse des efforts nécessaires à la composition manuelle et cherche à mettre au point une méthode de composition mécanique. Il invente la machine Linotype qui permet de fondre des alliages métalliques pour créer des lignes de type en un seul bloc, permettant une impression rapide et efficace en utilisant un système de composition automatisé.
 
@@ -632,9 +632,6 @@ Construction modulaire avec des formes primaires (carré, rond, triangle)
 |:------------------------------------------:|
 | Futura                                        |
 
-## 1945 – 1960 : Post-Modernisme
-Le postmodernisme est un mouvement artistique caractérisé par un scepticisme envers les grands récits et idéologies et une tendance à célébrer l’ironie, la pluralité et la déconstruction des normes établies.
-
 ## 1950 : Développements d’après-guerre
 ## Composition à froid (photo-composition)[^tech]
 La photo-composition repose sur la photographie de caractères et leur projection sur un support photo-sensible. Les variantes ultérieures des machines à photocomposer comportent des écrans à tube cathodique pour afficher les caractères déjà numérisés.
@@ -647,7 +644,7 @@ La photo-composition repose sur la photographie de caractères et leur projectio
 |:------------------------------------------:|
 | Les caractères sont stockés sur des disques pour pouvoir être exposés sur des supports photographiques                                        |
 
-## 1960 : Style International
+## 1957 : Style International
 ## Néo-Grotesques[^cat] {#neo-grotesques}
 Le style international incarne la volonté de représenter l’information de manière objective et systématique (grilles, couleurs unies, neutralité). Chaque élément du design doit avoir une fonction précise et servir le message. Le dessin des grotesques évolue : uniformisation de la graisse, simplification des formes.
 
@@ -677,9 +674,9 @@ Le style international incarne la volonté de représenter l’information de ma
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_143.jpg)|
 |:------------------------------------------:|
-| Massimo Vignelli a conçu la signalisation emblématique du métro de New York                                        |
+| Massimo Vignelli et Bob Noorda (Unimark) ont conçu la signalisation emblématique du métro de New York                                        |
 
-## 1968 — Aujourd’hui : Typographie digitale
+## 1965 — Aujourd’hui : Typographie digitale
 
 ## 1965 : Numérique
 ## Caractères assemblés numériquement (typographie digitale)[^tech]
@@ -687,7 +684,7 @@ Le Digiset étant une opération entièrement digitale, elle a permis aux dessin
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_166.jpg)|
 |:------------------------------------------:|
-| Rudolf Hell invente la première machine à composer (Digiset) qui fonctionne en répartissant les points sombres d’une forme sur une grille préexistante                                    |
+| Rudolf Hell invente la première machine à composer numérique (Digiset) qui fonctionne en répartissant les points sombres d’une forme sur une grille préexistante                                    |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_167.jpg)|
 |:------------------------------------------:|
@@ -709,6 +706,9 @@ La technologie de reconnaissance optique des caractères permet d’identifier l
 |:------------------------------------------:|:------------------------------------------:|
 | Reconnaissance de la lettre par décomposition en modules simples                                        | Traduction de la forme dans une grille matricielle                                       |
 
+## 1970 : Post-Modernisme
+Le postmodernisme est un mouvement artistique caractérisé par un scepticisme envers les grands récits et idéologies et une tendance à célébrer l’ironie, la pluralité et la déconstruction des normes établies.
+
 ## 1970 : Grille de pixels
 ## Bitmap[^tech]
 Le système matriciel utilise une combinaison de pixels pour créer des caractères individuels. Bien que des fichiers distincts pour chaque taille et résolution soient nécessaires (coûteux en mémoire à l’époque), les bitmaps ont grandement facilité l’utilisation et le transfert des fontes.
@@ -721,13 +721,22 @@ Le système matriciel utilise une combinaison de pixels pour créer des caractè
 |:------------------------------------------:|
 | Sélection de fontes bitmap                                        |
 
-## 1980 : Vecteurs
+## 1978 : Character-sets étendus
+## Non-Latines[^cat] {#non-latines}
+## Dingbats & Pi Fonts (symboles à la place des lettres)[^tech]
+Historiquement en typographie, un *dingbat* est un ornement (souvent utilisé pour délimiter des espaces ou créer des contours). Aux débuts de la typographie digitale, la technologie de l’époque ne permettait pas de stocker des symboles en plus des lettres dans un même fichier fonte. Par conséquent, les fontes *Dingbats* (symboles) ou les fontes *Pi* (symboles mathématiques) étaient des fichiers fontes entièrement dédiés aux symboles. Les symboles étaient stockés dans les emplacements normalement dédiés aux lettres.
+
+|![](https://studioto.github.io/media/typography-history/overview-writing-history_159.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_157.jpg)|
+|:------------------------------------------:|:------------------------------------------:|
+| Poème composé avec des dingbats (contours, sections), Hill’s Manual                                        | Zapf Dingbats de Hermann Zapf                                        |
+
+## 1984 : Vecteurs
 ## PostScript[^tech]
 La grille de pixels est finalement remplacée par des tracés vectoriels, qui permettent aux concepteurs de mettre à l’échelle n’importe quel symbole sans perte de qualité.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_170.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_171.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
-| Conception assistée par ordinateur (CAD)                                        | Courbes de Bézier (vecteurs), d’abord utilisées pour l’aérodynamisme des voitures                                        |
+| Conception assistée par ordinateur (CAD)                                        | Courbes de Bézier (vecteurs), d’abord utilisées pour dessiner les carrosseries de voitures                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_172.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_172_image_0002.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -740,15 +749,6 @@ La grille de pixels est finalement remplacée par des tracés vectoriels, qui pe
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_174.jpg)|
 |:------------------------------------------:|
 | PostScript (PS) : deux fichiers (un pour l’écran et un pour l’impression). TrueType (TT) : un seul fichier qui fait à la fois office de fichier d’écran et d’impression.                                        |
-
-## 1978 : Character-sets étendus
-## Non-Latines[^cat] {#non-latines}
-## Dingbats & Pi Fonts (symboles à la place des lettres)[^tech]
-Historiquement en typographie, un *dingbat* est un ornement (souvent utilisé pour délimiter des espaces ou créer des contours). Aux débuts de la typographie digitale, la technologie de l’époque ne permettait pas de stocker des symboles en plus des lettres dans un même fichier fonte. Par conséquent, les fontes *Dingbats* (symboles) ou les fontes *Pi* (symboles mathématiques) étaient des fichiers fontes entièrement dédiés aux symboles. Les symboles étaient stockés dans les emplacements normalement dédiés aux lettres.
-
-|![](https://studioto.github.io/media/typography-history/overview-writing-history_159.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_157.jpg)|
-|:------------------------------------------:|:------------------------------------------:|
-| Poème composé avec des dingbats (contours, sections), Hill’s Manual                                        | Zapf Dingbats de Hermann Zapf                                        |
 
 ## 1988 : Super familles
 ## Hybrides[^cat] {#hybrides}
