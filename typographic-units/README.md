@@ -9,10 +9,10 @@ toc: true
 
 1. [Le champ de la typographie](#le-champ-de-la-typographie)
 2. [Les unités typographiques](#les-unités-typographiques)
-3. [1. Le caractère](#le-caractere)
-4. [2. Le mot](#le-mot)
-5. [3. La ligne](#la-ligne)
-6. [4. La colonne](#la-colonne)
+3. [Unité 1 : le caractère](#le-caractere)
+4. [Unité 2 : le mot](#le-mot)
+5. [Unité 3 : la ligne](#la-ligne)
+6. [Unité 4 : la colonne](#la-colonne)
 7. [Sources](#sources)
 
 <!-- /toc -->
@@ -29,25 +29,25 @@ toc: true
 |:---:|
 | Le message prend sa forme écrite grâce aux différentes unités de base de la typographie qui se combine pour former un ensemble cohérent |
 
-## 1. Le caractère {#le-caractere}  
+## Unité 1 : le caractère {#le-caractere}  
 
 |![](https://studioto.github.io/media/typographic-units/1-language_v272.gif)|
 |:---:|
 | Les signes sont les particules élémentaires du langage écrit |
 
-## 2. Le mot {#le-mot}  
+## Unité 2 : le mot {#le-mot}  
 
 |![](https://studioto.github.io/media/typographic-units/1-language_v279.gif)|
 |:---:|
 | Le mot est une combinaison de signes (lettres) |
 
-## 3. La ligne {#la-ligne}  
+## Unité 3 : la ligne {#la-ligne}  
 
 |![](https://studioto.github.io/media/typographic-units/1-language_v285.gif)|
 |:---:|
 | La ligne est constituée d’une séquence de mots séparés par des espaces |
 
-## 4. La colonne {#la-colonne}  
+## Unité 4 : la colonne {#la-colonne}  
 
 |![](https://studioto.github.io/media/typographic-units/1-language-typo-unit-column.gif)|
 |:---:|
