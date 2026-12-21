@@ -7,7 +7,7 @@ toc: false
 
 ## Intro
 
-⏺️ [Animation](../../../moving-shapes)  
+📌 [Animation](../../../moving-shapes)  
 
 ## Brief
 

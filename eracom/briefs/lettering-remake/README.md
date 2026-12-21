@@ -7,7 +7,7 @@ toc: false
 
 ## Intro
 
-⏺️ [Dessin vectoriel](../../../vector-drawing/) 
+📌 [Dessin vectoriel](../../../vector-drawing/) 
 
 ## Brief
 

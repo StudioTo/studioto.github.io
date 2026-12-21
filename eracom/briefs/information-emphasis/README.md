@@ -7,7 +7,7 @@ toc: false
 
 ## Intro
 
-⏺️ [Hiérarchisation](../../../column-composition/) 
+📌 [Hiérarchisation](../../../column-composition/) 
 
 ## Brief
 
