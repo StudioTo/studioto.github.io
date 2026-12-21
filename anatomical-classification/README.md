@@ -80,7 +80,7 @@ Vocabulaire sémiotique :
 
 |![](https://studioto.github.io/media/anatomical-classification/pair_fonts.gif) |
 |:---:|
-| Combiner des fontes avec la classification formelle[^3]           |
+| Combiner des fontes avec la classification formelle[^1]           |
 
 En se basant sur la classification formelle de Indra Kupferschmid, on peut faire les remarques suivantes concernant les combinaisons :
 
@@ -114,3 +114,5 @@ Ce système est un point de départ, il n’y a pas de règles absolues en mati�
 
 - [Kupferschmid, Indra, *Buchstaben kommen selten allein : Typografie-Handbuch*. Sulgen : Niggli, 2004](/bibliography/#kupferschmid-2004)
 - [Noordzij, Gerrit, *The Stroke : Theory of Writing*. London : Hyphen Press, 2005](/bibliography/#noordzij-2005)
+
+[^1]: [Kupferschmid, Indra, *Buchstaben kommen selten allein : Typografie-Handbuch*. Sulgen : Niggli, 2004](/bibliography/#kupferschmid-2004)

@@ -18,13 +18,9 @@ toc: true
 
 <!-- /toc -->
 
-  Dessin vectoriel
-
 |![](https://studioto.github.io/media/vector-drawing/typo_vectors_drawing_1.jpg) |
 |:---:|
 | Frutiger[^1]           |
-
-Dessin vectoriel
 
 ## Checklist
 
@@ -191,3 +187,4 @@ Dessin vectoriel
 
 #### Autohinting
 
+[^1]: [Frutiger, Adrian, *Type Sign Symbol*. Zurich : ABC Verlag, 1980](/bibliography/#frutiger-1980)
