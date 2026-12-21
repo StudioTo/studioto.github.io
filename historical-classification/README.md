@@ -23,9 +23,9 @@ toc: true
 
 ## Tableau
 
-|![](https://studioto.github.io/media/historical-classification/1-historique0.jpg) |
+<!-- |![](https://studioto.github.io/media/historical-classification/1-historique0.jpg) |
 |:---:|
-| Classification historique | 
+| Classification historique |  -->
 
 |![](https://studioto.github.io/media/historical-classification/1-historique.gif) |
 |:---:|

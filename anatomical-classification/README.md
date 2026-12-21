@@ -16,9 +16,9 @@ toc: true
 
 ## Tableau {#tableau}
 
-|![](https://studioto.github.io/media/anatomical-classification/era_typ_class_01.jpg) |
+<!-- |![](https://studioto.github.io/media/anatomical-classification/era_typ_class_01.jpg) |
 |:---:|
-| Classification anatomique | 
+| Classification anatomique |  -->
 
 |![](https://studioto.github.io/media/anatomical-classification/1-2-formes3.jpg) |
 |:---:|
