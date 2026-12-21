@@ -7,19 +7,19 @@ toc: true
 
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
-1. [1. Document](#1-document)
-2. [3. Import](#3-import)
-3. [2. Gabarit](#2-gabarit)
-4. [4. Texte](#4-texte)
-5. [5. Image](#5-image)
-6. [6. Nuance](#6-nuance)
-7. [7. Vérification](#7-vérification)
-8. [8. Export](#8-export)
+1. [Document](#document)
+2. [Import](#import)
+3. [Gabarit](#gabarit)
+4. [Texte](#texte)
+5. [Image](#image)
+6. [Nuance](#nuance)
+7. [Vérification](#vérification)
+8. [Export](#export)
 9. [Sources](#sources)
 
 <!-- /toc -->
 
-## 1. Document
+## Document
 
 
 - Espace de travail typo + liens + etc.
@@ -31,7 +31,7 @@ toc: true
 - Langue
 - Calques
 
-## 3. Import
+## Import
 
 
 - copier-coller texte, coller dans le style
@@ -39,7 +39,7 @@ toc: true
 - fichier > importer avec option
 - glisser
 
-## 2. Gabarit
+## Gabarit
 
 - Fenêtre page
 - gabarit vs page
@@ -57,7 +57,7 @@ toc: true
 |:---:|:---:|
 | Nouveau document | <kbd class="keyboard-key nowrap">⌘ Command</kbd> + <kbd class="keyboard-key nowrap">Option</kbd> + <kbd class="keyboard-key nowrap">⇧ Shift</kbd> |
 
-## 4. Texte
+## Texte
 
 - outil texte
 - option de bloc texte
@@ -67,16 +67,16 @@ toc: true
 - rechercher-remplacer (micro)
 
 
-## 5. Image
+## Image
 
 
-## 6. Nuance
+## Nuance
 
 
-## 7. Vérification
+## Vérification
 
 
-## 8. Export
+## Export
 
 
 ```
