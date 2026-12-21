@@ -246,7 +246,7 @@ Un pictogramme est un symbole graphique qui transmet une signification par sa re
 |:----------------------------------------------------------------------------:|
 | Parc National Chiribiquete, Colombie                           |
 
-## −15’000 Idéogrammes
+## −15’000 : Idéogrammes
 Un idéogramme ou idéographie est un symbole qui représente une idée ou un concept indépendamment de toute langue particulière (sens figuré sans lien avec le dessin, homme + animaux = chasse).
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_005.jpg)                                  |
@@ -255,7 +255,7 @@ Un idéogramme ou idéographie est un symbole qui représente une idée ou un co
 
 ## −3300 : Systèmes d’écriture logographique
 Un système d’écriture implique d’identifier un ensemble de symboles qui représentent des sons, des mots ou des idées de manière standardisée et structurée dans le but de transmettre une information.  
-Le système d’écriture logographique utilise une combinaison de d’idéogrammes (concepts) et de phonogrammes (sons).
+Le système d’écriture logographique utilise une combinaison d’idéogrammes (concepts) et de phonogrammes (sons).
 
 ## −3300 : Cunéiformes
 L’écriture cunéiforme (Mésopotamie) utilise des symboles de plus en plus géométriques et abstraits.
@@ -315,7 +315,7 @@ Les alphabets sémitiques sont des systèmes d’écriture qui utilisent princip
 |:-----------------------------------------------------------------------------------------:|
 | Alphabet phénicien         |
 
-## −1100 : Alpabet occidental moderne
+## −1100 : Alphabet occidental moderne
 L’alphabet grec introduit un système complet : chaque symbole représente un son, y compris les voyelles, ce qui permet une transcription plus précise de la langue parlée.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_016.jpg)|
@@ -333,7 +333,7 @@ Les Grecs libèrent l’écriture des contraintes de la représentation.
 |:------------------------------------------:|
 | Écriture boustrophédon : « comme le bœuf tourne en labourant le champ »                                      |
 
-## −800 : Etrusques
+## −800 : Étrusques
 Les Étrusques ont joué un rôle essentiel dans le développement de Rome, tout en conservant des éléments de l’art et de l’architecture grecs.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v3_001.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history-v3_002.png)|
@@ -344,7 +344,7 @@ Les Étrusques ont joué un rôle essentiel dans le développement de Rome, tout
 ## Gravure sur pierre[^tech]
 Les inscriptions romaines sont gravées (ductus = mode d’emploi) au ciseau sur la pierre.
 ## Incises[^cat] {#incises}
-À mesure que l’Empire Romain est devenu la puissance dominante, il a synthétisé les influences étrusques pour créer une culture unique. La capitale monumentale romaine incarne ainsi l’autorié de l’empire et témoigne du développement architectural et urbain de Rome.
+À mesure que l’Empire Romain est devenu la puissance dominante, il a synthétisé les influences étrusques pour créer une culture unique. La capitale monumentale romaine incarne ainsi l’autorité de l’empire et témoigne du développement architectural et urbain de Rome.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_017.jpg)|
 |:------------------------------------------:|
@@ -366,7 +366,7 @@ Les inscriptions romaines sont gravées (ductus = mode d’emploi) au ciseau sur
 ## Calligraphie à la plume[^tech]
 Les formes des lettres évoluent : on passe de lettres ciselées dans la pierre à des lettres tracées à la plume de roseau (calame).
 ## Onciales[^cat] {#onciales}
-  Le script oncial était officiellement utilisé dans l’empire pour la copie de textes littéraires, religieux et bibliques sur sur parchemin.
+  Le script oncial était officiellement utilisé dans l’empire pour la copie de textes littéraires, religieux et bibliques sur parchemin.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_039.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_043.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -395,7 +395,7 @@ Les formes des lettres évoluent : on passe de lettres ciselées dans la pierr
   
 ## 780 : Charlemagne
 ## Minuscule carolingienne
-  Standardisation de l’écriture visant améliorer la communication à travers l’Empire franc (lettres bien formées + espaces entre les mots = grande lisibilité).
+  Standardisation de l’écriture visant à améliorer la communication à travers l’Empire franc (lettres bien formées + espaces entre les mots = grande lisibilité).
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_052.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_053.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -406,7 +406,7 @@ Les formes des lettres évoluent : on passe de lettres ciselées dans la pierr
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_080.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_082.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
-| Chiffres romains en usage jusqu’à lors                                        | Livre du Calcul, Leonardo Fibonacci                                        |
+| Chiffres romains en usage jusqu’alors                                        | Livre du Calcul, Leonardo Fibonacci                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_081.jpg)|
 |:------------------------------------------:|
@@ -426,7 +426,7 @@ La minuscule carolingienne devient plus étroite (plus de lettres sur une ligne)
 
 ## 1350 – 1420 : Écriture de Chancellerie
 ## Cursives[^cat] {#cursives}
-L’écriture de chancellerie trouve son origine dans la calligraphie à plume large utilisée par la chancellerie italienne pour les relations commerciales pendant la Renaissance. Cette écriture devait être calligraphiée rapidement, d’où son appelation « cursive » (qui court).
+L’écriture de chancellerie trouve son origine dans la calligraphie à plume large utilisée par la chancellerie italienne pour les relations commerciales pendant la Renaissance. Cette écriture devait être calligraphiée rapidement, d’où son appellation « cursive » (qui court).
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v4_001.png)|
 |:------------------------------------------:|
@@ -469,7 +469,7 @@ La Renaissance ravive l’intérêt porté à la littérature classique et met e
 
 ## 1495 : Imprimeurs italiens
 ## Humanes[^cat] {#humanes}
-À Venise, Aldo Manuce cherche à reproduire la plus belle graphie possible avec des caractères en métal.
+À Venise, Alde Manuce cherche à reproduire la plus belle graphie possible avec des caractères en métal.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_077.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_078.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -500,7 +500,7 @@ L’esprit des lumières et du roi (réale > rex > roi) : la rationalisation d
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_090.jpg)|
 |:------------------------------------------:|
-| Le Romain du Roi est un alphabet conçu sur une grilles avant d’être gravé                                        |
+| Le Romain du Roi est un alphabet conçu sur une grille avant d’être gravé                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_091.jpg)|
 |:------------------------------------------:|
@@ -508,7 +508,7 @@ L’esprit des lumières et du roi (réale > rex > roi) : la rationalisation d
   
 ## 1660 – 1715 : Néo-Classicisme
 ## Didones[^cat] {#didones}
-Premier empire français : les techniques d’impression deviennet plus précises, le dessin des lettres devient donc encore plus fin.
+Premier empire français : les techniques d’impression deviennent plus précises, le dessin des lettres devient donc encore plus fin.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_093.jpg)|
 |:------------------------------------------:|
@@ -545,9 +545,9 @@ Pendant les premiers siècles de l’imprimerie, les caractères d’affichage n
 |:------------------------------------------:|
 | Rounded                                        |
 
-## 1820 : Les titres de journeaux
+## 1820 : Les titres de journaux
 ## Mécanes[^cat] {#mecanes}
-Les slabs-sérifs (mécanes) deviennent populaires suite à la campagne d’égypte de Napoléon. De plus, les empattement rectangulaires réagissent bien à la technique d’impression de l’époque.
+Les slab-sérifs (mécanes) deviennent populaires suite à la campagne d’Égypte de Napoléon. De plus, les empattements rectangulaires réagissent bien à la technique d’impression de l’époque.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v3_003.png)|
 |:------------------------------------------:|
@@ -575,7 +575,7 @@ Le terme « grotesque » viendrait de l’italien « grottesco », qui s
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_124.jpg)|
 |:------------------------------------------:|
-| Premier caractère caractères sans-sérif, fonderie Caslon de Salisbury Square à Londres                                        |
+| Premier caractère sans-sérif, fonderie Caslon de Salisbury Square à Londres                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_125.jpg)|
 |:------------------------------------------:|
@@ -626,7 +626,7 @@ Construction modulaire avec des formes primaires (carré, rond, triangle)
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_129.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_130.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
-| Projet d’habitation Neue Frankfurt                                        | Première esquisses de la Futura pour la signalétique                                        |
+| Projet d’habitation Neue Frankfurt                                        | Premières esquisses de la Futura pour la signalétique                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_131.jpg)|
 |:------------------------------------------:|
@@ -637,7 +637,7 @@ Le postmodernisme est un mouvement artistique caractérisé par un scepticisme e
 
 ## 1950 : Développements d’après-guerre
 ## Composition à froid (photo-composition)[^tech]
-La photo-composition repose sur la photographie de caractères et leur projection sur un support photo-sensible. Les variantes ultérieures des machines à photocomposer comporte des écrans à tube cathodique pour afficher les caractères déjà numérisés.
+La photo-composition repose sur la photographie de caractères et leur projection sur un support photo-sensible. Les variantes ultérieures des machines à photocomposer comportent des écrans à tube cathodique pour afficher les caractères déjà numérisés.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_151.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_152.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -649,7 +649,7 @@ La photo-composition repose sur la photographie de caractères et leur projectio
 
 ## 1960 : Style International
 ## Néo-Grotesques[^cat] {#neo-grotesques}
-Le style international incarne la volonté de représenter l’information de manière objective et systématique (grid Systems, couleurs unies, neutralité). Chaque élément du design doit avoir une fonction précise et servir le message. Le dessin des grotesques évolue : uniformisation de la graisse, simplification des formes.
+Le style international incarne la volonté de représenter l’information de manière objective et systématique (grilles, couleurs unies, neutralité). Chaque élément du design doit avoir une fonction précise et servir le message. Le dessin des grotesques évolue : uniformisation de la graisse, simplification des formes.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_145.jpg)|
 |:------------------------------------------:|
@@ -711,7 +711,7 @@ La technologie de reconnaissance optique des caractères permet d’identifier l
 
 ## 1970 : Grille de pixels
 ## Bitmap[^tech]
-Le système matriciel utilise une combinaison de pixels pour créer des caractères individuels. Bien que des fichiers distincts pour chaque taille et résolution soit nécessaires (coûteux en mémoire à l’époque), les bitmaps ont grandement facilité l’utilisation et le transfert des fontes.
+Le système matriciel utilise une combinaison de pixels pour créer des caractères individuels. Bien que des fichiers distincts pour chaque taille et résolution soient nécessaires (coûteux en mémoire à l’époque), les bitmaps ont grandement facilité l’utilisation et le transfert des fontes.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_168.jpg)|
 |:------------------------------------------:|
@@ -722,12 +722,12 @@ Le système matriciel utilise une combinaison de pixels pour créer des caractè
 | Sélection de fontes bitmap                                        |
 
 ## 1980 : Vecteurs
-## Postscript[^tech]
-La grilles de pixels finalement est remplacée par des tracés vectoriels, qui permettent aux concepteurs de mettre à l’échelle n’importe quel symbole sans perte de qualité.
+## PostScript[^tech]
+La grille de pixels est finalement remplacée par des tracés vectoriels, qui permettent aux concepteurs de mettre à l’échelle n’importe quel symbole sans perte de qualité.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_170.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_171.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
-| Conception assistée par ordinateurs (CAD)                                        | Courbes de Bézier (vecteurs), d’abord utilisées pour l’aérodynamisme des voitures                                        |
+| Conception assistée par ordinateur (CAD)                                        | Courbes de Bézier (vecteurs), d’abord utilisées pour l’aérodynamisme des voitures                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_172.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_172_image_0002.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -744,7 +744,7 @@ La grilles de pixels finalement est remplacée par des tracés vectoriels, qui p
 ## 1978 : Character-sets étendus
 ## Non-Latines[^cat] {#non-latines}
 ## Dingbats & Pi Fonts (symboles à la place des lettres)[^tech]
-Historiquement en typographie, un *dingbat* est un ornement (souvent utilisé pour délimiter des espaces ou créer des contours). Au débuts de la typographie digitale, la technologie de l’époque ne permettait pas de stocker des symboles en plus des lettres dans un même fichier fonte. Par conséquent, les fontes *Dingbats* (symboles) ou les fontes *Pi* (symboles mathématiques) étaient des fichiers fontes entièrement dédiés aux symboles. Les symboles étaient stockés dans les emplacements normalement dédiés aux lettres.
+Historiquement en typographie, un *dingbat* est un ornement (souvent utilisé pour délimiter des espaces ou créer des contours). Aux débuts de la typographie digitale, la technologie de l’époque ne permettait pas de stocker des symboles en plus des lettres dans un même fichier fonte. Par conséquent, les fontes *Dingbats* (symboles) ou les fontes *Pi* (symboles mathématiques) étaient des fichiers fontes entièrement dédiés aux symboles. Les symboles étaient stockés dans les emplacements normalement dédiés aux lettres.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_159.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_157.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -753,19 +753,19 @@ Historiquement en typographie, un *dingbat* est un ornement (souvent utilisé po
 ## 1988 : Super familles
 ## Hybrides[^cat] {#hybrides}
 ## Superfamille (variations stylistiques sur le même squelette)[^tech]
-Famille hybrides qui comprennent notamment des fontes avec et sans empatements, de même que des fontes linéaires et contrastées, toutes basées sur le même squelette.
+Familles hybrides qui comprennent notamment des fontes avec et sans empattements, de même que des fontes linéaires et contrastées, toutes basées sur le même squelette.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_161.jpg)|
 |:------------------------------------------:|
 | Rotis, Otl Aicher                                        |
 
 ## 1996 : TrueType + PostScript
-## Opentype[^tech]
+## OpenType[^tech]
 Le format OpenType est un format de police de caractères unifié qui combine les technologies TrueType (Apple) et Type 1 PostScript (Adobe), offrant une large compatibilité multiplateforme et la prise en charge de fonctionnalités typographiques telles que les substitutions ou la gestion de différents systèmes d’écriture.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_175.jpg)|
 |:------------------------------------------:|
-| En raison de sa flexibilité, l’openType s’impose comme le format de référence sur les plates-formes informatiques                                        |
+| En raison de sa flexibilité, l’OpenType s’impose comme le format de référence sur les plates-formes informatiques                                        |
 
 ## 2016 : Interpolations
 ## OpenType Variable Fonts[^tech]
