@@ -10,13 +10,14 @@ toc: true
 1. [Tableau](#tableau)
 2. [Timeline](#timeline)
 3. [Incises](#incises)
-4. [Scripts](#scripts)
+4. [Scriptes](#scriptes)
 5. [Sérifs](#serifs)
 6. [Expressives](#expressives)
 7. [Slab-Sérifs](#slab-serifs)
 8. [Sans-Sérifs](#sans-serifs)
-9. [Hybrides](#hybrides)
-10. [Sources](#sources)
+9. [Non-Latines](#non-latines)
+10. [Hybrides](#hybrides)
+11. [Sources](#sources)
 
 <!-- /toc -->
 
@@ -72,9 +73,9 @@ toc: true
 |:---:|
 | Ie siècle av. J.-C. |  
 
-## [Scripts](https://studioto.github.io/typography-history/#onciales) {#scripts}
+## [Scriptes](https://studioto.github.io/typography-history/#onciales) {#scriptes}
 
-### Script Onciale / Manuaires {#script-onciale}
+### Scripte Onciale / Manuaires {#scripte-onciale}
 
 <!-- | Squelette | Graisse | Enveloppe | Vox |
 |:---:|:---:|:---:|
@@ -166,7 +167,7 @@ toc: true
 |:---:|
 | XIe — XIIe siècle | 
 
-### Script Brisé / Fractures {#script-fracture}
+### Scripte Brisé / Fractures {#scripte-fracture}
 
 | Dans les caractères fractures — également appelés « gothique » — certaines ou toutes les parties rondes des lettres sont « brisées » en traits droits. Ce style s’est progressivement développé dans les régions médiévales afin que les scribes puissent copier les manuscrits plus rapidement qu’avec la main minuscule carolingienne qui était courante auparavant. Alors que les empattements humanistes ont supplanté la lettre noire en Europe du Sud au cours de la Renaissance, le style lettre noire — en particulier le Fraktur — a continué à être largement utilisé dans les pays germanophones jusqu’au milieu du XXe siècle.  |
 
@@ -208,7 +209,7 @@ toc: true
 
 ## [Sérifs](https://studioto.github.io/typography-history/#humanes) {#serifs}
 
-### Sérif Humaniste / Humanes-Garaldes {#serif-humaniste}
+### Sérif Humaniste / Humanes {#serif-humaniste}
 
 | Squelette | Graisse | Enveloppe |
 |:---:|:---:|:---:|
@@ -242,7 +243,7 @@ toc: true
 |:---:|
 | XVIe — XVIIe siècle | 
 
-### Script Chancellerie {#script-chancellerie}
+### Scripte Chancellerie {#scripte-chancellerie}
 
 |  L’écriture de chancellerie — parfois également appelée « chancelleresque » — trouve son origine dans la calligraphie à plume large de la période de la Renaissance. Elle est basée sur l’écriture cursive des XVe et XVIe siècles développée en Italie, d’où le terme alternatif d’« italique ». Des maîtres calligraphes comme Arrighi, Palatino et Tagliente ont publié des manuels d’écriture pour alimenter la « main italique ». |
 
@@ -252,13 +253,19 @@ toc: true
 |:---:|
 | XVIe siècle | 
 
+### Sérif Humaniste / Garaldes {#serif-garaldes}
+
+| Squelette | Graisse | Enveloppe |
+|:---:|:---:|:---:|
+| Dynamique |  Contrasté  |  Sérifs  |
+
 | Garamond | 
 |:---:|
 |![](https://studioto.github.io/media/historical-classification/1-historique37.jpg) |
 |:---:|
 | 1531 | 
 
-### Script Main Ronde {#script-main-ronde}
+### Scripte Main Ronde {#scripte-main-ronde}
 
 |  L’écriture à main ronde est basée sur la calligraphie à stylo pointu et est liée aux périodes de style baroque et classique. Elle a été développée en Angleterre à la fin du XVIIe siècle et s’est largement répandue en Europe et en Amérique du Nord par la suite, propagée par des maîtres de l’écriture tels que Shelley, Bickham ou Snell. |
 
@@ -272,7 +279,7 @@ toc: true
 
 | Squelette | Graisse | Enveloppe |
 |:---:|:---:|:---:|
-| Dynamique + Statique (rotation) |  Contrasté  |  Sérifs  |
+| Dynamique |  Contrasté  |  Sérifs  |
 
 |  Le caractère réaliste, souvent appelée « transitionnel », se situe quelque part entre le style humaniste de la Renaissance et le modèle moderne et rationaliste de la période néoclassique. Elle est également parfois appelée « baroque ». Ses principales caractéristiques sont un contraste accru, des formes et des proportions plus régulières, s’éloignant progressivement des formes ressemblant à l’écriture manuscrite. Les empattements sont en forme de parenthèses.  |
 
@@ -344,7 +351,7 @@ toc: true
 
 | Squelette | Graisse | Enveloppe |
 |:---:|:---:|:---:|
-| Statique |  Linéaire  |  Sérifs  |
+| Statique |  Contrasté  |  Sérifs  |
 
 |  Les caractères slab rationnels se caractérisent par des empattements épais qui sont presque aussi épais que les traits principaux. Elles ont été développés au début XIXe siècle, dans le cadre d’une demande croissante de polices de caractères accrocheuses pour l’affichage et la publicité. Elles partagent le modèle de forme rationnelle avec des ouvertures fermées et des proportions cohérentes, généralement larges.  |
 
@@ -441,6 +448,18 @@ toc: true
 |![](https://studioto.github.io/media/historical-classification/1-historique55.jpg) |
 |:---:|
 | 1970 | 
+
+## [Non-Latines](https://studioto.github.io/typography-history/#non-latines) {#non-latines}
+
+### Dingbats & Pi Fonts {#dingbats-pi-fonts}
+
+|  Historiquement, un *dingbat* est un ornement. Aux débuts de la typographie digitale, un fichier fonte ne pouvait pas contenir de symboles en plus des lettres : les fontes *Dingbats* (symboles) et *Pi* (symboles mathématiques) leur étaient donc entièrement dédiées, les symboles occupant les emplacements des lettres.  |
+
+| Zapf Dingbats | 
+|:---:|
+|![](https://studioto.github.io/media/historical-classification/1-historique57.jpg) |
+|:---:|
+| 1978 | 
 
 ## [Hybrides](https://studioto.github.io/typography-history/#hybrides) {#hybrides}
 
