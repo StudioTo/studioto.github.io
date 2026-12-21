@@ -5,6 +5,10 @@ toc: false
 
 # Générique d’une série télévisée
 
+## Intro
+
+⏺️ [Animation](../../../moving-shapes)  
+
 ## Brief
 
 Réaliser un générique pour une série télévisée
