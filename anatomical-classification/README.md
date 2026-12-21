@@ -8,7 +8,7 @@ toc: true
 <!-- toc : générée au commit (toc: false dans le front matter pour la retirer) -->
 
 1. [Tableau](#tableau)
-2. [Squelette - Graisse - Enveloppe](#squelette-graisse-enveloppe)
+2. [Squelette, graisse, enveloppe](#squelette-graisse-enveloppe)
 3. [Combinaisons](#combinaisons)
 4. [Sources](#sources)
 
@@ -24,11 +24,11 @@ toc: true
 |:---:|
 | Classification ramifiée basée sur l’anatomie des caractères | 
 
-## Squelette - Graisse - Enveloppe {#squelette-graisse-enveloppe}
+## Squelette, graisse, enveloppe {#squelette-graisse-enveloppe}
 
 |![](https://studioto.github.io/media/anatomical-classification/1-anatomique.gif) |
 |:---:|
-| Squelette - Graisse - Enveloppe           |
+| Squelette, graisse, enveloppe           |
 
 ```
 Squelette
