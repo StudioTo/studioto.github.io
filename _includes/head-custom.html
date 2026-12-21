@@ -347,7 +347,8 @@
       // lignes « a. texte », « 1. texte », « i) texte » dans un paragraphe (une ligne du fichier = une ligne, séparées par <br>) :
       // chaque ligne dans un span.brief-line ; si elle commence par un repère, retrait suspendu de 4 caractères
       // (la suite de la ligne passe sous le texte, pas sous le repère — voir .brief-hang dans style.scss)
-      var MARK = /^\s*((?:[a-zA-Z]|\d{1,3})[.)]\s+)/;
+      // ❗️ en début de ligne : même chose, ❗️ = 1 caractère, puis tabulation jusqu'au 4e (texte aligné avec celui des « a. »)
+      var MARK = /^\s*((?:(?:[a-zA-Z]|\d{1,3})[.)]|(?:❗\uFE0F?)+)\s+)/;
       box.querySelectorAll("p").forEach(function (para) {
         if (para.closest("blockquote")) return;
         var lines = [[]];
@@ -366,7 +367,7 @@
             if (lead) { span.style.marginLeft = cols(lead) + "ch"; l[0].nodeValue = l[0].nodeValue.slice(lead.length); m = MARK.exec(l[0].nodeValue); }
             // repère (« a. ») dans une case de 4 caractères mono (8, 12… s'il est plus long), texte après
             span.className += " brief-hang";
-            span.style.setProperty("--hang", Math.ceil((m[1].replace(/\s+$/, "").length + 1) / 4) * 4 + "ch");
+            span.style.setProperty("--hang", Math.ceil((m[1].replace(/\s+$|\uFE0F/g, "").length + 1) / 4) * 4 + "ch");
             var mark = document.createElement("span");
             mark.className = "brief-mark";
             mark.textContent = m[1].replace(/\s+$/, "");
@@ -390,8 +391,9 @@
           if (i > last) frag.appendChild(document.createTextNode(text.slice(last, i)));
           var span = document.createElement("span");
           span.className = "brief-emoji";
-          // emoji en couleur (❗️ ✅ ✉️ …) : 2 caractères de large, comme dans l'éditeur ; symbole (→ ✓ ● …) : 1 caractère
-          if (/\uFE0F|\p{Emoji_Presentation}|\p{Regional_Indicator}/u.test(m)) span.className += " brief-emoji-wide";
+          // emoji en couleur (✅ ✉️ …) : 2 caractères de large, comme dans l'éditeur ; symbole (→ ✓ ● …) et ❗️ : 1 caractère
+          if (/^❗/.test(m)) span.className += " brief-emoji-bang";
+          else if (/\uFE0F|\p{Emoji_Presentation}|\p{Regional_Indicator}/u.test(m)) span.className += " brief-emoji-wide";
           span.textContent = m;
           frag.appendChild(span);
           last = i + m.length;

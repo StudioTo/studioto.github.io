@@ -637,7 +637,12 @@ html:not([data-page="/"]) .markdown-body .brief .brief-emoji {
   font-weight: 400;
 }
 
-/* emoji en couleur (❗️ ✅ ✉️ …) : 2 caractères de large, comme dans l'éditeur (head-custom.html : span.brief-emoji-wide) */
+/* ❗️ : exactement 1 caractère, sélection comprise (les côtés vides de l'emoji sont coupés, le dessin tient dans la case) */
+html:not([data-page="/"]) .markdown-body .brief .brief-emoji-bang {
+  overflow-x: clip;
+}
+
+/* emoji en couleur (✅ ✉️ …) : 2 caractères de large, comme dans l'éditeur (head-custom.html : span.brief-emoji-wide) */
 html:not([data-page="/"]) .markdown-body .brief .brief-emoji-wide {
   width: 2ch;
 }
