@@ -11,6 +11,24 @@
 <!-- accueil : recherche, tri et emoji du tableau d'index -->
 <script src="{{ '/assets/js/index-table.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
 {% endif %}
+{% if page.url contains "/eracom/classes/" %}
+<!-- pages de classe : si l'onglet est ouvert depuis plus de 24 h, la page se recharge quand l'étudiant y revient (dernier brief visible) -->
+<script>
+  (function () {
+    var MAX_AGE = 24 * 60 * 60 * 1000;
+    var loadedAt = Date.now();
+    function check() {
+      if (document.visibilityState === "visible" && Date.now() - loadedAt > MAX_AGE) {
+        location.reload();
+      }
+    }
+    document.addEventListener("visibilitychange", check);
+    window.addEventListener("focus", check);
+    window.addEventListener("pageshow", check);
+    setInterval(check, 60 * 1000);
+  })();
+</script>
+{% endif %}
 <script>
   // adresse de la page, pour les styles propres à une page (ex. accueil : data-page="/")
   document.documentElement.setAttribute("data-page", {{ page.url | jsonify }});
