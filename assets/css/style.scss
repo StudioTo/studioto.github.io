@@ -547,6 +547,11 @@ html:not([data-page="/"]) .markdown-body .brief .brief-mark {
   text-indent: 0;
 }
 
+/* lignes à repère directement dans un <li> : la sous-liste qui suit reste collée, comme sans repère */
+html:not([data-page="/"]) .markdown-body .brief li > .brief-lines.brief-lines + *:nth-child(n) {
+  margin-top: 0;
+}
+
 /* liste, texte et citations indentés de 8 espaces (bloc de code remis en forme par head-custom.html) : un cran plus loin, comme dans le fichier */
 html:not([data-page="/"]) .markdown-body .brief .from-pre:is(ul, p, blockquote) {
   margin-left: 4ch;
@@ -1199,6 +1204,13 @@ html:not([data-page="/"]) .markdown-body .pres li.pres-cont-li::before {
 }
 
 .markdown-body .emoji-line-hang {
-  padding-left: 1.333em;
-  text-indent: -1.333em;
+  padding-left: var(--hang, 1.333em);
+  text-indent: calc(-1 * var(--hang, 1.333em));
+}
+
+/* repère suivi d'une tabulation (•⇥texte) : le repère occupe tout le retrait, le texte s'aligne après */
+.markdown-body .tab-mark {
+  display: inline-block;
+  width: var(--hang, 1.333em);
+  text-indent: 0;
 }

@@ -233,28 +233,42 @@
   //   chaque ligne du paragraphe (séparée par <br>) devient un span.emoji-line (voir style.scss)
   (function () {
     var EMOJI = /^\s*\p{Extended_Pictographic}/u;
+    // repère + tabulation (« •⇥texte ») : même retrait suspendu, repère dans une case (span.tab-mark, voir style.scss)
+    var TAB = /^\s*(\S{1,12})\t\s*/;
     function setup() {
       if (document.documentElement.getAttribute("data-page") === "/") return;
       // section « ## Brief » des briefs : pas ici (mono, espaces du fichier gardées : voir le script des briefs plus bas)
       var inBrief = function (p) {
         if (location.pathname.indexOf("/eracom/briefs/") !== 0) return false;
+        while (p.parentElement && !p.parentElement.classList.contains("markdown-body")) p = p.parentElement;
         for (var h = p.previousElementSibling; h; h = h.previousElementSibling) if (h.tagName === "H2") return h.id === "brief";
         return false;
       };
-      document.querySelectorAll(".markdown-body > p").forEach(function (p) {
+      document.querySelectorAll(".markdown-body p").forEach(function (p) {
         if (inBrief(p)) return;
-        if (!p.querySelector("br") && !EMOJI.test(p.textContent)) return;
+        var top = p.parentElement.classList.contains("markdown-body");
+        var tab = function (l) { return l.length && l[0].nodeType === 3 ? TAB.exec(l[0].nodeValue) : null; };
         var lines = [[]];
         Array.prototype.slice.call(p.childNodes).forEach(function (n) {
           if (n.nodeName === "BR") lines.push([]); else lines[lines.length - 1].push(n);
         });
         var text = function (l) { return l.map(function (n) { return n.textContent; }).join(""); };
-        if (!lines.some(function (l) { return EMOJI.test(text(l)); })) return;
+        if (!lines.some(function (l) { return tab(l) || (top && EMOJI.test(text(l))); })) return;
         p.textContent = "";
         lines.forEach(function (l) {
           if (!/\S/.test(text(l)) && !l.some(function (n) { return n.nodeType === 1; })) return;
           var span = document.createElement("span");
           span.className = "emoji-line" + (EMOJI.test(text(l)) ? " emoji-line-hang" : "");
+          var m = tab(l);
+          if (m) {
+            span.className = "emoji-line emoji-line-hang";
+            if (m[1].length > 2) span.style.setProperty("--hang", Math.ceil((m[1].length + 1) / 2.5) * 1.333 + "em");
+            var mark = document.createElement("span");
+            mark.className = "tab-mark";
+            mark.textContent = m[1];
+            span.appendChild(mark);
+            l[0].nodeValue = l[0].nodeValue.slice(m[0].length);
+          }
           l.forEach(function (n) { span.appendChild(n); });
           if (span.firstChild && span.firstChild.nodeType === 3) span.firstChild.nodeValue = span.firstChild.nodeValue.replace(/^\s+/, "");
           p.appendChild(span);
@@ -283,29 +297,33 @@
       if (box.children.length) h.parentNode.insertBefore(box, h.nextSibling);
       // liste indentée de 8 espaces (sous un texte déjà en retrait) : le Markdown en fait un bloc de code ;
       // on la remet en vraie liste, un cran plus loin, pour qu'elle ressemble aux autres listes du brief
-      // idem pour un bloc indenté qui contient des citations (« > … ») : textes en <p>, lignes « > » en <blockquote>
+      // idem pour un bloc indenté qui contient des citations (« > … ») ou un repère + tabulation (« 🤖  … ») :
+      // textes en <p>, tirets en <ul>, lignes « > » en <blockquote>
       // (barre « | » + tabulation, barre pas copiée), retrait commun du fichier retiré
       var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
       var link = function (t) { return esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>'); };   // [texte](lien)
       box.querySelectorAll("pre").forEach(function (pre) {
         var lines = pre.textContent.replace(/\s+$/, "").split("\n");
-        if (lines.some(function (l) { return /^\s*>/.test(l); })) {
+        if (lines.some(function (l) { return /^\s*>/.test(l) || /^\s*(?![-–*]\s)[^\p{L}\p{N}\s]{1,8}(?:\t| {2})\s*\S/u.test(l); })) {
           var full = lines.filter(function (l) { return /\S/.test(l); });
           var indent = Math.min.apply(null, full.map(function (l) { return l.match(/^\s*/)[0].length; }));
           var frag = document.createDocumentFragment(), group = null, kind = "";
           lines.forEach(function (l) {
             if (!/\S/.test(l)) { group = null; return; }          // ligne vide : nouveau bloc
-            var quote = /^\s*>/.test(l), k = quote ? "blockquote" : "p";
+            var quote = /^\s*>/.test(l), dash = !quote && /^[-–*]\s+\S/.test(l.slice(indent));
+            var k = quote ? "blockquote" : dash ? "ul" : "p";
             if (!group || kind !== k) {
               var el = document.createElement(k);
               el.className = "from-pre";
+              if (group) { el.style.marginTop = "0"; frag.lastChild.style.marginBottom = "0"; }   // pas de ligne vide dans le fichier entre les deux
+              if (k === "p") el.appendChild(document.createTextNode(""));   // garde le retrait du fichier devant la 1re ligne
               group = quote ? el.appendChild(document.createElement("p")) : el;
               kind = k;
               frag.appendChild(el);
-            } else group.appendChild(document.createElement("br"));
+            } else if (!dash) group.appendChild(document.createElement("br"));
             var t = document.createElement("template");
-            t.innerHTML = link((quote ? l.replace(/^\s*> ?/, "") : l.slice(indent)).replace(/\s+$/, ""));
-            group.appendChild(t.content);
+            t.innerHTML = link((quote ? l.replace(/^\s*> ?/, "") : dash ? l.replace(/^\s*[-–*]\s+/, "") : l.slice(indent)).replace(/\s+$/, ""));
+            (dash ? group.appendChild(document.createElement("li")) : group).appendChild(t.content);
           });
           var old = pre.closest(".highlighter-rouge") || pre;
           old.parentNode.replaceChild(frag, old);
@@ -373,35 +391,72 @@
       // chaque ligne dans un span.brief-line ; si elle commence par un repère, retrait suspendu de 4 caractères
       // (la suite de la ligne passe sous le texte, pas sous le repère — voir .brief-hang dans style.scss)
       // ❗️ en début de ligne : même chose, ❗️ = 1 caractère, puis tabulation jusqu'au 4e (texte aligné avec celui des « a. »)
+      // repère suivi d'une tabulation (ou d'au moins 2 espaces : tabulation de l'éditeur), ex. « 🤖  texte », « →⇥texte » :
+      // retrait suspendu jusqu'à la colonne du texte dans le fichier (16 caractères au plus : au-delà, ce sont des colonnes)
       var MARK = /^\s*((?:(?:[a-zA-Z]|\d{1,3})[.)]|(?:❗\uFE0F?)+)\s+)/;
-      box.querySelectorAll("p").forEach(function (para) {
-        if (para.closest("blockquote")) return;
+      var TAB = /^[ \t]*(\S{1,12}(?:\t| {2})[ \t]*)(?=\S|$)/;
+      var grid = function (t) {   // texte → même largeur en cases mono (emoji en couleur : 2, ❗️ : 1)
+        return t.replace(/❗\uFE0F?/g, "x").replace(/\p{Extended_Pictographic}\uFE0F?(?:\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu, function (m) { return /\uFE0F|\p{Emoji_Presentation}/u.test(m) ? "xx" : "x"; });
+      };
+      // { lead : retrait du fichier, mark : repère et blancs, hang : largeur en caractères } ou null
+      var hanging = function (l) {
+        if (!l.length || l[0].nodeType !== 3) return null;
+        var t = l[0].nodeValue, lead = t.match(/^\s*/)[0], m = MARK.exec(t);
+        if (m && !/\t/.test(m[1])) return { lead: lead, mark: m[1], hang: Math.ceil((grid(m[1].trim()).length + 1) / 4) * 4 };
+        m = TAB.exec(t);
+        if (!m || (l.length === 1 && m[0].length === t.length)) return null;
+        var hang = cols(grid(lead + m[1])) - cols(lead);
+        return hang <= 16 ? { lead: lead, mark: m[1], hang: hang } : null;
+      };
+      var hangLine = function (l, className) {
+        var span = document.createElement("span"), h = hanging(l);
+        span.className = className;
+        if (h) {
+          // retrait du fichier devant le repère : gardé (en marge, pour que le retrait suspendu reste juste)
+          if (cols(h.lead)) span.style.marginLeft = cols(h.lead) + "ch";
+          span.className += " brief-hang";
+          span.style.setProperty("--hang", h.hang + "ch");
+          var mark = document.createElement("span");
+          mark.className = "brief-mark";
+          mark.textContent = h.mark.trim();
+          span.appendChild(mark);
+          l[0].nodeValue = l[0].nodeValue.slice(h.lead.length + h.mark.length);
+        }
+        l.forEach(function (n) { span.appendChild(n); });
+        return span;
+      };
+      // lignes d'une suite de nœuds : séparées par <br>, ou par un saut de ligne du fichier (visible en pre-wrap)
+      var linesOf = function (nodes) {
         var lines = [[]];
-        Array.prototype.slice.call(para.childNodes).forEach(function (n) {
-          if (n.nodeName === "BR") lines.push([]); else lines[lines.length - 1].push(n);
+        nodes.forEach(function (n) {
+          if (n.nodeName === "BR") { lines.push([]); return; }
+          if (n.nodeType !== 3) { lines[lines.length - 1].push(n); return; }
+          n.nodeValue.split("\n").forEach(function (t, i) {
+            if (i) lines.push([]);
+            if (t) lines[lines.length - 1].push(document.createTextNode(t));
+          });
         });
-        if (!lines.some(function (l) { return l.length && l[0].nodeType === 3 && MARK.test(l[0].nodeValue); })) return;
-        para.textContent = "";
+        return lines;
+      };
+      box.querySelectorAll("p, li").forEach(function (el) {
+        if (el.closest("blockquote")) return;
+        var nodes = [];   // le texte de l'élément, jusqu'au premier bloc (sous-liste…)
+        for (var n = el.firstChild; n && !BLOCK.test(n.nodeName); n = n.nextSibling) nodes.push(n);
+        var lines = linesOf(nodes);
+        // dans un <li>, seulement repère + tabulation ou ❗️ (« a. texte » y reste tel quel)
+        if (!lines.some(function (l) { return hanging(l) && (el.tagName === "P" || /^\s*❗/.test(l[0].nodeValue) || TAB.test(l[0].nodeValue)); })) return;
+        nodes.forEach(function (x) { x.remove(); });
+        var into = el;
+        if (el.tagName === "LI") { into = document.createElement("div"); into.className = "brief-lines"; el.insertBefore(into, el.firstChild); }
         lines.forEach(function (l) {
-          var span = document.createElement("span");
-          span.className = "brief-line";
-          var m = l.length && l[0].nodeType === 3 ? MARK.exec(l[0].nodeValue) : null;
-          if (m) {
-            // retrait du fichier devant le repère : gardé (en marge, pour que le retrait suspendu reste juste)
-            var lead = l[0].nodeValue.match(/^[ \t]*/)[0];
-            if (lead) { span.style.marginLeft = cols(lead) + "ch"; l[0].nodeValue = l[0].nodeValue.slice(lead.length); m = MARK.exec(l[0].nodeValue); }
-            // repère (« a. ») dans une case de 4 caractères mono (8, 12… s'il est plus long), texte après
-            span.className += " brief-hang";
-            span.style.setProperty("--hang", Math.ceil((m[1].replace(/\s+$|\uFE0F/g, "").length + 1) / 4) * 4 + "ch");
-            var mark = document.createElement("span");
-            mark.className = "brief-mark";
-            mark.textContent = m[1].replace(/\s+$/, "");
-            span.appendChild(mark);
-            l[0].nodeValue = l[0].nodeValue.slice(m[1].length);
-          }
-          l.forEach(function (n) { span.appendChild(n); });
-          para.appendChild(span);
+          var span = hangLine(l, "brief-line");
+          if (!span.childNodes.length) span.appendChild(document.createElement("br"));   // ligne vide gardée
+          into.appendChild(span);
         });
+      });
+      box.querySelectorAll(".brief-quote-line").forEach(function (q) {
+        var l = Array.prototype.slice.call(q.childNodes);
+        if (hanging(l) && TAB.test(l[0].nodeValue)) q.appendChild(hangLine(l, "brief-line"));
       });
       // emojis, et symboles absents de la police mono (✓ ✕ ⇧ ⌘ → …, plus larges qu'un caractère) :
       // chacun dans une case de 1 caractère mono, pour garder la grille (voir .brief-emoji dans style.scss)
