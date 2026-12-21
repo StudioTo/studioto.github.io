@@ -5,37 +5,41 @@ toc: false
 
 # Hiérarchiser l’information
 
+## Intro
+
+⏺️ [Hiérarchisation](../../../column-composition/) 
+
 ## Brief
 
 Mettre en page dans InDesign, avec les polices de la typothèque :
 
 1. Une consigne
 
-    contenu : brief attribué par mail
-    format : A4 vertical, 1 page simple
-    marges : libre
-    grille : libre
-    caractère : CourierStd, Medium
+    contenu :    consigne attribué par mail
+    format :     A4 vertical, 1 page simple
+    marges :     libre
+    grille :     libre
+    caractère :  CourierStd, Medium
     alignement : aligné à gauche (drapeau)
     contrainte : 1 seul corps
 
 2. Un essai
 
-    contenu : *The Crystal Goblet* de Béatrice Warde
-    format : A5 vertical, seulement 1 planche (il y aura du texte en excès)
-    marges : asymétriques
-    grille : libre
-    caractère : Bradford
+    contenu :    *The Crystal Goblet* de Béatrice Warde
+    format :     A5 vertical, seulement 1 planche (il y aura du texte en excès)
+    marges :     asymétriques
+    grille :     libre
+    caractère :  Bradford
     alignement : justifié à gauche
     contrainte : titre et folio dans les marges
 
 3. Une définition
 
-    contenu : définition du mot *Typographie*
-    format : A8 horizontal, 1 page
-    marges : libre
-    grille : 1 colonne
-    caractère : Antique Legacy (sauf Times New Roman pour ti.pɔ.ɡʁa.fi)
+    contenu :    définition du mot *Typographie*
+    format :     A8 horizontal, 1 page
+    marges :     libre
+    grille :     1 colonne
+    caractère :  Antique Legacy (sauf Times New Roman pour ti.pɔ.ɡʁa.fi)
     alignement : justifié à gauche
     contrainte : minimum 3 cuts
 
@@ -45,7 +49,6 @@ Mettre en page dans InDesign, avec les polices de la typothèque :
 ## Ressources
 
 ✉️ Textes à mettre en page
-📎 [Hiérarchisation](../../../column-composition/) 
 
 ## Objectifs
 
