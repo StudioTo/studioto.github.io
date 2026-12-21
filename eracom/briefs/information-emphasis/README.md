@@ -11,7 +11,7 @@ toc: false
 
 ## Brief
 
-Mettre en page dans InDesign, avec les polices de la typothèque :
+Mettre en page dans InDesign :
 
 1. Une consigne
 
