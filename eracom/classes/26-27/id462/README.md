@@ -76,7 +76,11 @@ toc: false
 
 ## 15.12.2026
 
+[📄 4. Colonne : générique d’une série](../../../briefs/titles-series/)
+
 ## 22.12.2026
+
+[📄 4. Colonne : générique d’une série](../../../briefs/titles-series/)
 
 ## 29.12.2026
 
@@ -87,6 +91,8 @@ toc: false
 🏖️ Vacances
 
 ## 12.01.2027
+
+[📄 4. Colonne : générique d’une série](../../../briefs/titles-series/)
 
 ## 19.01.2027
 

@@ -96,6 +96,8 @@ toc: false
 
 ## 11.01.2027
 
+📄 [4.2 Colonne : mise en page](../../../briefs/information-emphasis) 
+
 ## 18.01.2027
 
 ⚠️ Évaluation ex. 4
