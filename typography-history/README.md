@@ -428,9 +428,9 @@ La minuscule carolingienne devient plus étroite (plus de lettres sur une ligne)
 ## Cursives[^cat] {#cursives}
 L’écriture de chancellerie trouve son origine dans la calligraphie à plume large utilisée par la chancellerie italienne pour les relations commerciales pendant la Renaissance. Cette écriture devait être calligraphiée rapidement, d’où son appellation « cursive » (qui court).
 
-|![](https://studioto.github.io/media/typography-history/overview-writing-history-v4_001.png)|
+|![](https://studioto.github.io/media/typography-history/overview-writing-history-v4_002.png)|
 |:------------------------------------------:|
-| Écriture de chancellerie anglaise (gothique, différente de la chancellerie italienne), lettre de Henri V, 1418                                         |
+| Cancellaresca italienne, Ludovico degli Arrighi, La Operina, Rome, 1522                                         |
   
 ## 1450 : Gutenberg
 ## Caractères mobiles[^tech]
