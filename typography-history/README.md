@@ -5,8 +5,11 @@ toc: false
 
 # Histoire de la typographie
 
-<!-- frise de navigation : une pastille par catégorie de la classification historique (titres avec la note [^cat]) ;
-     au-dessus l'année (titre daté qui précède), au-dessous la catégorie : pastille active et pastille survolée -->
+<!-- frise de navigation : une pastille par famille de la classification historique (titres .th-cat, pastille pleine)
+     et par avancée technologique (titres .th-tech, pastille en contour) ; famille et avancée dans la même période
+     → une seule pastille, pleine avec un anneau autour.
+     Au-dessus l'année (titre daté qui précède), au-dessous le nom : pastille active et pastille survolée -->
+<p class="th-legend"><span class="th-key th-key-cat"></span>Famille de la classification historique<span class="th-key th-key-tech"></span>Avancée technologique</p>
 <nav id="th-timeline" aria-label="Classification historique">
   <span class="th-track"><span class="th-line"></span><span class="th-progress"></span></span>
 </nav>
@@ -72,6 +75,52 @@ toc: false
 #th-timeline .th-dot.passed::before {
   background: #1f2328;
 }
+/* avancée technologique : contour, fond blanc (cache la ligne) */
+#th-timeline .th-dot.tech::before {
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #d0d7de;
+}
+#th-timeline .th-dot.tech.passed::before {
+  background: #fff;
+  border-color: #1f2328;
+}
+/* famille + avancée dans la même période : pastille pleine avec un anneau autour */
+#th-timeline .th-dot.both::before {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #d0d7de;
+}
+#th-timeline .th-dot.both.passed::before {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #1f2328;
+}
+/* légende (au-dessus de la frise) et pastilles devant les titres, mêmes formes que dans la frise */
+.th-legend {
+  font-size: 13px;
+  line-height: 16px;
+  color: #6e7781;
+}
+.th-key,
+.markdown-body h2.th-cat::before,
+.markdown-body h2.th-tech::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.th-key { margin: 0 6px 2px 0; }
+.th-key-tech { margin-left: 18px; }
+.th-key-cat,
+.markdown-body h2.th-cat::before { background: #1f2328; }
+.th-key-tech,
+.markdown-body h2.th-tech::before { border: 1px solid #1f2328; background: #fff; }
+.markdown-body h2.th-cat::before,
+.markdown-body h2.th-tech::before {
+  width: 9px;
+  height: 9px;
+  margin: 0 10px 4px 0;
+}
 /* année au-dessus, catégorie au-dessous */
 #th-timeline .th-year,
 #th-timeline .th-name {
@@ -114,12 +163,9 @@ toc: false
 #th-timeline .th-dot:not(.active) .th-name {
   color: #6e7781;
 }
-/* titres des catégories de la classification (note [^cat]) : en italique, sur cette page seulement */
-.markdown-body h2:has(a[href="#fn:cat"]) {
+/* titres des familles de la classification (.th-cat) : en italique, sur cette page seulement */
+.markdown-body h2.th-cat {
   font-style: italic;
-}
-.markdown-body h2:has(a[href="#fn:cat"]) sup {
-  font-style: normal;
 }
 /* titre de la période en cours (titres datés) : épinglé sous la frise ;
    chaque nouvelle période recouvre la précédente */
@@ -138,26 +184,39 @@ toc: false
     if (!nav) return;
     var track = nav.querySelector(".th-track"), progress = nav.querySelector(".th-progress");
     var heads = Array.prototype.slice.call(document.querySelectorAll(".markdown-body h2"));
-    // catégories : titres qui renvoient à la note [^cat]
-    var cats = heads.filter(function (h) { return h.querySelector('a[href="#fn:cat"]'); });
-    if (!cats.length) return;
-    // nom : texte du titre sans l'appel de note
+    // familles (.th-cat) et avancées technologiques (.th-tech)
+    var marks = heads.filter(function (h) { return h.classList.contains("th-cat") || h.classList.contains("th-tech"); });
+    if (!marks.length) return;
+    // nom : texte du titre, sans la précision entre parenthèses
     var name = function (h) {
-      var c = h.cloneNode(true);
-      c.querySelectorAll("sup").forEach(function (x) { x.remove(); });
-      return c.textContent.trim();
+      return h.textContent.replace(/\s*\([^)]*\)/g, "").trim();
     };
-    // année : le titre daté qui précède la catégorie (« 1540 : … » → « 1540 »)
-    var year = function (h) {
+    // période : le titre daté qui précède ; année : son début (« 1540 : … » → « 1540 »)
+    var period = function (h) {
       for (var i = heads.indexOf(h) - 1; i >= 0; i--) {
-        var m = heads[i].textContent.trim().match(/^([\u2212-]?\d[\d'’\s\u202f–—\u2212-]*?)\s*(?::|\s[A-ZÀ-Ý])/);
-        if (m) return m[1].trim();
+        if (/^[\u2212-]?\d/.test(heads[i].textContent.trim())) return heads[i];
       }
-      return "";
+      return null;
+    };
+    var year = function (h) {
+      var p = period(h);
+      var m = p && p.textContent.trim().match(/^([\u2212-]?\d[\d'’\s\u202f–—\u2212-]*?)\s*(?::|\s[A-ZÀ-Ý])/);
+      return m ? m[1].trim() : "";
     };
     // 1re pastille : tout ce qui précède la classification (premiers symboles, depuis −64’000)
     var firstPeriod = heads.filter(function (h) { return /^[\u2212-]?\d/.test(h.textContent.trim()); })[0];
-    var items = cats.map(function (h) { return { h: h, year: year(h), name: name(h) }; });
+    // une pastille par période : famille et avancée de la même période réunies (famille d'abord)
+    var items = [];
+    marks.forEach(function (h) {
+      var p = period(h), cat = h.classList.contains("th-cat");
+      var it = p && items.length && items[items.length - 1].p === p ? items[items.length - 1] : null;
+      if (!it) { it = { h: h, p: p, year: year(h), cat: [], tech: [] }; items.push(it); }
+      (cat ? it.cat : it.tech).push(name(h));
+    });
+    items.forEach(function (it) {
+      it.name = it.cat.concat(it.tech).join(" · ");
+      it.kind = it.cat.length && it.tech.length ? "both" : it.tech.length ? "tech" : "cat";
+    });
     if (firstPeriod) items.unshift({ h: firstPeriod, year: "\u221264\u2019000", name: "Premiers symboles", top: true });
     var last = Math.max(items.length - 1, 1);
     var barH = function () { return nav.getBoundingClientRect().height; };
@@ -177,7 +236,7 @@ toc: false
     var dots = items.map(function (it, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "th-dot" + (i === 0 ? " first" : "") + (i === items.length - 1 ? " last" : "");
+      b.className = "th-dot" + (it.kind ? " " + it.kind : "") + (i === 0 ? " first" : "") + (i === items.length - 1 ? " last" : "");
       b.style.left = (i / last * 100) + "%";
       b.setAttribute("aria-label", it.year + " " + it.name);
       var y = document.createElement("span"); y.className = "th-year"; y.textContent = it.year;
@@ -341,9 +400,11 @@ Les Étrusques ont joué un rôle essentiel dans le développement de Rome, tout
 | Cippus Perusinus, près de Pérouse, Italie                                        | Évolution du grec au latin                                        |
 
 ## −753 : Antiquité Romaine
-## Gravure sur pierre[^tech]
+## Gravure sur pierre
+{: .th-tech}
 Les inscriptions romaines sont gravées (ductus = mode d’emploi) au ciseau sur la pierre.
-## Incises[^cat] {#incises}
+## Incises {#incises}
+{: .th-cat}
 À mesure que l’Empire Romain est devenu la puissance dominante, il a synthétisé les influences étrusques pour créer une culture unique. La capitale monumentale romaine incarne ainsi l’autorité de l’empire et témoigne du développement architectural et urbain de Rome.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_017.jpg)|
@@ -363,9 +424,11 @@ Les inscriptions romaines sont gravées (ductus = mode d’emploi) au ciseau sur
 | Les inscriptions romaines sont gravées (ductus = mode d’emploi) au ciseau sur la pierre.                                       |
 
 ## 0 – 476 : Empire Romain
-## Calligraphie à la plume[^tech]
+## Calligraphie à la plume
+{: .th-tech}
 Les formes des lettres évoluent : on passe de lettres ciselées dans la pierre à des lettres tracées à la plume de roseau (calame).
-## Onciales[^cat] {#onciales}
+## Onciales {#onciales}
+{: .th-cat}
   Le script oncial était officiellement utilisé dans l’empire pour la copie de textes littéraires, religieux et bibliques sur parchemin.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_039.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_043.jpg)|
@@ -402,7 +465,8 @@ Les formes des lettres évoluent : on passe de lettres ciselées dans la pierr
 | Charlemagne qui réforme l’écriture et la grammaire                                        | Ductus de la minuscule carolingienne                                         |
 
 ## 1200 – 1450 : Gothique
-## Fractures[^cat] {#fractures}
+## Fractures {#fractures}
+{: .th-cat}
 La minuscule carolingienne devient plus étroite (plus de lettres sur une ligne), les arrondis des lettres commencent à se briser (calligraphie « fracturée »).
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_057.jpg)|
@@ -425,7 +489,8 @@ La minuscule carolingienne devient plus étroite (plus de lettres sur une ligne)
 | Généalogie des chiffres arabes                                        |
 
 ## 1420 : Écriture de Chancellerie
-## Cursives[^cat] {#cursives}
+## Cursives {#cursives}
+{: .th-cat}
 L’écriture de chancellerie trouve son origine dans la calligraphie à plume large utilisée par la chancellerie italienne pour les relations commerciales pendant la Renaissance. Cette écriture devait être calligraphiée rapidement, d’où son appellation « cursive » (qui court).
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v4_002.png)|
@@ -433,7 +498,8 @@ L’écriture de chancellerie trouve son origine dans la calligraphie à plume l
 | Cancellaresca italienne, Ludovico degli Arrighi, La Operina, Rome, 1522                                         |
   
 ## 1450 : Gutenberg
-## Caractères mobiles[^tech]
+## Caractères mobiles
+{: .th-tech}
 L’invention de l’imprimerie à caractères mobiles en Europe par Gutenberg marque le début de la Renaissance en révolutionnant la manière dont le savoir est partagé et conservé en Europe.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_068.jpg)|
@@ -468,7 +534,8 @@ La Renaissance ravive l’intérêt porté à la littérature classique et met e
 | Minuscules humanistes : retour aux formes arrondies                                        |
 
 ## 1470 : Imprimeurs italiens
-## Humanes[^cat] {#humanes}
+## Humanes {#humanes}
+{: .th-cat}
 À Venise, Nicolas Jenson cherche à reproduire la plus belle graphie possible avec des caractères en métal.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_077.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_078.jpg)|
@@ -483,7 +550,8 @@ Apparition de l’italique, inspirée de l’écriture utilisée par la chancell
 | Cursive humaniste calligraphiée                                        | Italique humaniste imprimée                                        |
 
 ## 1540 : Imprimeurs Français
-## Garaldes[^cat] {#garaldes}
+## Garaldes {#garaldes}
+{: .th-cat}
 Successeur des Vénitiens, Claude Garamond affine le dessin des lettres en privilégiant des formes plus raffinées et élancées.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_087.jpg)|
@@ -491,7 +559,8 @@ Successeur des Vénitiens, Claude Garamond affine le dessin des lettres en privi
 | Garamond imprimé                                        |
   
 ## 1692 – 1757 : Baroque
-## Réales[^cat] {#reales}
+## Réales {#reales}
+{: .th-cat}
 L’esprit des lumières et du roi (réale > rex > roi) : la rationalisation du dessin.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_089.jpg)|
@@ -514,7 +583,8 @@ Grâce à des innovations technologiques, on passe d’une économie agraire et 
 | Rupture entre le travail de la terre et le travail à l’usine                                        |
 
 ## 1804 – 1815 : Néo-Classicisme
-## Didones[^cat] {#didones}
+## Didones {#didones}
+{: .th-cat}
 Premier empire français : les techniques d’impression deviennent plus précises, le dessin des lettres devient donc encore plus fin.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_093.jpg)|
@@ -526,7 +596,8 @@ Premier empire français : les techniques d’impression deviennent plus préc
 | Didone utilisée pour imprimer le code civil                                        |
   
 ## 1808 : Affiches
-## Expressives[^cat] {#expressives}
+## Expressives {#expressives}
+{: .th-cat}
 Pendant les premiers siècles de l’imprimerie, les caractères d’affichage n’existaient généralement pas. L’apparition du format affiche et la généralisation de la signalétique ont favorisé l’apparition de nouvelles formes de lettres (désormais réalisables grâce aux nouvelles techniques d’impression).
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_112.jpg)|
@@ -546,7 +617,8 @@ Pendant les premiers siècles de l’imprimerie, les caractères d’affichage n
 | Rounded                                        |
 
 ## 1820 : Les titres de journaux
-## Mécanes[^cat] {#mecanes}
+## Mécanes {#mecanes}
+{: .th-cat}
 Les slab-sérifs (mécanes) deviennent populaires suite à la campagne d’Égypte de Napoléon. De plus, les empattements rectangulaires réagissent bien à la technique d’impression de l’époque.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v3_003.png)|
@@ -558,7 +630,8 @@ Les slab-sérifs (mécanes) deviennent populaires suite à la campagne d’Égyp
 | Titres de journaux                                        |
 
 ## 1829 : Machine à écrire
-## Monospaces[^cat] {#monospaces}
+## Monospaces {#monospaces}
+{: .th-cat}
 Sur une machine à écrire, chaque lettre occupe la même largeur (chasse fixe) afin de simplifier le mécanisme.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_106.png)|![](https://studioto.github.io/media/typography-history/overview-writing-history_107.png)|
@@ -570,7 +643,8 @@ Sur une machine à écrire, chaque lettre occupe la même largeur (chasse fixe) 
 | Texte tapé à la machine à écrire                                       |
 
 ## 1830 : Impressions publicitaires
-## Grotesques[^cat] {#grotesques}
+## Grotesques {#grotesques}
+{: .th-cat}
 Le terme « grotesque » viendrait de l’italien « grottesco », qui signifie « appartenant à la grotte » en raison de leur aspect géométrique simple puisque dénué de sérifs. Il résulte d’une comparaison négative avec les caractères à empattement de l’époque, considérés comme plus nobles. Dans un premier temps, les premières sans-sérifs sont principalement utilisées pour de la publicité.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_124.jpg)|
@@ -586,7 +660,8 @@ Le terme « grotesque » viendrait de l’italien « grottesco », qui s
 | Affiche publicitaire pour un saut en parachute dans les jardins de la Rotunda, Dublin                                        |
 
 ## 1886 : Automatisation
-## Composition à chaud[^tech]
+## Composition à chaud
+{: .th-tech}
 L’inventeur américain Ottmar Mergenthaler, parfois appelé « le second Gutenberg », se lasse des efforts nécessaires à la composition manuelle et cherche à mettre au point une méthode de composition mécanique. Il invente la machine Linotype qui permet de fondre des alliages métalliques pour créer des lignes de type en un seul bloc, permettant une impression rapide et efficace en utilisant un système de composition automatisé.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_099.jpg)|
@@ -605,7 +680,8 @@ Suite aux guerres mondiales, le modernisme cherche à rompre avec les traditions
 | L’école du Bauhaus a révolutionné les pratiques artistiques en promouvant une approche fonctionnelle et esthétique du design                                        |
 
 ## 1916 : Redécouverte des capitales romaines
-## Humanistes[^cat] {#humanistes}
+## Humanistes {#humanistes}
+{: .th-cat}
 Capitales romaines + Minuscules carolingiennes
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_137.jpg)|
@@ -621,7 +697,8 @@ Capitales romaines + Minuscules carolingiennes
 | La librairie Douglas Cleverdon avec les lettres peintes par Eric Gill à Bristol (première apparition de la Gill Sans)                                        |
 
 ## 1927 : Constructivisme
-## Géométriques[^cat] {#geometriques}
+## Géométriques {#geometriques}
+{: .th-cat}
 Construction modulaire avec des formes primaires (carré, rond, triangle)
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_129.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_130.jpg)|
@@ -633,7 +710,8 @@ Construction modulaire avec des formes primaires (carré, rond, triangle)
 | Futura                                        |
 
 ## 1950 : Développements d’après-guerre
-## Composition à froid (photo-composition)[^tech]
+## Composition à froid (photo-composition)
+{: .th-tech}
 La photo-composition repose sur la photographie de caractères et leur projection sur un support photo-sensible. Les variantes ultérieures des machines à photocomposer comportent des écrans à tube cathodique pour afficher les caractères déjà numérisés.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_151.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_152.jpg)|
@@ -645,7 +723,8 @@ La photo-composition repose sur la photographie de caractères et leur projectio
 | Les caractères sont stockés sur des disques pour pouvoir être exposés sur des supports photographiques                                        |
 
 ## 1957 : Style International
-## Néo-Grotesques[^cat] {#neo-grotesques}
+## Néo-Grotesques {#neo-grotesques}
+{: .th-cat}
 Le style international incarne la volonté de représenter l’information de manière objective et systématique (grilles, couleurs unies, neutralité). Chaque élément du design doit avoir une fonction précise et servir le message. Le dessin des grotesques évolue : uniformisation de la graisse, simplification des formes.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_145.jpg)|
@@ -679,7 +758,8 @@ Le style international incarne la volonté de représenter l’information de ma
 ## 1965 — Aujourd’hui : Typographie digitale
 
 ## 1965 : Numérique
-## Caractères assemblés numériquement (typographie digitale)[^tech]
+## Caractères assemblés numériquement (typographie digitale)
+{: .th-tech}
 Le Digiset étant une opération entièrement digitale, elle a permis aux dessinateurs de caractères de partager leur travail sur des disquettes, mais aussi d’y revenir à tout moment pour y apporter des modifications.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_166.jpg)|
@@ -691,7 +771,8 @@ Le Digiset étant une opération entièrement digitale, elle a permis aux dessin
 | Digi-Grotesk, première fonte digitale                                        |
 
 ## 1965 : Numérisation
-## OCR (Optical Character Recognition)[^tech]
+## OCR (Optical Character Recognition)
+{: .th-tech}
 La technologie de reconnaissance optique des caractères permet d’identifier les caractères imprimés et de les reproduire / enregistrer sous forme d’informations numériques.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v3_006.png)|
@@ -710,7 +791,8 @@ La technologie de reconnaissance optique des caractères permet d’identifier l
 Le postmodernisme est un mouvement artistique caractérisé par un scepticisme envers les grands récits et idéologies et une tendance à célébrer l’ironie, la pluralité et la déconstruction des normes établies.
 
 ## 1970 : Grille de pixels
-## Bitmap[^tech]
+## Bitmap
+{: .th-tech}
 Le système matriciel utilise une combinaison de pixels pour créer des caractères individuels. Bien que des fichiers distincts pour chaque taille et résolution soient nécessaires (coûteux en mémoire à l’époque), les bitmaps ont grandement facilité l’utilisation et le transfert des fontes.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_168.jpg)|
@@ -722,8 +804,10 @@ Le système matriciel utilise une combinaison de pixels pour créer des caractè
 | Sélection de fontes bitmap                                        |
 
 ## 1978 : Character-sets étendus
-## Non-Latines[^cat] {#non-latines}
-## Dingbats & Pi Fonts (symboles à la place des lettres)[^tech]
+## Non-Latines {#non-latines}
+{: .th-cat}
+## Dingbats & Pi Fonts (symboles à la place des lettres)
+{: .th-tech}
 Historiquement en typographie, un *dingbat* est un ornement (souvent utilisé pour délimiter des espaces ou créer des contours). Aux débuts de la typographie digitale, la technologie de l’époque ne permettait pas de stocker des symboles en plus des lettres dans un même fichier fonte. Par conséquent, les fontes *Dingbats* (symboles) ou les fontes *Pi* (symboles mathématiques) étaient des fichiers fontes entièrement dédiés aux symboles. Les symboles étaient stockés dans les emplacements normalement dédiés aux lettres.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_159.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_157.jpg)|
@@ -731,7 +815,8 @@ Historiquement en typographie, un *dingbat* est un ornement (souvent utilisé po
 | Poème composé avec des dingbats (contours, sections), Hill’s Manual                                        | Zapf Dingbats de Hermann Zapf                                        |
 
 ## 1984 : Vecteurs
-## PostScript[^tech]
+## PostScript
+{: .th-tech}
 La grille de pixels est finalement remplacée par des tracés vectoriels, qui permettent aux concepteurs de mettre à l’échelle n’importe quel symbole sans perte de qualité.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_170.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_171.jpg)|
@@ -751,8 +836,10 @@ La grille de pixels est finalement remplacée par des tracés vectoriels, qui pe
 | PostScript (PS) : deux fichiers (un pour l’écran et un pour l’impression). TrueType (TT) : un seul fichier qui fait à la fois office de fichier d’écran et d’impression.                                        |
 
 ## 1988 : Super familles
-## Hybrides[^cat] {#hybrides}
-## Superfamille (variations stylistiques sur le même squelette)[^tech]
+## Hybrides {#hybrides}
+{: .th-cat}
+## Superfamille (variations stylistiques sur le même squelette)
+{: .th-tech}
 Familles hybrides qui comprennent notamment des fontes avec et sans empattements, de même que des fontes linéaires et contrastées, toutes basées sur le même squelette.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_161.jpg)|
@@ -760,7 +847,8 @@ Familles hybrides qui comprennent notamment des fontes avec et sans empattements
 | Rotis, Otl Aicher                                        |
 
 ## 1996 : TrueType + PostScript
-## OpenType[^tech]
+## OpenType
+{: .th-tech}
 Le format OpenType est un format de police de caractères unifié qui combine les technologies TrueType (Apple) et Type 1 PostScript (Adobe), offrant une large compatibilité multiplateforme et la prise en charge de fonctionnalités typographiques telles que les substitutions ou la gestion de différents systèmes d’écriture.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_175.jpg)|
@@ -768,7 +856,8 @@ Le format OpenType est un format de police de caractères unifié qui combine le
 | En raison de sa flexibilité, l’OpenType s’impose comme le format de référence sur les plates-formes informatiques                                        |
 
 ## 2016 : Interpolations
-## OpenType Variable Fonts[^tech]
+## OpenType Variable Fonts
+{: .th-tech}
 Les polices variables contiennent plusieurs masters dans un fichier unique et permettent d’interpoler entre ces masters le long de différents axes
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_176.jpg)|
@@ -785,9 +874,5 @@ Les polices variables contiennent plusieurs masters dans un fichier unique et pe
 |:------------------------------------------:|
 | Adrian Frutiger, Quelles seront les formes de demain ?                                        |
 
-## Notes
-
-[^cat]: Catégorie de la classification historique
-[^tech]: Avancée technologique
 
 <!-- ## Sources -->
