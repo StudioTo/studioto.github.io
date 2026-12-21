@@ -477,10 +477,10 @@ html:not([data-page="/"]) .markdown-body .brief ol {
   list-style: none;
 }
 
-/* retraits : même pas partout — du numéro au texte = du tiret au texte = 3 caractères */
+/* retraits : même pas partout — du numéro au texte = du tiret au texte = 4 caractères (une case mono × 4, pour que « 10. » ne colle pas au texte) */
 html:not([data-page="/"]) .markdown-body .brief ol > li {
   position: relative;
-  padding-left: 3ch;
+  padding-left: 4ch;
   counter-increment: brief;
 }
 
@@ -495,19 +495,19 @@ html:not([data-page="/"]) .markdown-body .brief ol > li::before {
 
 /* tout ce qui suit une étape (tirets, texte, citations) : en retrait sous le texte de l'étape */
 html:not([data-page="/"]) .markdown-body .brief > ol ~ :not(ol) {
-  margin-left: 3ch;
+  margin-left: 4ch;
 }
 
 /* tirets « – » */
 html:not([data-page="/"]) .markdown-body .brief ul {
-  padding-left: 3ch;
+  padding-left: 4ch;
   list-style: none;
 }
 
 html:not([data-page="/"]) .markdown-body .brief ul > li::before {
   content: "–";
   position: absolute;
-  left: -3ch;
+  left: -4ch;
   top: 0;
   width: auto;
   height: auto;
@@ -521,9 +521,26 @@ html:not([data-page="/"]) .markdown-body .brief li > * + *:nth-child(n) {   /* :
   margin-top: 20px;
 }
 
+/* lignes « a. texte » dans un paragraphe (head-custom.html : span.brief-line, .brief-hang) : une ligne du fichier par ligne ;
+   retrait suspendu : la suite d'une ligne trop longue s'aligne sur le texte, après le repère (repère dans une case de 4 caractères, comme les numéros) */
+html:not([data-page="/"]) .markdown-body .brief .brief-line {
+  display: block;
+}
+
+html:not([data-page="/"]) .markdown-body .brief .brief-hang {
+  padding-left: var(--hang);
+  text-indent: calc(-1 * var(--hang));
+}
+
+html:not([data-page="/"]) .markdown-body .brief .brief-mark {
+  display: inline-block;
+  width: var(--hang);
+  text-indent: 0;
+}
+
 /* liste indentée de 8 espaces (bloc de code remis en liste par head-custom.html) : un cran plus loin, comme dans le fichier */
 html:not([data-page="/"]) .markdown-body .brief ul.from-pre {
-  margin-left: 3ch;
+  margin-left: 4ch;
 }
 
 /* autre texte indenté de 8 espaces (reste un bloc de code) : tel quel, un cran plus loin,
@@ -543,7 +560,7 @@ html:not([data-page="/"]) .markdown-body .brief pre code {
 
 html:not([data-page="/"]) .markdown-body .brief .highlighter-rouge,
 html:not([data-page="/"]) .markdown-body .brief pre:not(.highlighter-rouge pre) {
-  margin-left: 3ch;
+  margin-left: 4ch;
 }
 
 html:not([data-page="/"]) .markdown-body .brief li + li,
@@ -573,7 +590,7 @@ html:not([data-page="/"]) .markdown-body .brief li:has(> p) + li {
    une barre « | » au début de chaque ligne, à la place du tiret (texte généré : pas copié au copier-coller) */
 html:not([data-page="/"]) .markdown-body .brief blockquote {
   position: relative;
-  padding: 0 0 0 3ch;
+  padding: 0 0 0 4ch;
   color: inherit;
   font-style: italic;
   border: 0;
@@ -590,7 +607,7 @@ html:not([data-page="/"]) .markdown-body .brief .brief-quote-line {
 html:not([data-page="/"]) .markdown-body .brief .brief-quote-line::before {
   content: "|\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |\A |";
   position: absolute;
-  left: -3ch;
+  left: -4ch;
   top: 0;
   bottom: 0;
   overflow: hidden;
@@ -612,9 +629,9 @@ html:not([data-page="/"]) .markdown-body .brief .brief-emoji {
 }
 
 /* emoji en début de ligne (« ❗️ texte ») : emoji sur la colonne des tirets, texte sur celle du texte des tirets
-   (1 + 1 de marge + 1 espace = 3 caractères, comme « –  ») */
+   (1 + 2 de marge + 1 espace = 4 caractères, comme « –   ») */
 html:not([data-page="/"]) .markdown-body .brief .brief-emoji-lead {
-  margin-right: 1ch;
+  margin-right: 2ch;
 }
 
 /* liens dans les briefs : soulignés, trait 20 % plus bas que celui de la police
@@ -992,6 +1009,17 @@ html:not([data-page="/"]) .markdown-body .pres-text blockquote {
   height: 10px;
 }
 
+/* listes à cocher à 38px / 48px : case à l'échelle du texte (14px × 38/19 = 28px),
+   centrée sur les capitales (milieu à 27px → haut à 13px), contour 2px (coche SVG mise à l'échelle → trait 2px) */
+.markdown-body .pres-text li.task-list-item > input[type=checkbox] {
+  left: -48px;
+  top: 13px;
+  width: 28px;
+  height: 28px;
+  border-width: 2px;
+  background-size: 24px 24px;
+}
+
 /* ## Sources : titre et sources sur la même diapositive, sources à 38px / 48px comme le texte */
 .markdown-body .pres-sources h2 + * {
   margin-top: 16px;
@@ -1085,7 +1113,7 @@ html:not([data-page="/"]) .markdown-body .pres .brief li {
 
 /* suite d'une étape sur la diapositive suivante : même retrait que sous l'étape */
 html:not([data-page="/"]) .markdown-body .pres .brief.pres-after-step > :not(ol) {
-  margin-left: 3ch;
+  margin-left: 4ch;
 }
 
 /* suite d'une étape ou d'un élément de liste coupé (trop long pour une diapositive) : sans numéro ni tiret */

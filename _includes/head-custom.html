@@ -313,6 +313,37 @@
           bq.appendChild(l);
         });
       });
+      // lignes « a. texte », « 1. texte », « i) texte » dans un paragraphe (une ligne du fichier = une ligne, séparées par <br>) :
+      // chaque ligne dans un span.brief-line ; si elle commence par un repère, retrait suspendu de 4 caractères
+      // (la suite de la ligne passe sous le texte, pas sous le repère — voir .brief-hang dans style.scss)
+      var MARK = /^\s*((?:[a-zA-Z]|\d{1,3})[.)]\s+)/;
+      box.querySelectorAll("p").forEach(function (para) {
+        if (para.closest("blockquote")) return;
+        var lines = [[]];
+        Array.prototype.slice.call(para.childNodes).forEach(function (n) {
+          if (n.nodeName === "BR") lines.push([]); else lines[lines.length - 1].push(n);
+        });
+        if (!lines.some(function (l) { return l.length && l[0].nodeType === 3 && MARK.test(l[0].nodeValue); })) return;
+        para.textContent = "";
+        lines.forEach(function (l) {
+          var span = document.createElement("span");
+          span.className = "brief-line";
+          if (l.length && l[0].nodeType === 3) l[0].nodeValue = l[0].nodeValue.replace(/^\s+/, "");
+          var m = l.length && l[0].nodeType === 3 ? MARK.exec(l[0].nodeValue) : null;
+          if (m) {
+            // repère (« a. ») dans une case de 4 caractères mono (8, 12… s'il est plus long), texte après
+            span.className += " brief-hang";
+            span.style.setProperty("--hang", Math.ceil((m[1].replace(/\s+$/, "").length + 1) / 4) * 4 + "ch");
+            var mark = document.createElement("span");
+            mark.className = "brief-mark";
+            mark.textContent = m[1].replace(/\s+$/, "");
+            span.appendChild(mark);
+            l[0].nodeValue = l[0].nodeValue.slice(m[1].length);
+          }
+          l.forEach(function (n) { span.appendChild(n); });
+          para.appendChild(span);
+        });
+      });
       // emojis, et symboles absents de la police mono (✓ ✕ ⇧ ⌘ → …, plus larges qu'un caractère) :
       // chacun dans une case de 1 caractère mono, pour garder la grille (voir .brief-emoji dans style.scss)
       var EMOJI = /(?:[#*0-9]\uFE0F\u20E3|\p{Regional_Indicator}{2}|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)\uFE0F?\p{Emoji_Modifier}?(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?)*|[\u2190-\u24FF\u25A0-\u2BFF]\uFE0E?)/gu;
