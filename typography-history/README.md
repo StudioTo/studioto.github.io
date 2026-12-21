@@ -203,17 +203,17 @@ toc: false
     // période : le titre daté qui précède ; année : son début (« 1540 : … » → « 1540 »)
     var period = function (h) {
       for (var i = heads.indexOf(h) - 1; i >= 0; i--) {
-        if (/^[\u2212-]?\d/.test(heads[i].textContent.trim())) return heads[i];
+        if (/^(?:\u2248[\s\u202f]*)?[\u2212-]?\d/.test(heads[i].textContent.trim())) return heads[i];
       }
       return null;
     };
     var year = function (h) {
       var p = period(h);
-      var m = p && p.textContent.trim().match(/^([\u2212-]?\d[\d'’\s\u202f–—\u2212-]*?)\s*(?::|\s[A-ZÀ-Ý])/);
+      var m = p && p.textContent.trim().match(/^((?:\u2248[\s\u202f]*)?[\u2212-]?\d[\d'’\s\u202f–—\u2212-]*?)\s*(?::|\s[A-ZÀ-Ý])/);
       return m ? m[1].trim() : "";
     };
     // 1re pastille : tout ce qui précède la classification (premiers symboles, depuis −64’000)
-    var firstPeriod = heads.filter(function (h) { return /^[\u2212-]?\d/.test(h.textContent.trim()); })[0];
+    var firstPeriod = heads.filter(function (h) { return /^(?:\u2248[\s\u202f]*)?[\u2212-]?\d/.test(h.textContent.trim()); })[0];
     // une pastille par période : famille et avancée de la même période réunies (famille d'abord, « / » entre les deux)
     var items = [];
     marks.forEach(function (h) {
@@ -231,7 +231,7 @@ toc: false
     var barH = function () { return nav.getBoundingClientRect().height; };
 
     // titres datés (« 1540 : … », « −753 : … », « 1350 – 1420 : … ») : périodes, épinglées sous la frise
-    var isPeriod = function (h) { return /^[\u2212-]?\d/.test(h.textContent.trim()); };
+    var isPeriod = function (h) { return /^(?:\u2248[\s\u202f]*)?[\u2212-]?\d/.test(h.textContent.trim()); };
     heads.forEach(function (h) { if (isPeriod(h)) h.classList.add("th-period"); });
     var PERIOD_H = 55;           // 7 + 40 + 7 + ligne 1px
 
@@ -366,14 +366,14 @@ Un pictographe est un dessin ou une image qui représente un objet, un être ou 
 |:------------------------------------------:|
 | Grotte d’El Castillo, Espagne              |
 
-## −22’000 : Pictogrammes
+## −20’000 : Pictogrammes
 Un pictogramme est un symbole graphique qui transmet une signification par sa ressemblance visuelle avec un objet physique (sens figuré, maison = famille).
   
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_004_alt.jpg)                                  |
 |:----------------------------------------------------------------------------:|
 | Parc National Chiribiquete, Colombie                           |
 
-## −15’000 : Idéogrammes
+## ≈ −15’000 : Idéogrammes
 Un idéogramme ou idéographie est un symbole qui représente une idée ou un concept indépendamment de toute langue particulière (sens figuré sans lien avec le dessin, homme + animaux = chasse).
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_005.jpg)                                  |
@@ -432,11 +432,11 @@ Les alphabets sémitiques sont des systèmes d’écriture qui utilisent princip
 |:-----------------------------------------------------------------------------------------:|
 | Alphabet cananéen         |
 
-## −1200 : Phénicien
+## −1050 : Phénicien
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_014.jpg)                                               |
 |:-----------------------------------------------------------------------------------------:|
-| Inscriptions dans la pierre, Nora, Sardaigne         |
+| Inscriptions dans la pierre, Nora, Sardaigne (fin IXe – début VIIIe siècle av. J.-C.)         |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v2_015.jpg)                                               |
 |:-----------------------------------------------------------------------------------------:|
@@ -497,7 +497,7 @@ Les inscriptions romaines sont gravées (ductus = mode d’emploi) au ciseau sur
 Les formes des lettres évoluent : on passe de lettres ciselées dans la pierre à des lettres tracées à la plume de roseau (calame).
 ## Onciales {#onciales}
 {: .th-cat}
-  Le script oncial était officiellement utilisé dans l’empire pour la copie de textes littéraires, religieux et bibliques sur parchemin.
+  Le script oncial était utilisé du IVe au VIIIe siècle pour la copie de textes littéraires, religieux et bibliques sur parchemin.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_039.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_043.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
@@ -509,7 +509,7 @@ Les formes des lettres évoluent : on passe de lettres ciselées dans la pierr
 |:------------------------------------------:|
 | Destruction de Rome                                        |
   
-## 476 – 780 : Moyen-Âge
+## 476 – 780 : Haut Moyen Âge
 ## Écritures nationales
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_052_bis.jpg)|
@@ -684,10 +684,10 @@ Pendant les premiers siècles de l’imprimerie, les caractères d’affichage n
 |:------------------------------------------:|
 | Rounded                                        |
 
-## 1820 : Les titres de journaux
+## 1817 : Les titres de journaux
 ## Mécanes {#mecanes}
 {: .th-cat}
-Les slab-sérifs (mécanes) deviennent populaires suite à la campagne d’Égypte de Napoléon. De plus, les empattements rectangulaires réagissent bien à la technique d’impression de l’époque.
+Les slab-sérifs (mécanes) sont aussi appelées « égyptiennes », un nom à la mode après la campagne d’Égypte de Napoléon. De plus, les empattements rectangulaires réagissent bien à la technique d’impression de l’époque.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history-v3_003.png)|
 |:------------------------------------------:|
@@ -713,11 +713,11 @@ Sur une machine à écrire, chaque lettre occupe la même largeur (chasse fixe) 
 ## 1830 : Impressions publicitaires
 ## Grotesques {#grotesques}
 {: .th-cat}
-Le terme « grotesque » viendrait de l’italien « grottesco », qui signifie « appartenant à la grotte » en raison de leur aspect géométrique simple puisque dénué de sérifs. Il résulte d’une comparaison négative avec les caractères à empattement de l’époque, considérés comme plus nobles. Dans un premier temps, les premières sans-sérifs sont principalement utilisées pour de la publicité.
+Le terme « grotesque » vient de l’italien « grottesco » (« de la grotte »), qui désignait d’abord des peintures découvertes dans des ruines romaines. En 1832, le fondeur William Thorowgood l’emploie pour sa sans-sérif, probablement au sens de « bizarre » : sans empattements, ces lettres paraissaient étranges à côté des caractères à empattements de l’époque, considérés comme plus nobles. Dans un premier temps, les premières sans-sérifs sont principalement utilisées pour de la publicité.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_124.jpg)|
 |:------------------------------------------:|
-| Premier caractère sans-sérif, fonderie Caslon de Salisbury Square à Londres                                        |
+| Premier caractère sans-sérif (vers 1816), fonderie Caslon de Salisbury Square à Londres                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_125.jpg)|
 |:------------------------------------------:|
@@ -771,7 +771,7 @@ Construction modulaire avec des formes primaires (carré, rond, triangle)
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_129.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_130.jpg)|
 |:------------------------------------------:|:------------------------------------------:|
-| Projet d’habitation Neue Frankfurt                                        | Premières esquisses de la Futura pour la signalétique                                        |
+| Projet d’habitation Neue Frankfurt                                        | Premières esquisses de la Futura (1924)                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_131.jpg)|
 |:------------------------------------------:|
@@ -782,9 +782,9 @@ Construction modulaire avec des formes primaires (carré, rond, triangle)
 {: .th-tech}
 La photo-composition repose sur la photographie de caractères et leur projection sur un support photo-sensible. Les variantes ultérieures des machines à photocomposer comportent des écrans à tube cathodique pour afficher les caractères déjà numérisés.
 
-|![](https://studioto.github.io/media/typography-history/overview-writing-history_151.jpg)|![](https://studioto.github.io/media/typography-history/overview-writing-history_152.jpg)|
-|:------------------------------------------:|:------------------------------------------:|
-| Opérateur d’une machine de photo-composition                                        | La Graphic Page 1000 est un outil de mise en page typographique qui utilise un format standardisé de 1000 points                                        |
+|![](https://studioto.github.io/media/typography-history/overview-writing-history_151.jpg)|
+|:------------------------------------------:|
+| Opérateur d’une machine de photo-composition                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_153.jpg)|
 |:------------------------------------------:|
@@ -805,7 +805,7 @@ Le style international incarne la volonté de représenter l’information de ma
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_147.jpg)|
 |:------------------------------------------:|
-| Aéroport Charles de Gaulle                                        |
+| Aéroport Charles de Gaulle : caractère Roissy d’Adrian Frutiger (1972), futur Frutiger, une sans-sérif humaniste                                        |
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_148.jpg)|
 |:------------------------------------------:|
@@ -828,7 +828,7 @@ Le style international incarne la volonté de représenter l’information de ma
 ## 1965 : Numérique
 ## Caractères assemblés numériquement (typographie digitale)
 {: .th-tech}
-Le Digiset étant une opération entièrement digitale, elle a permis aux dessinateurs de caractères de partager leur travail sur des disquettes, mais aussi d’y revenir à tout moment pour y apporter des modifications.
+Le Digiset étant une opération entièrement digitale, elle a permis aux dessinateurs de caractères de conserver leur travail sous forme numérique, mais aussi d’y revenir à tout moment pour y apporter des modifications.
 
 |![](https://studioto.github.io/media/typography-history/overview-writing-history_166.jpg)|
 |:------------------------------------------:|
