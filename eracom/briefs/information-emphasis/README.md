@@ -48,7 +48,7 @@ Mettre en page dans InDesign, avec les polices de la typothèque :
 
 ## Ressources
 
-✉️ Textes à mettre en page
+✉️ Textes à mettre en page : consigne, essai, définition
 
 ## Objectifs
 
