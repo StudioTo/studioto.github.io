@@ -235,7 +235,14 @@
     var EMOJI = /^\s*\p{Extended_Pictographic}/u;
     function setup() {
       if (document.documentElement.getAttribute("data-page") === "/") return;
+      // section « ## Brief » des briefs : pas ici (mono, espaces du fichier gardées : voir le script des briefs plus bas)
+      var inBrief = function (p) {
+        if (location.pathname.indexOf("/eracom/briefs/") !== 0) return false;
+        for (var h = p.previousElementSibling; h; h = h.previousElementSibling) if (h.tagName === "H2") return h.id === "brief";
+        return false;
+      };
       document.querySelectorAll(".markdown-body > p").forEach(function (p) {
+        if (inBrief(p)) return;
         if (!p.querySelector("br") && !EMOJI.test(p.textContent)) return;
         var lines = [[]];
         Array.prototype.slice.call(p.childNodes).forEach(function (n) {
@@ -292,6 +299,30 @@
       });
       // citations (> …) : une ligne du fichier = un span.brief-quote-line, ligne vide comprise,
       // chacun avec sa propre barre « | » (voir .brief-quote-line dans style.scss) — sinon les marges des <p> décalent les barres
+      // espaces du fichier gardées telles quelles (white-space: pre-wrap + tab-size: 4 dans style.scss, comme dans l'éditeur) :
+      // on retire seulement ce que le Markdown ajoute — le saut de ligne après chaque <br> (sinon une ligne vide de plus),
+      // les blancs autour des blocs dans un <li> — et, dans une étape ou un tiret, le retrait commun des lignes suivantes
+      // (le Markdown n'enlève que la largeur du repère « 1. » / « - », pas tout le retrait du fichier)
+      var BLOCK = /^(P|UL|OL|BLOCKQUOTE|DIV|PRE|TABLE|H[1-6])$/;
+      var cols = function (t) { var c = 0; for (var i = 0; i < t.length; i++) c = t[i] === "\t" ? (Math.floor(c / 4) + 1) * 4 : c + 1; return c; };
+      var cut = function (t, n) { var c = 0, i = 0; while (i < t.length && c < n && /[ \t]/.test(t[i])) { c = t[i] === "\t" ? (Math.floor(c / 4) + 1) * 4 : c + 1; i++; } return " ".repeat(Math.max(0, c - n)) + t.slice(i); };
+      box.querySelectorAll("p, li").forEach(function (el) {
+        var kids = Array.prototype.slice.call(el.childNodes);
+        kids.forEach(function (n, i) {
+          if (n.nodeType !== 3) return;
+          var prev = kids[i - 1], next = kids[i + 1];
+          if ((!prev || BLOCK.test(prev.nodeName)) && (!next || BLOCK.test(next.nodeName)) && !/\S/.test(n.nodeValue)) { n.nodeValue = ""; return; }
+          if (!prev || prev.nodeName === "BR" || BLOCK.test(prev.nodeName)) n.nodeValue = n.nodeValue.replace(/^\n/, "");
+          if (!next || BLOCK.test(next.nodeName)) n.nodeValue = n.nodeValue.replace(/\s+$/, "");
+          if (!prev) n.nodeValue = n.nodeValue.replace(/^[ \t]+/, "");
+        });
+        if (!el.closest("li")) return;
+        var starts = [];   // 1er nœud texte de chaque ligne après un <br>
+        kids.forEach(function (n, i) { if (n.nodeType === 3 && i && kids[i - 1].nodeName === "BR" && /\S/.test(n.nodeValue)) starts.push(n); });
+        if (!starts.length) return;
+        var min = Math.min.apply(null, starts.map(function (n) { return cols(n.nodeValue.match(/^[ \t]*/)[0]); }));
+        if (min > 0) starts.forEach(function (n) { n.nodeValue = cut(n.nodeValue, min); });
+      });
       box.querySelectorAll("blockquote").forEach(function (bq) {
         var lines = [], first = true;
         var newLine = function () { var l = document.createElement("span"); l.className = "brief-quote-line"; lines.push(l); return l; };
@@ -328,9 +359,11 @@
         lines.forEach(function (l) {
           var span = document.createElement("span");
           span.className = "brief-line";
-          if (l.length && l[0].nodeType === 3) l[0].nodeValue = l[0].nodeValue.replace(/^\s+/, "");
           var m = l.length && l[0].nodeType === 3 ? MARK.exec(l[0].nodeValue) : null;
           if (m) {
+            // retrait du fichier devant le repère : gardé (en marge, pour que le retrait suspendu reste juste)
+            var lead = l[0].nodeValue.match(/^[ \t]*/)[0];
+            if (lead) { span.style.marginLeft = cols(lead) + "ch"; l[0].nodeValue = l[0].nodeValue.slice(lead.length); m = MARK.exec(l[0].nodeValue); }
             // repère (« a. ») dans une case de 4 caractères mono (8, 12… s'il est plus long), texte après
             span.className += " brief-hang";
             span.style.setProperty("--hang", Math.ceil((m[1].replace(/\s+$/, "").length + 1) / 4) * 4 + "ch");
@@ -357,9 +390,8 @@
           if (i > last) frag.appendChild(document.createTextNode(text.slice(last, i)));
           var span = document.createElement("span");
           span.className = "brief-emoji";
-          // emoji en début de ligne suivi d'une espace (« ❗️ texte ») : emoji sur la colonne des tirets, texte sur celle du texte des tirets (voir .brief-emoji-lead)
-          var lineStart = !/\S/.test(text.slice(0, i)) && (!node.previousSibling || node.previousSibling.nodeName === "BR");
-          if (lineStart && text.charAt(i + m.length) === " ") span.className += " brief-emoji-lead";
+          // emoji en couleur (❗️ ✅ ✉️ …) : 2 caractères de large, comme dans l'éditeur ; symbole (→ ✓ ● …) : 1 caractère
+          if (/\uFE0F|\p{Emoji_Presentation}|\p{Regional_Indicator}/u.test(m)) span.className += " brief-emoji-wide";
           span.textContent = m;
           frag.appendChild(span);
           last = i + m.length;
