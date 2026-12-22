@@ -7,6 +7,7 @@ toc: false
 
 ## Intro
 
+📌 [MicroTypo](../../../line-micro-typography/) 
 📌 [Hiérarchisation](../../../column-composition/) 
 
 ## Brief
@@ -41,7 +42,7 @@ Mettre en page dans InDesign :
     grille :        1 colonne
     caractère :     Antique Legacy (sauf Times New Roman pour ti.pɔ.ɡʁa.fi)
     alignement :    justifié à gauche
-    contrainte :    minimum 3 cuts
+    contrainte :    minimum 3 styles (e.g. regular, italic, bold)
 
 ❗️  Pour les personnes qui ne sont pas à l’aise en anglais,
     vous pouvez traduire les textes en français sur DeepL
