@@ -652,6 +652,28 @@ html:not([data-page="/"]) .markdown-body .brief .brief-emoji-wide {
   width: 2ch;
 }
 
+/* listes à cocher dans les briefs : case à la place du tiret (colonne des tirets, 4 caractères avant le texte),
+   12px centrée sur les capitales du mono 17px / 20px (haut à 4px) ; en présentation (38px / 48px) : 26px, haut à 10px, contour 2px */
+html:not([data-page="/"]) .markdown-body .brief ul > li.task-list-item::before {
+  content: none;
+}
+
+html:not([data-page="/"]) .markdown-body .brief li.task-list-item > input[type=checkbox] {
+  left: -4ch;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  background-size: 10px 10px;
+}
+
+html:not([data-page="/"]) .markdown-body .pres .brief li.task-list-item > input[type=checkbox] {
+  top: 10px;
+  width: 26px;
+  height: 26px;
+  border-width: 2px;
+  background-size: 22px 22px;
+}
+
 /* espaces et tabulations du fichier gardées telles quelles, comme dans l'éditeur (tabulation = 4 caractères) :
    alignements en colonnes, retraits ; head-custom.html retire les sauts de ligne et retraits ajoutés par le Markdown */
 html:not([data-page="/"]) .markdown-body .brief ul,
